@@ -50,6 +50,7 @@ self.GUIAS = [
       { titulo: "Avaliação Neurológica Simplificada (ANS) e grau de incapacidade física", desc: "Formulário do Ministério da Saúde para o diagnóstico, a cada 3 meses e na alta.", arquivo: "guias/hanseniase/fichas/formulario-avaliacao-neurologica-simplificada.pdf", tipo: "PDF", tamanho: "590 KB", origem: "Ministério da Saúde" },
       { titulo: "Solicitação de baciloscopia (hanseníase)", desc: "Pedido do exame com diagrama corporal e campo de resultado (IB).", arquivo: "guias/hanseniase/fichas/solicitacao-baciloscopia-sobral.pdf", tipo: "PDF", tamanho: "165 KB", origem: "Prefeitura de Sobral · CRIS" }
     ],
+    preencher: { titulo: "Preencher a ficha de notificação SINAN de Hanseníase", desc: "Notificações Compulsórias — APS: preenche a ficha oficial no navegador e gera o PDF pronto. Os dados do paciente ficam só no seu aparelho.", url: "https://notifica-aps-vjt.vercel.app/hanseniase/" },
     links: [
       { titulo: "Portal Sinan — fichas por doença e agravo", desc: "Ficha de notificação/investigação da hanseníase e instruções de preenchimento.", url: "https://portalsinan.saude.gov.br/doencas-e-agravos" }
     ],
