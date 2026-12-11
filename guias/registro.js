@@ -154,5 +154,43 @@ self.GUIAS = [
       { rotulo: "Contatos", topico: "contatos" },
       { rotulo: "Vacinação", topico: "vacinacao" }
     ]
+  },
+  {
+    id: "sifilis",
+    sigla: "SIF",
+    titulo: "Sífilis",
+    subtitulo: "Adquirida, em gestante e congênita: mapas de conduta rápida, diagnóstico, tratamento, monitoramento e notificação",
+    fonte: "Ministério da Saúde · PCDT IST 2022 · Nota Técnica nº 14/2023-DATHI/SVSA/MS",
+    pdf: "guias/sifilis/pcdt-ist-2022.pdf",
+    cor: "#b0306a",
+    notificacao: "Notificação compulsória (Sinan): sífilis adquirida, em gestante e congênita",
+    arquivos: ["guias/sifilis/topicos-1.js", "guias/sifilis/topicos-2.js", "guias/sifilis/topicos-3.js"],
+    fichas: [
+      { titulo: "Mapa de conduta rápida — Sífilis adquirida (para imprimir)", desc: "Infográfico A4: testar, tratar, notificar, parcerias e monitoramento.", arquivo: "guias/sifilis/fichas/mapa-conduta-sifilis-adquirida.pdf", tipo: "PDF", tamanho: "204 KB", origem: "Guia + Enfermagem · PCDT IST 2022" },
+      { titulo: "Mapa de conduta rápida — Sífilis na gestante (para imprimir)", desc: "Infográfico A4: testagem, tratamento, intervalo das doses, notificação e VDRL mensal.", arquivo: "guias/sifilis/fichas/mapa-conduta-sifilis-gestante.pdf", tipo: "PDF", tamanho: "220 KB", origem: "Guia + Enfermagem · PCDT IST 2022 · NT 14/2023" },
+      { titulo: "Mapa de conduta rápida — Sífilis congênita e criança exposta (para imprimir)", desc: "Infográfico A4: manejo na maternidade (Figura 9) e seguimento na APS.", arquivo: "guias/sifilis/fichas/mapa-conduta-sifilis-congenita.pdf", tipo: "PDF", tamanho: "200 KB", origem: "Guia + Enfermagem · PCDT IST 2022" },
+      { titulo: "Ficha de investigação — Sífilis em gestante (Sinan)", desc: "Ficha oficial do Sinan com a definição de caso atual (situações 1 a 3).", arquivo: "guias/sifilis/fichas/ficha-investigacao-sifilis-em-gestante-sinan.pdf", tipo: "PDF", tamanho: "21 KB", origem: "Ministério da Saúde · Sinan" },
+      { titulo: "Ficha de investigação — Sífilis adquirida (Sinan)", desc: "Versão Sinan NET 2010: a definição de caso impressa é antiga — use o Quadro 56 do PCDT para decidir.", arquivo: "guias/sifilis/fichas/ficha-investigacao-sifilis-adquirida-sinan.pdf", tipo: "PDF", tamanho: "28 KB", origem: "Ministério da Saúde · Sinan" },
+      { titulo: "PCDT IST 2022 (completo)", desc: "Protocolo Clínico e Diretrizes Terapêuticas para Atenção Integral às Pessoas com IST — capítulos 5 (sífilis adquirida) e 6 (congênita).", arquivo: "guias/sifilis/pcdt-ist-2022.pdf", tipo: "PDF", tamanho: "2,6 MB", origem: "Ministério da Saúde" }
+    ],
+    links: [
+      { titulo: "PCDTs — Ministério da Saúde (IST, HIV, hepatites)", desc: "Página oficial com o PCDT IST e o PCDT de Transmissão Vertical.", url: "https://www.gov.br/aids/pt-br/central-de-conteudo/pcdts" },
+      { titulo: "Portal Sinan — fichas por agravo", desc: "Inclui a ficha de sífilis congênita.", url: "https://portalsinan.saude.gov.br/doencas-e-agravos" }
+    ],
+    grupos: [
+      { id: "mapas", sigla: "MR", eyebrow: "Infográficos e ferramenta", nome: "Mapas de conduta rápida" },
+      { id: "adquirida", sigla: "AD", eyebrow: "Capítulo 5 do PCDT", nome: "Sífilis adquirida" },
+      { id: "gestante", sigla: "GE", eyebrow: "Pré-natal", nome: "Sífilis na gestante" },
+      { id: "congenita", sigla: "SC", eyebrow: "Capítulo 6 do PCDT", nome: "Congênita e criança exposta" },
+      { id: "vigilancia", sigla: "VG", eyebrow: "Sinan", nome: "Notificação e fichas" }
+    ],
+    atalhos: [
+      { rotulo: "Mapa: adquirida", topico: "mapa-adquirida" },
+      { rotulo: "Mapa: gestante", topico: "mapa-gestante" },
+      { rotulo: "Mapa: congênita", topico: "mapa-congenita" },
+      { rotulo: "Comparar títulos", topico: "comparador-titulos" },
+      { rotulo: "Tratamento", topico: "tratamento" },
+      { rotulo: "Notificação", topico: "definicao-caso" }
+    ]
   }
 ];

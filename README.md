@@ -21,6 +21,8 @@ Terceiro documento incluído:
 Quarto documento incluído:
 **Mpox** (Nota Técnica Mpox 2026 da SESA-CE, fichas e-SUS Sinan do Ministério da Saúde, ficha complementar da SESA-CE e formulário FOR.545.011 do Lacen-CE) — 12 tópicos, incluindo definição de caso, contatos e vacinação.
 
+**Sífilis** (PCDT IST 2022 do Ministério da Saúde e Nota Técnica nº 14/2023-DATHI/SVSA/MS) — 20 tópicos em 5 grupos (mapas de conduta rápida, sífilis adquirida, sífilis na gestante, congênita e criança exposta, notificação), com infográficos de conduta para adquirida, gestante e congênita (também em PDF para imprimir), comparador de títulos de VDRL/RPR e fichas de investigação do Sinan.
+
 ## Fichas para baixar
 
 Guias de agravos de notificação compulsória podem listar `fichas` em `guias/registro.js` (`titulo`, `desc`, `arquivo`, `tipo`, `tamanho`, `origem`) e o campo `notificacao`. Elas aparecem no card da biblioteca (selo “Notificação compulsória”), na página do guia, na página `#/fichas` e em qualquer tópico com a seção `{ t: "fichas", guia: "<id>" }`. O service worker coloca as fichas no cache para baixar offline.
@@ -61,7 +63,7 @@ guias/<id>/topicos-N.js  conteúdo de cada documento
      ]);
    ```
 
-   Tipos de seção disponíveis: `texto`, `lista`, `box` (`v`: diag | trat | alerta | info), `esquemas`, `tabela`, `fluxo`, `duas`, `decisao`, `centor`, `sepse`, `calc`, `ccr`, `pqtu`, `desmame`, `gif`, `checklist`, `escore` (`dimensoes` [{nome, itens}], `faixas` [{ate, classe, rotulo, texto}]), `hipo`, `insulina`. Cada tópico pode ter `fonte` (documento de origem) além de `pag`.
+   Tipos de seção disponíveis: `texto`, `lista`, `box` (`v`: diag | trat | alerta | info), `esquemas`, `tabela`, `fluxo`, `duas`, `decisao`, `centor`, `sepse`, `calc`, `ccr`, `pqtu`, `desmame`, `gif`, `checklist`, `escore` (`dimensoes` [{nome, itens}], `faixas` [{ate, classe, rotulo, texto}]), `hipo`, `insulina`, `mapa` (infográfico em etapas: `etapas` [{tag, cor: diag | trat | alerta | info | notif | monit, titulo, itens, ramos}]), `linha` (linha do tempo: `marcos` [{quando, oque, destaque}]), `titulos` (comparador de títulos VDRL/RPR). Cada tópico pode ter `fonte` (documento de origem) além de `pag`.
 
 2. Registre o documento em `guias/registro.js` (id, título, grupos, atalhos e a lista `arquivos`).
 3. Em `sw.js`, aumente `VERSAO` (ex.: `1.0.0` → `1.1.0`) para os aparelhos baixarem a novidade.
