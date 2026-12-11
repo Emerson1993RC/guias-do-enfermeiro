@@ -237,6 +237,7 @@
       case "desmame": return renderDesmame(s, id);
       case "gif": return renderGif(s, id);
       case "checklist": return renderChecklist(s, id);
+      case "escore": return renderEscore(s, id);
       case "hipo": return renderHipo(s, id);
       case "insulina": return renderInsulina(s, id);
       case "fichas": return renderFichasSecao(s, id);
@@ -587,6 +588,23 @@
       </section>`;
   }
 
+  function renderEscore(s, id) {
+    let n = 0;
+    return `
+      <section class="card bloco" id="${id}">
+        <h2>${s.titulo}</h2>
+        <div class="ferramenta" data-ferramenta="escore" data-faixas="${esc(JSON.stringify(s.faixas))}">
+          ${s.dimensoes.map((d) => `
+            <h3 style="margin:12px 0 6px">${d.nome}</h3>
+            <div class="checks">
+              ${d.itens.map((q) => `<label class="check"><input type="checkbox"><span><b>${++n}.</b> ${q}</span><span class="pts">Sim = 1</span></label>`).join("")}
+            </div>`).join("")}
+          <div class="resultado" data-saida></div>
+          ${s.nota ? `<p class="nota">${s.nota}</p>` : ""}
+        </div>
+      </section>`;
+  }
+
   function renderHipo(s, id) {
     return `
       <section class="card bloco" id="${id}">
@@ -800,6 +818,17 @@
       el.addEventListener("change", upd); upd();
     });
 
+    $$('[data-ferramenta="escore"]', raiz).forEach((el) => {
+      const out = $("[data-saida]", el), cx = $$("input", el), faixas = JSON.parse(el.dataset.faixas);
+      const upd = () => {
+        const n = cx.filter((c) => c.checked).length;
+        const f = faixas.find((x) => n <= x.ate) || faixas[faixas.length - 1];
+        out.className = "resultado " + f.classe;
+        out.innerHTML = `<span class="grande">${n} de ${cx.length} pontos</span> ${f.rotulo}<br>${f.texto}`;
+      };
+      el.addEventListener("change", upd); upd();
+    });
+
     $$('[data-ferramenta="hipo"]', raiz).forEach((el) => {
       const peso = $("input", el), out = $("[data-saida]", el);
       const upd = () => {
@@ -870,6 +899,8 @@
     if (s.head && s.rows) s.rows.forEach((r) => partes.push(r[0] && r[0].grupo ? r[0].grupo : r.map((c, k) => (k ? textoPuro(s.head[k] || "") + ": " : "") + c).join(" — ")));
     (s.passos || []).forEach((p) => partes.push(p.pergunta, ...(p.itens || []), p.sim ? p.sim.html : "", p.nao ? p.nao.html : ""));
     (s.criterios || []).forEach((c) => partes.push(c.nome, ...c.itens));
+    (s.dimensoes || []).forEach((d) => partes.push(d.nome + ": " + d.itens.join(" ")));
+    (s.faixas || []).forEach((f) => partes.push(f.rotulo + ": " + f.texto));
     if (s.a && s.a.passos) partes.push(s.a.rotulo, ...s.a.passos, s.b.rotulo, ...s.b.passos);
     return partes;
   }
