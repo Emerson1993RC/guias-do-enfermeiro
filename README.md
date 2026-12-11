@@ -16,10 +16,12 @@ Segundo documento incluído:
 **Hanseníase — Protocolo Clínico e Diretrizes Terapêuticas (PCDT) da Hanseníase** (Ministério da Saúde, 2022 — Portaria SCTIE/MS nº 67/2022) — 23 tópicos em 5 grupos (diagnóstico, PQT-U, reações, seguimento e contatos, utilitários), com calculadora de dose da PQT-U, cronograma de desmame de prednisona e calculadora de grau de incapacidade física (GIF/OMP).
 
 Terceiro documento incluído:
-**Insulinoterapia na APS** (Ministério da Saúde · CONASEMS, 2026) — 34 tópicos em 6 grupos (diabetes mellitus, insulinas no SUS, organização do cuidado na APS, uso seguro e dispositivos, preparo e técnica de aplicação, utilitários), com calculadoras de NPH/glargina/fator de correção, carboidrato na hipoglicemia infantil e checklist da equipe. Novos temas entram em `guias/insulinoterapia/topicos-N.js` conforme forem liberados.
+**Insulinoterapia na APS** (Ministério da Saúde · CONASEMS, 2026) — 52 tópicos em 9 grupos (diabetes mellitus, insulinas no SUS, organização do cuidado na APS, uso seguro e dispositivos, preparo e técnica de aplicação, gestão clínica da condição crônica, migração para insulinas análogas, autocuidado apoiado e monitorização, utilitários), com calculadoras de NPH/glargina/fator de correção, carboidrato na hipoglicemia infantil, escore da EVFAM-BR e checklist da equipe, e fichas para baixar (EVFAM-BR, Plano de Cuidado Singular, Meu Plano de Cuidado e Metas, Diário de Glicemia e os PCDTs do DM1 e do DM2). Novos temas entram em `guias/insulinoterapia/topicos-N.js` conforme forem liberados.
 
 Quarto documento incluído:
 **Mpox** (Nota Técnica Mpox 2026 da SESA-CE, fichas e-SUS Sinan do Ministério da Saúde, ficha complementar da SESA-CE e formulário FOR.545.011 do Lacen-CE) — 12 tópicos, incluindo definição de caso, contatos e vacinação.
+
+**Sífilis** (PCDT IST 2022 do Ministério da Saúde e Nota Técnica nº 14/2023-DATHI/SVSA/MS) — 20 tópicos em 5 grupos (mapas de conduta rápida, sífilis adquirida, sífilis na gestante, congênita e criança exposta, notificação), com infográficos de conduta para adquirida, gestante e congênita (também em PDF para imprimir), comparador de títulos de VDRL/RPR e fichas de investigação do Sinan.
 
 ## Fichas para baixar
 
@@ -61,7 +63,7 @@ guias/<id>/topicos-N.js  conteúdo de cada documento
      ]);
    ```
 
-   Tipos de seção disponíveis: `texto`, `lista`, `box` (`v`: diag | trat | alerta | info), `esquemas`, `tabela`, `fluxo`, `duas`, `decisao`, `centor`, `sepse`, `calc`, `ccr`, `pqtu`, `desmame`, `gif`, `checklist`, `hipo`, `insulina`. Cada tópico pode ter `fonte` (documento de origem) além de `pag`.
+   Tipos de seção disponíveis: `texto`, `lista`, `box` (`v`: diag | trat | alerta | info), `esquemas`, `tabela`, `fluxo`, `duas`, `decisao`, `centor`, `sepse`, `calc`, `ccr`, `pqtu`, `desmame`, `gif`, `checklist`, `escore` (`dimensoes` [{nome, itens}], `faixas` [{ate, classe, rotulo, texto}]), `hipo`, `insulina`, `mapa` (infográfico em etapas: `etapas` [{tag, cor: diag | trat | alerta | info | notif | monit, titulo, itens, ramos}]), `linha` (linha do tempo: `marcos` [{quando, oque, destaque}]), `titulos` (comparador de títulos VDRL/RPR). Cada tópico pode ter `fonte` (documento de origem) além de `pag`.
 
 2. Registre o documento em `guias/registro.js` (id, título, grupos, atalhos e a lista `arquivos`).
 3. Em `sw.js`, aumente `VERSAO` (ex.: `1.0.0` → `1.1.0`) para os aparelhos baixarem a novidade.

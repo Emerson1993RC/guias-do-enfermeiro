@@ -377,3 +377,27 @@ body { padding-bottom: 84px; }
 .link-oficial > span:first-child { font-weight: 800; color: var(--accent); }
 .link-oficial strong { display: block; font-size: 14.5px; }
 .link-oficial small { display: block; color: var(--ink-2); font-size: 12.5px; margin-top: 2px; overflow-wrap: anywhere; }
+
+/* ---------- Mapas de conduta rápida (infográficos) ---------- */
+.mapa { list-style: none; margin: 8px 0 0; padding: 0; }
+.etapa { position: relative; display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding-bottom: 14px; }
+.etapa:not(:last-child)::before { content: ""; position: absolute; left: 18.5px; top: 40px; bottom: 0; width: 3px; border-radius: 2px; background: var(--c-line); }
+.etapa .no { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 15px; color: #fff; background: var(--c); box-shadow: 0 0 0 4px var(--surface); position: relative; z-index: 1; }
+.etapa .corpo { min-width: 0; border: 1px solid var(--c-line); border-left: 6px solid var(--c); border-radius: 14px; padding: 10px 14px 12px; background: var(--c-bg); }
+.etapa .tag { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--c); margin-bottom: 2px; }
+.etapa h3 { font-size: 16px; margin: 0 0 4px; color: var(--ink); }
+.etapa ul { margin: 4px 0 0; padding-left: 18px; font-size: 14.5px; }
+.etapa li + li { margin-top: 3px; }
+.etapa .ramos { margin-top: 8px; }
+.c-diag { --c: #1479a3; --c-bg: var(--diag-bg); --c-line: var(--diag-line); }
+.c-trat { --c: #1e8a4f; --c-bg: var(--trat-bg); --c-line: var(--trat-line); }
+.c-alerta { --c: #c26a00; --c-bg: var(--alerta-bg); --c-line: var(--alerta-line); }
+.c-info { --c: #4b5bb5; --c-bg: var(--info-bg); --c-line: var(--info-line); }
+.c-notif { --c: #c2410c; --c-bg: var(--sim-bg); --c-line: color-mix(in srgb, var(--sim) 40%, transparent); }
+.c-monit { --c: #7a3fa8; --c-bg: color-mix(in srgb, #7a3fa8 10%, var(--surface)); --c-line: color-mix(in srgb, #7a3fa8 35%, transparent); }
+.linha { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; }
+.linha li { position: relative; border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: 12px; padding: 8px 10px; background: var(--surface-2); font-size: 13.5px; }
+.linha li b { display: block; font-size: 15px; color: var(--accent); }
+.linha li.destaque { border-top-color: var(--sim); background: var(--sim-bg); }
+.linha li.destaque b { color: var(--sim); }
+.linha li span { color: var(--ink-2); }

@@ -237,6 +237,10 @@
       case "desmame": return renderDesmame(s, id);
       case "gif": return renderGif(s, id);
       case "checklist": return renderChecklist(s, id);
+      case "escore": return renderEscore(s, id);
+      case "mapa": return renderMapa(s, id);
+      case "linha": return renderLinha(s, id);
+      case "titulos": return renderTitulos(s, id);
       case "hipo": return renderHipo(s, id);
       case "insulina": return renderInsulina(s, id);
       case "fichas": return renderFichasSecao(s, id);
@@ -592,6 +596,90 @@
       </section>`;
   }
 
+  function renderEscore(s, id) {
+    let n = 0;
+    return `
+      <section class="card bloco" id="${id}">
+        <h2>${s.titulo}</h2>
+        <div class="ferramenta" data-ferramenta="escore" data-faixas="${esc(JSON.stringify(s.faixas))}">
+          ${s.dimensoes.map((d) => `
+            <h3 style="margin:12px 0 6px">${d.nome}</h3>
+            <div class="checks">
+              ${d.itens.map((q) => `<label class="check"><input type="checkbox"><span><b>${++n}.</b> ${q}</span><span class="pts">Sim = 1</span></label>`).join("")}
+            </div>`).join("")}
+          <div class="resultado" data-saida></div>
+          ${s.nota ? `<p class="nota">${s.nota}</p>` : ""}
+        </div>
+      </section>`;
+  }
+
+  /* ---------- mapa de conduta rápida (infográfico em etapas) ---------- */
+  function renderMapa(s, id) {
+    const ramoM = (r) => `<div class="ramo ${r.tipo}"><b>${r.rotulo}</b>${r.html}</div>`;
+    return `
+      <section class="card bloco mapa-sec" id="${id}">
+        <h2>${s.titulo}</h2>
+        ${s.intro ? `<p class="muted">${s.intro}</p>` : ""}
+        <ol class="mapa">
+          ${s.etapas.map((e, k) => `
+            <li class="etapa c-${e.cor || "info"}">
+              <span class="no" aria-hidden="true">${e.no || k + 1}</span>
+              <div class="corpo">
+                ${e.tag ? `<span class="tag">${e.tag}</span>` : ""}
+                <h3>${e.titulo}</h3>
+                ${e.itens ? `<ul>${e.itens.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}
+                ${e.ramos ? `<div class="ramos ${e.ramos.length === 1 ? "unico" : ""}">${e.ramos.map(ramoM).join("")}</div>` : ""}
+              </div>
+            </li>`).join("")}
+        </ol>
+        ${s.nota ? `<p class="nota">${s.nota}</p>` : ""}
+      </section>`;
+  }
+
+  function renderLinha(s, id) {
+    return `
+      <section class="card bloco" id="${id}">
+        <h2>${s.titulo}</h2>
+        ${s.intro ? `<p class="muted">${s.intro}</p>` : ""}
+        <ol class="linha">
+          ${s.marcos.map((m) => `<li class="${m.destaque ? "destaque" : ""}"><b>${m.quando}</b><span>${m.oque}</span></li>`).join("")}
+        </ol>
+        ${s.nota ? `<p class="nota">${s.nota}</p>` : ""}
+      </section>`;
+  }
+
+  const TITULOS = ["NR", "1:1", "1:2", "1:4", "1:8", "1:16", "1:32", "1:64", "1:128", "1:256", "1:512", "1:1024", "1:2048"];
+  function renderTitulos(s, id) {
+    const sel = (k, rot, def) => `<div class="campo"><label for="${id}-${k}">${rot}</label><select id="${id}-${k}" data-k="${k}">${TITULOS.map((t, i) => `<option value="${i - 1}" ${t === def ? "selected" : ""}>${t === "NR" ? "Não reagente" : t === "1:1" ? "1:1 (amostra pura)" : t}</option>`).join("")}</select></div>`;
+    return `
+      <section class="card bloco" id="${id}">
+        <h2>${s.titulo}</h2>
+        <div class="ferramenta" data-ferramenta="titulos">
+          <div class="radios" role="radiogroup" aria-label="Situação">
+            <label><input type="radio" name="${id}-modo" value="mon" checked>Monitoramento pós-tratamento</label>
+            <label><input type="radio" name="${id}-modo" value="rn">Recém-nascido × mãe (no parto)</label>
+          </div>
+          <div data-modo="mon">
+            <div class="campos">
+              ${sel("a", "Título no diagnóstico / início do tratamento", "1:32")}
+              ${sel("b", "Título atual", "1:8")}
+              <div class="campo"><label for="${id}-m">Meses desde o tratamento</label><input id="${id}-m" data-k="m" type="number" min="0" max="36" step="1" inputmode="numeric" value="3"></div>
+              <div class="campo"><label for="${id}-e">Estágio tratado</label><select id="${id}-e" data-k="e"><option value="6">Sífilis recente (até 1 ano)</option><option value="12">Sífilis tardia / duração ignorada</option></select></div>
+            </div>
+          </div>
+          <div data-modo="rn" hidden>
+            <div class="campos">
+              ${sel("mae", "Título da mãe (parto)", "1:4")}
+              ${sel("rn", "Título do RN (sangue periférico)", "1:4")}
+              <div class="campo"><label for="${id}-t">Tratamento materno</label><select id="${id}-t" data-k="t"><option value="ok">Adequado (documentado)</option><option value="nao">Não tratada / não adequado</option></select></div>
+            </div>
+          </div>
+          <div class="resultado" data-saida></div>
+          ${s.nota ? `<p class="nota">${s.nota}</p>` : ""}
+        </div>
+      </section>`;
+  }
+
   function renderHipo(s, id) {
     return `
       <section class="card bloco" id="${id}">
@@ -805,6 +893,50 @@
       el.addEventListener("change", upd); upd();
     });
 
+    $$('[data-ferramenta="escore"]', raiz).forEach((el) => {
+      const out = $("[data-saida]", el), cx = $$("input", el), faixas = JSON.parse(el.dataset.faixas);
+      const upd = () => {
+        const n = cx.filter((c) => c.checked).length;
+        const f = faixas.find((x) => n <= x.ate) || faixas[faixas.length - 1];
+        out.className = "resultado " + f.classe;
+        out.innerHTML = `<span class="grande">${n} de ${cx.length} pontos</span> ${f.rotulo}<br>${f.texto}`;
+      };
+      el.addEventListener("change", upd); upd();
+    });
+
+    $$('[data-ferramenta="titulos"]', raiz).forEach((el) => {
+      const out = $("[data-saida]", el);
+      const val = (k) => { const i = $(`[data-k="${k}"]`, el); return i ? Number(i.value) : NaN; };
+      const nome = (i) => TITULOS[i + 1];
+      const dil = (n) => n + (n === 1 ? " diluição" : " diluições");
+      const upd = () => {
+        const modo = ($("input[type=radio]:checked", el) || {}).value || "mon";
+        $$("[data-modo]", el).forEach((d) => { d.hidden = d.dataset.modo !== modo; });
+        let classe = "medio", txt = "";
+        if (modo === "mon") {
+          const a = val("a"), b = val("b"), m = val("m"), lim = val("e");
+          if (b < 0) { classe = "baixo"; txt = `<span class="grande">Não reagente</span> sororreversão: resposta imunológica adequada.<br>Manter o seguimento até completar 12 meses (gestante: mensal até o parto; depois 3, 6, 9 e 12 meses).`; }
+          else if (a < 0) { classe = "alto"; txt = `<span class="grande">Passou a reagente</span> (antes não reagente, agora ${nome(b)}).<br>Investigar nova exposição (reinfecção) e seguir o fluxo de diagnóstico; tratar pessoa e parcerias.`; }
+          else {
+            const d = a - b;
+            if (d <= -2) { classe = "alto"; txt = `<span class="grande">Subiu ${dil(-d)}</span> (${nome(a)} → ${nome(b)})<br><b>Critério de retratamento</b> (reinfecção/reativação). Investigar reexposição e tratamento incompleto; retratar a pessoa e as parcerias. Se tratamento completo sem nova exposição, ou se PVHIV: punção lombar para investigar neurossífilis.`; }
+            else if (d >= 2) { classe = "baixo"; txt = `<span class="grande">Caiu ${dil(d)}</span> (${nome(a)} → ${nome(b)})<br><b>Resposta imunológica adequada.</b> Continuar o monitoramento até 12 meses para afastar aumento. Títulos baixos que persistem após a queda, sem nova exposição, = cicatriz sorológica (não é falha).`; }
+            else if (m >= lim) { classe = "alto"; txt = `<span class="grande">Sem queda de 2 diluições em ${m} meses</span> (${nome(a)} → ${nome(b)})<br><b>Critério de retratamento</b> (limite: ${lim} meses para sífilis ${lim === 6 ? "recente" : "tardia"}). Avaliar reexposição, adesão e parcerias; retratar conforme o caso; investigar neurossífilis se não houve nova exposição (sempre em PVHIV).`; }
+            else { classe = "medio"; txt = `<span class="grande">Variação de ${dil(Math.abs(d))}</span> (${nome(a)} → ${nome(b)})<br>Ainda dentro do prazo (${lim} meses) para a queda de 2 diluições. Variação de 1 diluição pode ser só diferença de leitura: interpretar com cautela. Manter o monitoramento (trimestral; gestante mensal) e observar aumento ≥ 2 diluições ou sinais clínicos.`; }
+          }
+        } else {
+          const ma = val("mae"), rn = val("rn"), t = $(`[data-k="t"]`, el).value;
+          const acima = rn >= 0 && (ma < 0 ? rn + 1 : rn - ma);
+          if (t === "nao") { classe = "alto"; txt = `<span class="grande">Sífilis congênita</span> (mãe não tratada ou tratamento não adequado)<br>Notificar. RN: hemograma, glicemia, RX de ossos longos e líquor (celularidade, proteínas, VDRL). Conduta pelo fluxograma da maternidade (Figura 9), independentemente do título.`; }
+          else if (acima >= 2) { classe = "alto"; txt = `<span class="grande">RN ${dil(acima)} acima da mãe</span> (${nome(ma)} × ${nome(rn)})<br><b>Sífilis congênita</b>: notificar e conduzir como criança de mãe não adequadamente tratada (Figura 9).`; }
+          else { classe = "baixo"; txt = `<span class="grande">${rn < 0 ? "RN não reagente" : "RN até 1 diluição acima"}</span> (${nome(ma)} × ${nome(rn)})<br>Mãe adequadamente tratada: se o <b>exame físico for normal</b> → criança exposta, sem tratamento imediato; seguimento na APS com teste não treponêmico em 1, 3, 6, 12 e 18 meses. Exame físico alterado: se TNT não reagente, avaliar STORCH; se reagente, notificar SC. Título igual ou menor <b>não exclui</b> sífilis congênita.`; }
+        }
+        out.className = "resultado " + classe;
+        out.innerHTML = txt;
+      };
+      el.addEventListener("change", upd); el.addEventListener("input", upd); upd();
+    });
+
     $$('[data-ferramenta="hipo"]', raiz).forEach((el) => {
       const peso = $("input", el), out = $("[data-saida]", el);
       const upd = () => {
@@ -875,6 +1007,10 @@
     if (s.head && s.rows) s.rows.forEach((r) => partes.push(r[0] && r[0].grupo ? r[0].grupo : r.map((c, k) => (k ? textoPuro(s.head[k] || "") + ": " : "") + c).join(" — ")));
     (s.passos || []).forEach((p) => partes.push(p.pergunta, ...(p.itens || []), p.sim ? p.sim.html : "", p.nao ? p.nao.html : ""));
     (s.criterios || []).forEach((c) => partes.push(c.nome, ...c.itens));
+    (s.dimensoes || []).forEach((d) => partes.push(d.nome + ": " + d.itens.join(" ")));
+    (s.faixas || []).forEach((f) => partes.push(f.rotulo + ": " + f.texto));
+    (s.etapas || []).forEach((e) => partes.push((e.tag ? e.tag + " — " : "") + e.titulo, ...(e.itens || []), ...(e.ramos || []).map((r) => r.rotulo + ": " + r.html)));
+    (s.marcos || []).forEach((m) => partes.push(m.quando + ": " + m.oque));
     if (s.a && s.a.passos) partes.push(s.a.rotulo, ...s.a.passos, s.b.rotulo, ...s.b.passos);
     return partes;
   }

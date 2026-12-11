@@ -76,14 +76,24 @@ self.GUIAS = [
     id: "insulinoterapia",
     sigla: "INS",
     titulo: "Insulinoterapia na APS",
-    subtitulo: "Diabetes mellitus, insulinas no SUS, organização do cuidado e dispositivos",
+    subtitulo: "Diabetes mellitus, insulinas no SUS, dispositivos, plano de cuidado, autocuidado apoiado, AMG e migração para análogas",
     fonte: "Ministério da Saúde · CONASEMS (2026)",
     cor: "#d9622b",
     arquivos: [
       "guias/insulinoterapia/topicos-1.js",
       "guias/insulinoterapia/topicos-2.js",
       "guias/insulinoterapia/topicos-3.js",
-      "guias/insulinoterapia/topicos-4.js"
+      "guias/insulinoterapia/topicos-4.js",
+      "guias/insulinoterapia/topicos-5.js",
+      "guias/insulinoterapia/topicos-6.js"
+    ],
+    fichas: [
+      { titulo: "EVFAM-BR — Escala de Vulnerabilidade Familiar", desc: "14 perguntas sim/não (renda, cuidado em saúde, família, violência) com apuração do escore. Anexo 1.", arquivo: "guias/insulinoterapia/fichas/evfam-br-escala-vulnerabilidade-familiar.pdf", tipo: "PDF", tamanho: "250 KB", origem: "MS/CONASEMS · Einstein/PROADI-SUS" },
+      { titulo: "Ficha de Plano de Cuidado Singular (PCS) — Diabetes", desc: "Para o prontuário: diagnóstico multidimensional, barreiras, plano de ação pactuado e cronograma de monitoramento. Anexo 2.", arquivo: "guias/insulinoterapia/fichas/ficha-plano-cuidado-singular-diabetes.pdf", tipo: "PDF", tamanho: "280 KB", origem: "MS/CONASEMS" },
+      { titulo: "Meu Plano de Cuidado e Metas", desc: "Fica com o paciente: metas SMART do mês, medicamentos por horário e o que fazer na hipoglicemia. Anexo 3.", arquivo: "guias/insulinoterapia/fichas/meu-plano-de-cuidado-e-metas.pdf", tipo: "PDF", tamanho: "345 KB", origem: "MS/CONASEMS" },
+      { titulo: "Meu Diário de Glicemia", desc: "Tabela mensal (jejum, almoço, jantar, antes de dormir/madrugada) para trazer às consultas. Anexo 4.", arquivo: "guias/insulinoterapia/fichas/meu-diario-de-glicemia.pdf", tipo: "PDF", tamanho: "105 KB", origem: "MS/CONASEMS" },
+      { titulo: "PCDT do Diabete Melito Tipo 1 (2019)", desc: "Protocolo completo: diagnóstico, insulinoterapia, critérios para análogas, monitoramento e complicações. Portaria Conjunta nº 17/2019.", arquivo: "guias/insulinoterapia/fichas/pcdt-diabete-melito-tipo-1.pdf", tipo: "PDF", tamanho: "1,5 MB", origem: "Ministério da Saúde" },
+      { titulo: "PCDT do Diabete Melito Tipo 2 (2026)", desc: "Protocolo completo atualizado: tratamento, insulinização, análogas no DM2, metas e encaminhamentos. Portaria SCTIE/MS nº 13/2026.", arquivo: "guias/insulinoterapia/fichas/pcdt-diabete-melito-tipo-2-2026.pdf", tipo: "PDF", tamanho: "1,8 MB", origem: "Ministério da Saúde" }
     ],
     grupos: [
       { id: "diabetes", sigla: "DM", eyebrow: "Diagnóstico, metas e tratamento", nome: "Diabetes mellitus" },
@@ -91,6 +101,9 @@ self.GUIAS = [
       { id: "aps", sigla: "AP", eyebrow: "Organização do cuidado", nome: "Insulinoterapia na APS" },
       { id: "dispositivos", sigla: "DI", eyebrow: "Hipoglicemia, canetas, conservação e descarte", nome: "Uso seguro e dispositivos" },
       { id: "tecnica", sigla: "TA", eyebrow: "Agulhas, locais, caneta e erros de dose", nome: "Preparo e técnica de aplicação" },
+      { id: "gestao", sigla: "GC", eyebrow: "Determinantes sociais, plano de cuidado e encaminhamentos", nome: "Gestão clínica da condição crônica" },
+      { id: "migracao", sigla: "MG", eyebrow: "Humanas → análogas, critérios, acompanhamento e PCDT", nome: "Migração para insulinas análogas" },
+      { id: "autocuidado", sigla: "AA", eyebrow: "5 A's, metas SMART, metas glicêmicas e AMG", nome: "Autocuidado apoiado e monitorização" },
       { id: "utilitarios", sigla: "UC", eyebrow: "Apoio à decisão", nome: "Utilitários clínicos" }
     ],
     atalhos: [
@@ -98,7 +111,10 @@ self.GUIAS = [
       { rotulo: "Início de NPH", topico: "insulina-dm2" },
       { rotulo: "NPH → glargina", topico: "transicao-glargina" },
       { rotulo: "Técnica com caneta", topico: "caneta-passo-a-passo" },
-      { rotulo: "Metas", topico: "metas-glicemicas" }
+      { rotulo: "Metas", topico: "metas-glicemicas" },
+      { rotulo: "Plano de cuidado", topico: "plano-cuidado-singular" },
+      { rotulo: "AMG e tiras", topico: "amg" },
+      { rotulo: "Quem migra", topico: "criterios-migracao" }
     ]
   },
   {
@@ -138,6 +154,44 @@ self.GUIAS = [
       { rotulo: "Coleta e GAL", topico: "coleta-laboratorio" },
       { rotulo: "Contatos", topico: "contatos" },
       { rotulo: "Vacinação", topico: "vacinacao" }
+    ]
+  },
+  {
+    id: "sifilis",
+    sigla: "SIF",
+    titulo: "Sífilis",
+    subtitulo: "Adquirida, em gestante e congênita: mapas de conduta rápida, diagnóstico, tratamento, monitoramento e notificação",
+    fonte: "Ministério da Saúde · PCDT IST 2022 · Nota Técnica nº 14/2023-DATHI/SVSA/MS",
+    pdf: "guias/sifilis/pcdt-ist-2022.pdf",
+    cor: "#b0306a",
+    notificacao: "Notificação compulsória (Sinan): sífilis adquirida, em gestante e congênita",
+    arquivos: ["guias/sifilis/topicos-1.js", "guias/sifilis/topicos-2.js", "guias/sifilis/topicos-3.js"],
+    fichas: [
+      { titulo: "Mapa de conduta rápida — Sífilis adquirida (para imprimir)", desc: "Infográfico A4: testar, tratar, notificar, parcerias e monitoramento.", arquivo: "guias/sifilis/fichas/mapa-conduta-sifilis-adquirida.pdf", tipo: "PDF", tamanho: "204 KB", origem: "Guia + Enfermagem · PCDT IST 2022" },
+      { titulo: "Mapa de conduta rápida — Sífilis na gestante (para imprimir)", desc: "Infográfico A4: testagem, tratamento, intervalo das doses, notificação e VDRL mensal.", arquivo: "guias/sifilis/fichas/mapa-conduta-sifilis-gestante.pdf", tipo: "PDF", tamanho: "220 KB", origem: "Guia + Enfermagem · PCDT IST 2022 · NT 14/2023" },
+      { titulo: "Mapa de conduta rápida — Sífilis congênita e criança exposta (para imprimir)", desc: "Infográfico A4: manejo na maternidade (Figura 9) e seguimento na APS.", arquivo: "guias/sifilis/fichas/mapa-conduta-sifilis-congenita.pdf", tipo: "PDF", tamanho: "200 KB", origem: "Guia + Enfermagem · PCDT IST 2022" },
+      { titulo: "Ficha de investigação — Sífilis em gestante (Sinan)", desc: "Ficha oficial do Sinan com a definição de caso atual (situações 1 a 3).", arquivo: "guias/sifilis/fichas/ficha-investigacao-sifilis-em-gestante-sinan.pdf", tipo: "PDF", tamanho: "21 KB", origem: "Ministério da Saúde · Sinan" },
+      { titulo: "Ficha de investigação — Sífilis adquirida (Sinan)", desc: "Versão Sinan NET 2010: a definição de caso impressa é antiga — use o Quadro 56 do PCDT para decidir.", arquivo: "guias/sifilis/fichas/ficha-investigacao-sifilis-adquirida-sinan.pdf", tipo: "PDF", tamanho: "28 KB", origem: "Ministério da Saúde · Sinan" },
+      { titulo: "PCDT IST 2022 (completo)", desc: "Protocolo Clínico e Diretrizes Terapêuticas para Atenção Integral às Pessoas com IST — capítulos 5 (sífilis adquirida) e 6 (congênita).", arquivo: "guias/sifilis/pcdt-ist-2022.pdf", tipo: "PDF", tamanho: "2,6 MB", origem: "Ministério da Saúde" }
+    ],
+    links: [
+      { titulo: "PCDTs — Ministério da Saúde (IST, HIV, hepatites)", desc: "Página oficial com o PCDT IST e o PCDT de Transmissão Vertical.", url: "https://www.gov.br/aids/pt-br/central-de-conteudo/pcdts" },
+      { titulo: "Portal Sinan — fichas por agravo", desc: "Inclui a ficha de sífilis congênita.", url: "https://portalsinan.saude.gov.br/doencas-e-agravos" }
+    ],
+    grupos: [
+      { id: "mapas", sigla: "MR", eyebrow: "Infográficos e ferramenta", nome: "Mapas de conduta rápida" },
+      { id: "adquirida", sigla: "AD", eyebrow: "Capítulo 5 do PCDT", nome: "Sífilis adquirida" },
+      { id: "gestante", sigla: "GE", eyebrow: "Pré-natal", nome: "Sífilis na gestante" },
+      { id: "congenita", sigla: "SC", eyebrow: "Capítulo 6 do PCDT", nome: "Congênita e criança exposta" },
+      { id: "vigilancia", sigla: "VG", eyebrow: "Sinan", nome: "Notificação e fichas" }
+    ],
+    atalhos: [
+      { rotulo: "Mapa: adquirida", topico: "mapa-adquirida" },
+      { rotulo: "Mapa: gestante", topico: "mapa-gestante" },
+      { rotulo: "Mapa: congênita", topico: "mapa-congenita" },
+      { rotulo: "Comparar títulos", topico: "comparador-titulos" },
+      { rotulo: "Tratamento", topico: "tratamento" },
+      { rotulo: "Notificação", topico: "definicao-caso" }
     ]
   }
 ];
