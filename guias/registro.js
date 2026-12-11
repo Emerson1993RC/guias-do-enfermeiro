@@ -75,7 +75,7 @@ self.GUIAS = [
     id: "insulinoterapia",
     sigla: "INS",
     titulo: "Insulinoterapia na APS",
-    subtitulo: "Diabetes mellitus, insulinas no SUS, dispositivos, plano de cuidado, autocuidado apoiado e AMG",
+    subtitulo: "Diabetes mellitus, insulinas no SUS, dispositivos, plano de cuidado, autocuidado apoiado, AMG e migração para análogas",
     fonte: "Ministério da Saúde · CONASEMS (2026)",
     cor: "#d9622b",
     arquivos: [
@@ -83,13 +83,16 @@ self.GUIAS = [
       "guias/insulinoterapia/topicos-2.js",
       "guias/insulinoterapia/topicos-3.js",
       "guias/insulinoterapia/topicos-4.js",
-      "guias/insulinoterapia/topicos-5.js"
+      "guias/insulinoterapia/topicos-5.js",
+      "guias/insulinoterapia/topicos-6.js"
     ],
     fichas: [
       { titulo: "EVFAM-BR — Escala de Vulnerabilidade Familiar", desc: "14 perguntas sim/não (renda, cuidado em saúde, família, violência) com apuração do escore. Anexo 1.", arquivo: "guias/insulinoterapia/fichas/evfam-br-escala-vulnerabilidade-familiar.pdf", tipo: "PDF", tamanho: "250 KB", origem: "MS/CONASEMS · Einstein/PROADI-SUS" },
       { titulo: "Ficha de Plano de Cuidado Singular (PCS) — Diabetes", desc: "Para o prontuário: diagnóstico multidimensional, barreiras, plano de ação pactuado e cronograma de monitoramento. Anexo 2.", arquivo: "guias/insulinoterapia/fichas/ficha-plano-cuidado-singular-diabetes.pdf", tipo: "PDF", tamanho: "280 KB", origem: "MS/CONASEMS" },
       { titulo: "Meu Plano de Cuidado e Metas", desc: "Fica com o paciente: metas SMART do mês, medicamentos por horário e o que fazer na hipoglicemia. Anexo 3.", arquivo: "guias/insulinoterapia/fichas/meu-plano-de-cuidado-e-metas.pdf", tipo: "PDF", tamanho: "345 KB", origem: "MS/CONASEMS" },
-      { titulo: "Meu Diário de Glicemia", desc: "Tabela mensal (jejum, almoço, jantar, antes de dormir/madrugada) para trazer às consultas. Anexo 4.", arquivo: "guias/insulinoterapia/fichas/meu-diario-de-glicemia.pdf", tipo: "PDF", tamanho: "105 KB", origem: "MS/CONASEMS" }
+      { titulo: "Meu Diário de Glicemia", desc: "Tabela mensal (jejum, almoço, jantar, antes de dormir/madrugada) para trazer às consultas. Anexo 4.", arquivo: "guias/insulinoterapia/fichas/meu-diario-de-glicemia.pdf", tipo: "PDF", tamanho: "105 KB", origem: "MS/CONASEMS" },
+      { titulo: "PCDT do Diabete Melito Tipo 1 (2019)", desc: "Protocolo completo: diagnóstico, insulinoterapia, critérios para análogas, monitoramento e complicações. Portaria Conjunta nº 17/2019.", arquivo: "guias/insulinoterapia/fichas/pcdt-diabete-melito-tipo-1.pdf", tipo: "PDF", tamanho: "1,5 MB", origem: "Ministério da Saúde" },
+      { titulo: "PCDT do Diabete Melito Tipo 2 (2026)", desc: "Protocolo completo atualizado: tratamento, insulinização, análogas no DM2, metas e encaminhamentos. Portaria SCTIE/MS nº 13/2026.", arquivo: "guias/insulinoterapia/fichas/pcdt-diabete-melito-tipo-2-2026.pdf", tipo: "PDF", tamanho: "1,8 MB", origem: "Ministério da Saúde" }
     ],
     grupos: [
       { id: "diabetes", sigla: "DM", eyebrow: "Diagnóstico, metas e tratamento", nome: "Diabetes mellitus" },
@@ -98,6 +101,7 @@ self.GUIAS = [
       { id: "dispositivos", sigla: "DI", eyebrow: "Hipoglicemia, canetas, conservação e descarte", nome: "Uso seguro e dispositivos" },
       { id: "tecnica", sigla: "TA", eyebrow: "Agulhas, locais, caneta e erros de dose", nome: "Preparo e técnica de aplicação" },
       { id: "gestao", sigla: "GC", eyebrow: "Determinantes sociais, plano de cuidado e encaminhamentos", nome: "Gestão clínica da condição crônica" },
+      { id: "migracao", sigla: "MG", eyebrow: "Humanas → análogas, critérios, acompanhamento e PCDT", nome: "Migração para insulinas análogas" },
       { id: "autocuidado", sigla: "AA", eyebrow: "5 A's, metas SMART, metas glicêmicas e AMG", nome: "Autocuidado apoiado e monitorização" },
       { id: "utilitarios", sigla: "UC", eyebrow: "Apoio à decisão", nome: "Utilitários clínicos" }
     ],
@@ -108,7 +112,8 @@ self.GUIAS = [
       { rotulo: "Técnica com caneta", topico: "caneta-passo-a-passo" },
       { rotulo: "Metas", topico: "metas-glicemicas" },
       { rotulo: "Plano de cuidado", topico: "plano-cuidado-singular" },
-      { rotulo: "AMG e tiras", topico: "amg" }
+      { rotulo: "AMG e tiras", topico: "amg" },
+      { rotulo: "Quem migra", topico: "criterios-migracao" }
     ]
   },
   {
