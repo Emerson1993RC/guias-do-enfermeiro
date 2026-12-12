@@ -1,7 +1,7 @@
 /* Profilaxia da raiva humana — mapas de conduta rápida e ferramentas
    Fontes: cartazes MS "Profilaxia da Raiva Humana" (quadro e fluxograma, 2022); NT nº 8/2022-CGZV/DEIDT/SVS/MS;
    NT nº 134/2022-CGZV/DEIDT/SVS/MS; NT nº 160/2024-SVSA/SAPS/SESAI/MS; NT Conjunta nº 35/2026-CGGI/CGICI/DPNI/CGZHA/DEDT/SVSA/MS */
-(window.GUIA_TOPICOS = window.GUIA_TOPICOS || {}).antirrabica = (window.GUIA_TOPICOS.antirrabica || []).concat([
+(window.GUIA_TOPICOS = window.GUIA_TOPICOS || {}).raiva = (window.GUIA_TOPICOS.raiva || []).concat([
 {
   id: "mapa-atendimento", num: "01", titulo: "Mapa rápido: atendimento antirrábico", grupo: "mapas", pag: 5,
   fonte: "Cartazes MS 2022 (fluxograma e quadro) · NT 8/2022 itens 2.2–2.10 · NT 134/2022 · NT Conjunta 35/2026",
@@ -37,7 +37,7 @@
         "Infiltrar o máximo possível <b>dentro e ao redor</b> das lesões, recentes ou cicatrizadas; o que sobrar, IM no músculo mais próximo, respeitando o volume máximo",
         "Nunca no mesmo local nem na mesma seringa da vacina",
         "Depois do 7º dia da 1ª dose da vacina: soro <b>contraindicado</b>",
-        "Use a calculadora deste guia para dose, volume e frascos"] },
+        "Use a calculadora de soro deste guia para dose, volume e frascos"] },
       { tag: "Notificar", cor: "notif", titulo: "Ficha de Investigação de Atendimento Antirrábico Humano (Sinan) + registro das doses no SI-PNI", itens: [
         "Todo atendimento antirrábico é notificado, com ou sem indicação de profilaxia",
         "Registrar as doses aplicadas no SI-PNI e na caderneta: imunobiológico, data, lote, unidade e vacinador (NT 8/2022; NT 35/2026)"] },
@@ -53,11 +53,11 @@
       { quando: "Dia 10", oque: "Fim da observação do cão/gato (contado a partir da agressão)" },
       { quando: "Dia 14", oque: "4ª dose: esquema concluído" }
     ], nota: "Reexposição de quem já tinha esquema completo: só dias 0 e 3, sem soro." },
-    { t: "fichas", titulo: "Versão para imprimir", guia: "antirrabica", so: ["mapa-conduta-antirrabica.pdf", "cartaz-fluxograma-profilaxia-raiva-ms-2022.pdf", "cartaz-quadro-profilaxia-raiva-ms-2022.pdf"] }
+    { t: "fichas", titulo: "Versão para imprimir", guia: "raiva", so: ["mapa-conduta-antirrabica.pdf", "cartaz-fluxograma-profilaxia-raiva-ms-2022.pdf", "cartaz-quadro-profilaxia-raiva-ms-2022.pdf"] }
   ]
 },
 {
-  id: "decisor-conduta", num: "02", titulo: "Decisor de conduta (animal × exposição × vacina anterior)", grupo: "mapas", pag: 5,
+  id: "calc-conduta", num: "02", titulo: "Calculadora de conduta (animal × exposição × vacina anterior)", grupo: "mapas", pag: 5,
   fonte: "NT 8/2022 Quadro 3 e item 2.7 · Cartaz quadro MS 2022 · NT 134/2022 item 1.5 · NT 160/2024 item 7 · NT Conjunta 35/2026 itens 4.2 e 4.7",
   resumo: "Escolha o animal, o tipo de exposição e o histórico vacinal: o app mostra a conduta do quadro oficial já ajustada para quem foi vacinado antes.",
   secoes: [

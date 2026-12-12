@@ -23,11 +23,11 @@ Quarto documento incluído:
 
 **Sífilis** (PCDT IST 2022, PCDT de Transmissão Vertical 2020, Manual Técnico para o Diagnóstico da Sífilis 2021, Nota Informativa nº 2-SEI/2017 e Nota Técnica nº 14/2023-DATHI/SVSA/MS) — 21 tópicos em 5 grupos (mapas de conduta rápida, sífilis adquirida, sífilis na gestante, congênita e criança exposta, notificação), com infográficos de conduta para adquirida, gestante e congênita (também em PDF para imprimir), comparador de títulos de VDRL/RPR, fluxogramas laboratoriais e fichas de investigação do Sinan.
 
-**Profilaxia antirrábica** (cartazes do Ministério da Saúde 2022, NT nº 8/2022, NT nº 134/2022, NT nº 160/2024 e NT Conjunta nº 35/2026) — 16 tópicos em 5 grupos (mapa de conduta rápida, avaliação do acidente, imunobiológicos, situações especiais, notificação), com mapa de conduta (também em PDF), decisor animal × exposição × vacina anterior, calculadora de SAR/IGHAR com calendário das doses, cartazes oficiais, notas técnicas e a ficha do Sinan.
+**Profilaxia da Raiva Humana** (cartazes do Ministério da Saúde 2022, NT nº 8/2022, NT nº 134/2022, NT nº 160/2024 e NT Conjunta nº 35/2026) — 16 tópicos em 5 grupos (mapa de conduta rápida, avaliação do acidente, imunobiológicos, situações especiais, notificação), com mapa de conduta (também em PDF), calculadora de conduta (animal × exposição × vacina anterior), calculadora de SAR/IGHAR com calendário das doses, cartazes oficiais, notas técnicas, a ficha do Sinan e link para preenchê-la no Notificações Compulsórias — APS.
 
 ## Fichas para baixar
 
-Guias de agravos de notificação compulsória podem listar `fichas` em `guias/registro.js` (`titulo`, `desc`, `arquivo`, `tipo`, `tamanho`, `origem`) e o campo `notificacao`. Elas aparecem no card da biblioteca (selo “Notificação compulsória”), na página do guia, na página `#/fichas` e em qualquer tópico com a seção `{ t: "fichas", guia: "<id>" }`. O service worker coloca as fichas no cache para baixar offline.
+Guias de agravos de notificação compulsória podem listar `fichas` em `guias/registro.js` (`titulo`, `desc`, `arquivo`, `tipo`, `tamanho`, `origem`) e o campo `notificacao`. Elas aparecem no card da biblioteca (selo “Notificação compulsória”), na página do guia, na página `#/fichas` e em qualquer tópico com a seção `{ t: "fichas", guia: "<id>" }`. O service worker coloca as fichas no cache para baixar offline. O campo opcional `preencher` (`titulo`, `desc`, `url`, ou uma lista desses objetos) mostra, acima das fichas, um link para preencher a notificação on-line (ex.: Hanseníase → Notificações Compulsórias — APS).
 
 > Ferramenta de apoio. O conteúdo foi transcrito do PDF oficial; confirme sempre a conduta conforme o quadro do paciente e as diretrizes vigentes.
 
@@ -65,7 +65,7 @@ guias/<id>/topicos-N.js  conteúdo de cada documento
      ]);
    ```
 
-   Tipos de seção disponíveis: `texto`, `lista`, `box` (`v`: diag | trat | alerta | info), `esquemas`, `tabela`, `fluxo`, `duas`, `decisao`, `centor`, `sepse`, `calc`, `ccr`, `pqtu`, `desmame`, `gif`, `checklist`, `escore` (`dimensoes` [{nome, itens}], `faixas` [{ate, classe, rotulo, texto}]), `hipo`, `insulina`, `mapa` (infográfico em etapas: `etapas` [{tag, cor: diag | trat | alerta | info | notif | monit, titulo, itens, ramos}]), `linha` (linha do tempo: `marcos` [{quando, oque, destaque}]), `titulos` (comparador de títulos VDRL/RPR), `raivaconduta` (decisor da profilaxia antirrábica), `raivasoro` (calculadora de soro antirrábico e calendário). Cada tópico pode ter `fonte` (documento de origem) além de `pag`.
+   Tipos de seção disponíveis: `texto`, `lista`, `box` (`v`: diag | trat | alerta | info), `esquemas`, `tabela`, `fluxo`, `duas`, `decisao`, `centor`, `sepse`, `calc`, `ccr`, `pqtu`, `desmame`, `gif`, `checklist`, `escore` (`dimensoes` [{nome, itens}], `faixas` [{ate, classe, rotulo, texto}]), `hipo`, `insulina`, `mapa` (infográfico em etapas: `etapas` [{tag, cor: diag | trat | alerta | info | notif | monit, titulo, itens, ramos}]), `linha` (linha do tempo: `marcos` [{quando, oque, destaque}]), `titulos` (comparador de títulos VDRL/RPR), `raivaconduta` (calculadora de conduta antirrábica), `raivasoro` (calculadora de soro antirrábico e calendário). Cada tópico pode ter `fonte` (documento de origem) além de `pag`.
 
 2. Registre o documento em `guias/registro.js` (id, título, grupos, atalhos e a lista `arquivos`).
 3. Em `sw.js`, aumente `VERSAO` (ex.: `1.0.0` → `1.1.0`) para os aparelhos baixarem a novidade.

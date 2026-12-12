@@ -540,6 +540,9 @@
           </a>`).join("")}
       </div>`;
   }
+  function blocoPreencher(g) {
+    return g && g.preencher ? blocoLinks([].concat(g.preencher), "Preencher a notificação on-line") : "";
+  }
   function renderFichasSecao(s, id) {
     const g = guia(s.guia);
     const lista = ((g && g.fichas) || []).filter((f) => !s.so || s.so.includes(nomeArquivo(f)));
@@ -547,6 +550,7 @@
     return `
       <section class="card bloco" id="${id}">
         <h2>${s.titulo}</h2>
+        ${s.so ? "" : blocoPreencher(g)}
         <div class="fichas">${lista.map((f) => cartaoFicha(f)).join("")}</div>
         <p class="nota">Ficam salvas no celular para uso offline. No celular: “Baixar” guarda o arquivo; “Abrir” mostra o PDF para imprimir ou compartilhar.</p>
         ${s.so ? "" : blocoLinks(g.links)}
@@ -557,6 +561,7 @@
     return `
       <section class="card bloco fichas-guia" id="fichas">
         <div class="secao-grupo-cab" style="margin:0 0 8px"><div><p class="eyebrow">${esc(g.notificacao || "Formulários")}</p><h2 style="margin:0">Fichas e formulários para baixar</h2></div><span class="contador">${g.fichas.length} ${g.fichas.length > 1 ? "arquivos" : "arquivo"}</span></div>
+        ${blocoPreencher(g)}
         <div class="fichas">${g.fichas.map((f) => cartaoFicha(f)).join("")}</div>
         ${blocoLinks(g.links)}
       </section>`;
@@ -575,7 +580,7 @@
       ${com.map((g) => `
         <section class="secao-grupo">
           <div class="secao-grupo-cab"><div><p class="eyebrow">${esc(g.notificacao || "Formulários")}</p><h2><a href="#/${g.id}" style="color:inherit;text-decoration:none">${esc(g.titulo)}</a></h2></div><span class="contador">${g.fichas.length} ${g.fichas.length > 1 ? "arquivos" : "arquivo"}</span></div>
-          <div class="card bloco"><div class="fichas">${g.fichas.map((f) => cartaoFicha(f)).join("")}</div>${blocoLinks(g.links)}</div>
+          <div class="card bloco">${blocoPreencher(g)}<div class="fichas">${g.fichas.map((f) => cartaoFicha(f)).join("")}</div>${blocoLinks(g.links)}</div>
         </section>`).join("")}`;
   }
 

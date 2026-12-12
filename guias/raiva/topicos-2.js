@@ -1,7 +1,7 @@
 /* Profilaxia da raiva humana — avaliação do acidente e imunobiológicos */
-(window.GUIA_TOPICOS = window.GUIA_TOPICOS || {}).antirrabica = (window.GUIA_TOPICOS.antirrabica || []).concat([
+(window.GUIA_TOPICOS = window.GUIA_TOPICOS || {}).raiva = (window.GUIA_TOPICOS.raiva || []).concat([
 {
-  id: "tipos-exposicao", num: "04", titulo: "Tipos de exposição: contato indireto, leve e grave", grupo: "exposicao", pag: 5,
+  id: "primeiro-atendimento", num: "04", titulo: "Tipos de exposição: contato indireto, leve e grave", grupo: "exposicao", pag: 5,
   fonte: "Cartaz quadro MS 2022 · NT 8/2022 Quadro 3 · NT Conjunta 35/2026 item 4.2",
   resumo: "Contato indireto não tem indicação de profilaxia (exceto morcego). Leve = superficial no tronco ou membros. Grave = mucosa, cabeça, mãos, pés, profunda, múltipla/extensa ou por silvestre.",
   secoes: [
@@ -10,12 +10,19 @@
       ["<b>Leve</b>", "Mordedura ou arranhadura <b>superficial</b> no tronco ou nos membros, <b>exceto mãos e pés</b> · lambedura de lesões superficiais"],
       ["<b>Grave</b>", "Mordedura ou arranhadura nas <b>mucosas</b>, no <b>segmento cefálico</b>, nas <b>mãos</b> ou nos <b>pés</b> · múltiplas ou extensas, em qualquer região · <b>profunda</b>, mesmo que puntiforme · lambedura de lesões profundas ou de mucosas, mesmo que intactas · mordedura ou arranhadura causada por <b>mamífero silvestre</b>"]
     ], nota: "Fonte: cartaz quadro do Ministério da Saúde (2022), igual ao Quadro 3 da NT 8/2022." },
+    { t: "lista", titulo: "O que perguntar no acolhimento", itens: [
+      "Data e hora da exposição; local do corpo; ferimento único ou múltiplo; superficial, profundo ou dilacerante",
+      "Espécie do animal e se ele <b>pode ser observado por 10 dias</b> (cão ou gato); se tinha sinais sugestivos de raiva; se a agressão foi provocada",
+      "Antecedente de <b>vacina ou soro antirrábico</b> (pré ou pós-exposição), número de doses, data de conclusão e comprovante",
+      "Peso (para o soro), gestação e imunossupressão",
+      "Depois, use a <a href=\"#/raiva/calc-conduta\"><b>calculadora de conduta</b></a>"
+    ] },
     { t: "box", v: "info", titulo: "Por que mãos, pés, cabeça e mucosas são graves?", html: "<p>São regiões muito inervadas ou próximas do sistema nervoso central: o vírus chega mais rápido ao cérebro. Por isso, mesmo uma lesão pequena nessas áreas é grave.</p>" },
     { t: "box", v: "alerta", titulo: "Divergências entre as fontes (confira com a referência local)", html: "<ul><li><b>Contato indireto com morcego:</b> o <b>cartaz MS (jul/2022)</b> indica <b>vacina + soro</b>; o <b>Quadro 3 da NT 8/2022 (fev/2022)</b> indica só lavar e não fazer profilaxia. A NT 35/2026 reforça o soro em “exposição a morcegos, <b>independentemente do tipo de lesão</b>”. Este guia segue o cartaz e a NT 35/2026, que são mais recentes.</li><li><b>Critérios de gravidade da NT 35/2026:</b> a nota lista “mordeduras, arranhaduras ou <b>lambeduras em pele não íntegra</b>” e lesões em “cabeça, face, pescoço, mãos, pés ou <b>genitais</b>” como graves. O cartaz classifica a lambedura de lesões <b>superficiais</b> como <b>leve</b> e não cita genitais. Diante de lambedura de ferida, avalie a profundidade; para genitais, trate como mucosa (grave).</li><li><b>Cão/gato observável em acidente grave:</b> todas as fontes concordam: não iniciar a profilaxia e observar por 10 dias (NT 35/2026: não precisa de soro nem de vacina, “mesmo sendo acidente grave”).</li></ul>" }
   ]
 },
 {
-  id: "animais", num: "05", titulo: "Animal agressor: observável, produção, silvestre e baixo risco", grupo: "exposicao", pag: 2,
+  id: "animal-agressor", num: "05", titulo: "Animal agressor: observável, produção, silvestre e baixo risco", grupo: "exposicao", pag: 2,
   fonte: "NT 8/2022 itens 2.3–2.5 · NT 134/2022 itens 1.4–1.5 · Cartaz MS 2022",
   resumo: "Cão/gato observável e sem sinais: observar 10 dias. Silvestres (inclusive domiciliados) e morcegos: sempre grave. Animais de produção: avaliar o contato. Roedores urbanos e coelhos: baixo risco, sem profilaxia.",
   secoes: [
@@ -50,7 +57,7 @@
       ["<b>Leve</b>", "Lavar. Não iniciar. Observar 10 dias; se morrer, desaparecer ou tiver sinais: <b>vacina (0, 3, 7, 14)</b>", "Lavar. <b>Vacina (0, 3, 7, 14)</b>", "Lavar. <b>Vacina (0, 3, 7, 14)</b>", "Lavar. <b>Vacina + soro</b>", "Lavar. <b>Vacina + soro</b>"],
       ["<b>Grave</b>", "Lavar. Não iniciar. Observar 10 dias; se morrer, desaparecer ou tiver sinais: <b>vacina (0, 3, 7, 14) + soro</b>", "Lavar. <b>Vacina + soro</b>", "Lavar. <b>Vacina + soro</b>", "Lavar. <b>Vacina + soro</b>", "Lavar. <b>Vacina + soro</b>"]
     ], nota: "*Cartaz MS 2022. No Quadro 3 da NT 8/2022, o contato indireto com morcego aparece como “não indicar profilaxia”: ver as divergências no tópico 04. Soro = SAR 40 UI/kg ou IGHAR 20 UI/kg. Para quem já foi vacinado antes, ver o tópico Reexposição." },
-    { t: "fichas", titulo: "Cartazes oficiais", guia: "antirrabica", so: ["cartaz-quadro-profilaxia-raiva-ms-2022.pdf", "cartaz-fluxograma-profilaxia-raiva-ms-2022.pdf"] }
+    { t: "fichas", titulo: "Cartazes oficiais", guia: "raiva", so: ["cartaz-quadro-profilaxia-raiva-ms-2022.pdf", "cartaz-fluxograma-profilaxia-raiva-ms-2022.pdf"] }
   ]
 },
 {

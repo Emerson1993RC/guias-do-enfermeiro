@@ -1,5 +1,5 @@
 /* Profilaxia da raiva humana — situações especiais, pré-exposição e vigilância */
-(window.GUIA_TOPICOS = window.GUIA_TOPICOS || {}).antirrabica = (window.GUIA_TOPICOS.antirrabica || []).concat([
+(window.GUIA_TOPICOS = window.GUIA_TOPICOS || {}).raiva = (window.GUIA_TOPICOS.raiva || []).concat([
 {
   id: "reexposicao", num: "11", titulo: "Reexposição: quem já foi vacinado", grupo: "situacoes", pag: 3,
   fonte: "NT 8/2022 item 2.7 · NT 160/2024 item 7 · NT Conjunta 35/2026 item 4.7",
@@ -33,7 +33,7 @@
   ]
 },
 {
-  id: "grupos-especiais", num: "13", titulo: "Gestantes, crianças, imunocomprometidos e cloroquina", grupo: "situacoes", pag: 3,
+  id: "situacoes-especiais", num: "13", titulo: "Gestantes, crianças, imunocomprometidos e cloroquina", grupo: "situacoes", pag: 3,
   fonte: "NT 8/2022 item 2.6 · NT 160/2024 item 8 · NT Conjunta 35/2026 itens 4.2 e 4.7",
   resumo: "Gestação, amamentação e idade não contraindicam a vacina. Imunocomprometidos e usuários de cloroquina: via IM e sorologia. Soro em gestantes, crianças e imunocomprometidos: avaliar caso a caso.",
   secoes: [
@@ -92,7 +92,10 @@
       ["48–52 · Desfecho", "Condição final do animal após a observação · interrupção e motivo · busca do faltoso · evento adverso"]
     ] },
     { t: "box", v: "info", titulo: "Sobre a ficha disponível neste guia", html: "<p>A ficha anexada é a versão oficial do Sinan de 27/09/2005 (a que você já tinha no Drive). Ela ainda tem espaço para <b>5 doses</b> e lista laboratórios antigos, porque é anterior ao esquema atual de 4 doses (NT 8/2022): preencha só as 4 doses do esquema vigente. Confira com a vigilância do seu município se ela usa uma versão mais nova ou a ficha eletrônica do Sinan.</p>" },
-    { t: "fichas", titulo: "Ficha para imprimir", guia: "antirrabica", so: ["ficha-investigacao-atendimento-antirrabico-sinan.pdf"] }
+    { t: "fichas", titulo: "Ficha para imprimir", guia: "raiva", so: ["ficha-sinan-atendimento-antirrabico.pdf"] },
+    { t: "links", titulo: "Preencher a notificação on-line", itens: [
+      { titulo: "Notificações Compulsórias — APS: Atendimento Antirrábico Humano", desc: "Preenche a ficha oficial no navegador e gera o PDF pronto. Os dados do paciente ficam só no seu aparelho.", url: "https://notifica-aps-vjt.vercel.app/anti-rabico/" }
+    ] }
   ]
 },
 {
@@ -100,7 +103,7 @@
   fonte: "Ministério da Saúde — página “Raiva” (notas técnicas e publicações)",
   resumo: "Baixe as notas técnicas vigentes, os cartazes oficiais e a ficha do Sinan; acesse as páginas oficiais.",
   secoes: [
-    { t: "fichas", titulo: "Documentos salvos no app (funcionam offline)", guia: "antirrabica" },
+    { t: "fichas", titulo: "Documentos salvos no app (funcionam offline)", guia: "raiva" },
     { t: "links", titulo: "Fontes oficiais", itens: [
       { titulo: "Raiva — Ministério da Saúde", desc: "Página oficial: prevenção, pré-exposição, o que fazer após a exposição.", url: "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/r/raiva" },
       { titulo: "Notas técnicas e informativas sobre raiva", desc: "NT 8/2022, 134/2022, 160/2024, NT Conjunta 35/2026 e outras.", url: "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/r/raiva/notas-tecnicas-e-informativas" },

@@ -50,6 +50,7 @@ self.GUIAS = [
       { titulo: "Avaliação Neurológica Simplificada (ANS) e grau de incapacidade física", desc: "Formulário do Ministério da Saúde para o diagnóstico, a cada 3 meses e na alta.", arquivo: "guias/hanseniase/fichas/formulario-avaliacao-neurologica-simplificada.pdf", tipo: "PDF", tamanho: "590 KB", origem: "Ministério da Saúde" },
       { titulo: "Solicitação de baciloscopia (hanseníase)", desc: "Pedido do exame com diagrama corporal e campo de resultado (IB).", arquivo: "guias/hanseniase/fichas/solicitacao-baciloscopia-sobral.pdf", tipo: "PDF", tamanho: "165 KB", origem: "Prefeitura de Sobral · CRIS" }
     ],
+    preencher: { titulo: "Preencher a ficha de notificação SINAN de Hanseníase", desc: "Notificações Compulsórias — APS: preenche a ficha oficial no navegador e gera o PDF pronto. Os dados do paciente ficam só no seu aparelho.", url: "https://notifica-aps-vjt.vercel.app/hanseniase/" },
     links: [
       { titulo: "Portal Sinan — fichas por doença e agravo", desc: "Ficha de notificação/investigação da hanseníase e instruções de preenchimento.", url: "https://portalsinan.saude.gov.br/doencas-e-agravos" }
     ],
@@ -164,6 +165,10 @@ self.GUIAS = [
     pdf: "guias/sifilis/pcdt-ist-2022.pdf",
     cor: "#b0306a",
     notificacao: "Notificação compulsória (Sinan): sífilis adquirida, em gestante e congênita",
+    preencher: [
+      { titulo: "Preencher a ficha SINAN de Sífilis em gestante", desc: "Notificações Compulsórias — APS: preenche a ficha oficial no navegador e gera o PDF pronto. Os dados da paciente ficam só no seu aparelho.", url: "https://notifica-aps-vjt.vercel.app/sifilis-gestante/" },
+      { titulo: "Preencher a ficha SINAN de Sífilis adquirida", desc: "Notificações Compulsórias — APS: mesma ficha oficial do Sinan, preenchida no navegador e baixada em PDF.", url: "https://notifica-aps-vjt.vercel.app/sifilis-adquirida/" }
+    ],
     arquivos: ["guias/sifilis/topicos-1.js", "guias/sifilis/topicos-2.js", "guias/sifilis/topicos-3.js"],
     fichas: [
       { titulo: "Mapa de conduta rápida — Sífilis adquirida (para imprimir)", desc: "Infográfico A4: testar, tratar, notificar, parcerias e monitoramento.", arquivo: "guias/sifilis/fichas/mapa-conduta-sifilis-adquirida.pdf", tipo: "PDF", tamanho: "204 KB", origem: "Guia + Enfermagem · PCDT IST 2022" },
@@ -194,28 +199,31 @@ self.GUIAS = [
     ]
   },
   {
-    id: "antirrabica",
+    id: "raiva",
     sigla: "RAI",
-    titulo: "Profilaxia antirrábica",
+    titulo: "Profilaxia da Raiva Humana",
     subtitulo: "Atendimento antirrábico humano: mapa de conduta, decisor animal × exposição, vacina, soro, reexposição e notificação",
     fonte: "Ministério da Saúde · Cartazes de profilaxia da raiva humana 2022 · NT nº 8/2022 · NT nº 134/2022 · NT nº 160/2024 · NT Conjunta nº 35/2026",
-    pdf: "guias/antirrabica/fichas/nt-08-2022-profilaxia-raiva.pdf",
-    cor: "#0f7a5a",
-    notificacao: "Atendimento antirrábico humano — notificação no Sinan (Ficha de Investigação de Atendimento Antirrábico Humano)",
-    arquivos: ["guias/antirrabica/topicos-1.js", "guias/antirrabica/topicos-2.js", "guias/antirrabica/topicos-3.js"],
+    pdf: "guias/raiva/nota-tecnica-8-2022-profilaxia-raiva.pdf",
+    cor: "#b7791f",
+    notificacao: "Atendimento antirrábico humano: notificar no Sinan (CID W64)",
+    preencher: { titulo: "Preencher a ficha de Atendimento Antirrábico Humano", desc: "Notificações Compulsórias — APS: preenche a ficha oficial no navegador e gera o PDF pronto. Os dados do paciente ficam só no seu aparelho.", url: "https://notifica-aps-vjt.vercel.app/anti-rabico/" },
+    arquivos: ["guias/raiva/topicos-1.js", "guias/raiva/topicos-2.js", "guias/raiva/topicos-3.js"],
     fichas: [
-      { titulo: "Mapa de conduta rápida — Atendimento antirrábico (para imprimir)", desc: "Infográfico A4: lavar, classificar animal e exposição, vacina anterior, vacina ± soro, notificar e agendar.", arquivo: "guias/antirrabica/fichas/mapa-conduta-antirrabica.pdf", tipo: "PDF", tamanho: "230 KB", origem: "Guia + Enfermagem · MS 2022–2026" },
-      { titulo: "Cartaz — Fluxograma da profilaxia da raiva humana", desc: "Cartaz oficial do Ministério da Saúde (2022).", arquivo: "guias/antirrabica/fichas/cartaz-fluxograma-profilaxia-raiva-ms-2022.pdf", tipo: "PDF", tamanho: "1,1 MB", origem: "Ministério da Saúde" },
-      { titulo: "Cartaz — Quadro da profilaxia da raiva humana", desc: "Quadro oficial exposição × animal agressor (2022).", arquivo: "guias/antirrabica/fichas/cartaz-quadro-profilaxia-raiva-ms-2022.pdf", tipo: "PDF", tamanho: "570 KB", origem: "Ministério da Saúde" },
-      { titulo: "Ficha de investigação — Atendimento antirrábico humano (Sinan)", desc: "Ficha oficial do Sinan (versão 27/09/2005).", arquivo: "guias/antirrabica/fichas/ficha-investigacao-atendimento-antirrabico-sinan.pdf", tipo: "PDF", tamanho: "22 KB", origem: "Ministério da Saúde · Sinan" },
-      { titulo: "Nota Técnica nº 8/2022 — Atualização da profilaxia pré, pós e reexposição", desc: "Protocolo vigente: esquemas, soro, reexposição, faltosos, Quadro 3 e fluxograma.", arquivo: "guias/antirrabica/fichas/nt-08-2022-profilaxia-raiva.pdf", tipo: "PDF", tamanho: "1,1 MB", origem: "Ministério da Saúde" },
-      { titulo: "Nota Técnica nº 134/2022 — Uso racional de SAR e IGHAR", desc: "Infiltração só na ferida, um frasco por vez, fracionamento, animais de baixo risco.", arquivo: "guias/antirrabica/fichas/nt-134-2022-escassez-soro.pdf", tipo: "PDF", tamanho: "174 KB", origem: "Ministério da Saúde" },
-      { titulo: "Nota Técnica nº 160/2024 — PrEP na Amazônia Legal", desc: "Pré-exposição para comunidades de difícil acesso (2024–2027).", arquivo: "guias/antirrabica/fichas/nt-160-2024-prep-amazonia.pdf", tipo: "PDF", tamanho: "114 KB", origem: "Ministério da Saúde" },
-      { titulo: "Nota Técnica Conjunta nº 35/2026 — Soro VINRAB 1000 UI e uso do soro", desc: "Novo SAR na rede, critérios de indicação, regra do soro uma vez na vida, diluição.", arquivo: "guias/antirrabica/fichas/ntc-35-2026-soro-vinrab.pdf", tipo: "PDF", tamanho: "167 KB", origem: "Ministério da Saúde" }
+      { titulo: "Mapa de conduta rápida — Atendimento antirrábico (para imprimir)", desc: "Infográfico A4: lavar, classificar animal e exposição, vacina anterior, vacina ± soro, notificar e agendar.", arquivo: "guias/raiva/fichas/mapa-conduta-antirrabica.pdf", tipo: "PDF", tamanho: "230 KB", origem: "Guia + Enfermagem · MS 2022–2026" },
+      { titulo: "Cartaz — Fluxograma da profilaxia da raiva humana", desc: "Cartaz oficial do Ministério da Saúde (2022).", arquivo: "guias/raiva/fichas/cartaz-fluxograma-profilaxia-raiva-ms-2022.pdf", tipo: "PDF", tamanho: "1,1 MB", origem: "Ministério da Saúde" },
+      { titulo: "Cartaz — Quadro da profilaxia da raiva humana", desc: "Quadro oficial exposição × animal agressor (2022).", arquivo: "guias/raiva/fichas/cartaz-quadro-profilaxia-raiva-ms-2022.pdf", tipo: "PDF", tamanho: "570 KB", origem: "Ministério da Saúde" },
+      { titulo: "Ficha de investigação — Atendimento antirrábico humano (Sinan)", desc: "Ficha oficial do Sinan (versão 27/09/2005).", arquivo: "guias/raiva/fichas/ficha-sinan-atendimento-antirrabico.pdf", tipo: "PDF", tamanho: "22 KB", origem: "Ministério da Saúde · Sinan" },
+      { titulo: "Nota Técnica nº 8/2022 — Atualização da profilaxia pré, pós e reexposição", desc: "Protocolo vigente: esquemas, soro, reexposição, faltosos, Quadro 3 e fluxograma.", arquivo: "guias/raiva/nota-tecnica-8-2022-profilaxia-raiva.pdf", tipo: "PDF", tamanho: "1,1 MB", origem: "Ministério da Saúde" },
+      { titulo: "Nota Técnica nº 134/2022 — Uso racional de SAR e IGHAR", desc: "Infiltração só na ferida, um frasco por vez, fracionamento, animais de baixo risco.", arquivo: "guias/raiva/fichas/nt-134-2022-escassez-soro.pdf", tipo: "PDF", tamanho: "174 KB", origem: "Ministério da Saúde" },
+      { titulo: "Nota Técnica nº 160/2024 — PrEP na Amazônia Legal", desc: "Pré-exposição para comunidades de difícil acesso (2024–2027).", arquivo: "guias/raiva/fichas/nt-160-2024-prep-amazonia.pdf", tipo: "PDF", tamanho: "114 KB", origem: "Ministério da Saúde" },
+      { titulo: "Nota Técnica Conjunta nº 35/2026 — Soro VINRAB 1000 UI e uso do soro", desc: "Novo SAR na rede, critérios de indicação, regra do soro uma vez na vida, diluição.", arquivo: "guias/raiva/fichas/nota-tecnica-conjunta-35-2026-soro-antirrabico.pdf", tipo: "PDF", tamanho: "167 KB", origem: "Ministério da Saúde" }
     ],
     links: [
       { titulo: "Raiva — Ministério da Saúde", desc: "Página oficial com prevenção, PrEP e conduta após a exposição.", url: "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/r/raiva" },
-      { titulo: "Notas técnicas e informativas sobre raiva", desc: "Lista oficial das notas vigentes.", url: "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/r/raiva/notas-tecnicas-e-informativas" }
+      { titulo: "Notas técnicas e informativas sobre raiva", desc: "Lista oficial das notas vigentes.", url: "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/r/raiva/notas-tecnicas-e-informativas" },
+      { titulo: "Nota Técnica nº 8/2022 — protocolo de profilaxia pré, pós e reexposição", desc: "Documento base do esquema atual (Ministério da Saúde).", url: "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/notas-tecnicas/2022/copy_of_nota-tecnica-n-8_2022-cgzv_deidt_svs_ms.pdf/view" },
+      { titulo: "Portal Sinan — fichas por doença e agravo", desc: "Ficha de atendimento antirrábico humano e instruções de preenchimento.", url: "https://portalsinan.saude.gov.br/doencas-e-agravos" }
     ],
     grupos: [
       { id: "mapas", sigla: "MR", eyebrow: "Infográfico e ferramentas", nome: "Mapa de conduta rápida" },
@@ -226,7 +234,7 @@ self.GUIAS = [
     ],
     atalhos: [
       { rotulo: "Mapa rápido", topico: "mapa-atendimento" },
-      { rotulo: "Decisor de conduta", topico: "decisor-conduta" },
+      { rotulo: "Calculadora de conduta", topico: "calc-conduta" },
       { rotulo: "Calcular soro", topico: "calculadora-soro" },
       { rotulo: "Quadro oficial", topico: "quadro-conduta" },
       { rotulo: "Reexposição", topico: "reexposicao" },
