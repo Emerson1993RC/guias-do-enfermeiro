@@ -539,7 +539,7 @@
       </div>`;
   }
   function blocoPreencher(g) {
-    return g && g.preencher ? blocoLinks([g.preencher], "Preencher a notificação on-line") : "";
+    return g && g.preencher ? blocoLinks([].concat(g.preencher), "Preencher a notificação on-line") : "";
   }
   function renderFichasSecao(s, id) {
     const g = guia(s.guia);

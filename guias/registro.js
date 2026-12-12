@@ -165,6 +165,10 @@ self.GUIAS = [
     pdf: "guias/sifilis/pcdt-ist-2022.pdf",
     cor: "#b0306a",
     notificacao: "Notificação compulsória (Sinan): sífilis adquirida, em gestante e congênita",
+    preencher: [
+      { titulo: "Preencher a ficha SINAN de Sífilis em gestante", desc: "Notificações Compulsórias — APS: preenche a ficha oficial no navegador e gera o PDF pronto. Os dados da paciente ficam só no seu aparelho.", url: "https://notifica-aps-vjt.vercel.app/sifilis-gestante/" },
+      { titulo: "Preencher a ficha SINAN de Sífilis adquirida", desc: "Notificações Compulsórias — APS: mesma ficha oficial do Sinan, preenchida no navegador e baixada em PDF.", url: "https://notifica-aps-vjt.vercel.app/sifilis-adquirida/" }
+    ],
     arquivos: ["guias/sifilis/topicos-1.js", "guias/sifilis/topicos-2.js", "guias/sifilis/topicos-3.js"],
     fichas: [
       { titulo: "Mapa de conduta rápida — Sífilis adquirida (para imprimir)", desc: "Infográfico A4: testar, tratar, notificar, parcerias e monitoramento.", arquivo: "guias/sifilis/fichas/mapa-conduta-sifilis-adquirida.pdf", tipo: "PDF", tamanho: "204 KB", origem: "Guia + Enfermagem · PCDT IST 2022" },
