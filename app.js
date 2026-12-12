@@ -241,6 +241,8 @@
       case "mapa": return renderMapa(s, id);
       case "linha": return renderLinha(s, id);
       case "titulos": return renderTitulos(s, id);
+      case "raivaconduta": return renderRaivaConduta(s, id);
+      case "raivasoro": return renderRaivaSoro(s, id);
       case "hipo": return renderHipo(s, id);
       case "insulina": return renderInsulina(s, id);
       case "fichas": return renderFichasSecao(s, id);
@@ -675,6 +677,42 @@
       </section>`;
   }
 
+  function renderRaivaConduta(s, id) {
+    const sel = (k, rot, ops) => `<div class="campo"><label for="${id}-${k}">${rot}</label><select id="${id}-${k}" data-k="${k}">${ops.map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}</select></div>`;
+    return `
+      <section class="card bloco" id="${id}">
+        <h2>${s.titulo}</h2>
+        <div class="ferramenta" data-ferramenta="raivaconduta">
+          <div class="campos" style="grid-template-columns:1fr">
+            ${sel("an", "Animal agressor", [["caoobs", "Cão ou gato observável, sem sinais de raiva"], ["caonao", "Cão ou gato NÃO observável, com sinais, morto ou desaparecido"], ["prod", "Mamífero de produção (bovino, equino, caprino, ovino, suíno, búfalo)"], ["silv", "Mamífero silvestre (macaco, sagui, raposa, quati, capivara…), mesmo domiciliado"], ["morc", "Morcego"], ["roed", "Rato, camundongo, hamster, porquinho-da-índia ou coelho"]])}
+            ${sel("ex", "Tipo de exposição", [["leve", "Leve: superficial no tronco ou membros (exceto mãos e pés)"], ["grave", "Grave: mucosa, cabeça, mãos, pés, profunda, múltipla ou extensa"], ["ind", "Contato indireto: tocar, alimentar, lambedura em pele íntegra"]])}
+            ${sel("hist", "Vacina antirrábica anterior (comprovada)", [["nunca", "Nunca, só 1 dose, ou sem comprovação"], ["prep", "PrEP completa (2 doses), em qualquer tempo"], ["pepc", "PEP completa há menos de 90 dias"], ["pepi", "PEP incompleta (2 ou mais doses) há menos de 90 dias"], ["pep90", "PEP com 2 ou mais doses há 90 dias ou mais"]])}
+          </div>
+          <div class="radios"><label><input type="checkbox" data-k="imuno">Imunocomprometido (doença ou medicamento)</label></div>
+          <div class="resultado" data-saida></div>
+          ${s.nota ? `<p class="nota">${s.nota}</p>` : ""}
+        </div>
+      </section>`;
+  }
+
+  function renderRaivaSoro(s, id) {
+    return `
+      <section class="card bloco" id="${id}">
+        <h2>${s.titulo}</h2>
+        <div class="ferramenta" data-ferramenta="raivasoro">
+          <div class="campos">
+            <div class="campo"><label for="${id}-peso">Peso (kg)</label><input id="${id}-peso" data-k="peso" type="number" min="1" max="250" step="0.1" inputmode="decimal" placeholder="ex.: 70"></div>
+            <div class="campo"><label for="${id}-prod">Imunobiológico</label><select id="${id}-prod" data-k="prod"><option value="sar">SAR (soro heterólogo) · 40 UI/kg · 200 UI/mL</option><option value="ighar">IGHAR (imunoglobulina humana) · 20 UI/kg · 150 UI/mL</option></select></div>
+            <div class="campo"><label for="${id}-idade">Faixa etária (volume máximo IM)</label><select id="${id}-idade" data-k="idade"><option value="adulto">Adulto</option><option value="adol">Adolescente</option><option value="6a14">6 a 14 anos</option><option value="3a6">3 a 6 anos</option><option value="lact">Lactente</option></select></div>
+            <div class="campo"><label for="${id}-d0">Data da 1ª dose da vacina (dia 0)</label><input id="${id}-d0" data-k="d0" type="date"></div>
+          </div>
+          <div class="resultado" data-saida="dose">Informe o peso.</div>
+          <div class="resultado" data-saida="datas">Informe a data da 1ª dose para ver o calendário.</div>
+          ${s.nota ? `<p class="nota">${s.nota}</p>` : ""}
+        </div>
+      </section>`;
+  }
+
   function renderHipo(s, id) {
     return `
       <section class="card bloco" id="${id}">
@@ -930,6 +968,67 @@
         out.innerHTML = txt;
       };
       el.addEventListener("change", upd); el.addEventListener("input", upd); upd();
+    });
+
+    $$('[data-ferramenta="raivaconduta"]', raiz).forEach((el) => {
+      const out = $("[data-saida]", el);
+      const v = (k) => $(`[data-k="${k}"]`, el).value;
+      const VAC = "<b>vacina nos dias 0, 3, 7 e 14</b> (ID ou IM)";
+      const SORO = "<b>soro</b> (SAR 40 UI/kg ou IGHAR 20 UI/kg) no dia 0, infiltrando a lesão";
+      const upd = () => {
+        const an = v("an"), ex = v("ex"), hist = v("hist"), imuno = $('[data-k="imuno"]', el).checked;
+        let base, classe, txt, extra = [];
+        // 1) conduta do quadro oficial (pessoa não vacinada)
+        if (an === "roed") base = "nada";
+        else if (ex === "ind") base = an === "morc" ? "vs" : "nada";
+        else if (an === "caoobs") base = "obs";
+        else if (an === "silv" || an === "morc" || ex === "grave") base = "vs";
+        else base = "v";
+        if (an === "roed") extra.push("Roedores urbanos ou de criação e coelhos são de baixo risco (NT 134/2022). Outros roedores silvestres (capivara, por exemplo) entram como silvestres.");
+        if (an === "morc" && ex === "ind") extra.push("<b>Divergência:</b> o cartaz MS 2022 indica vacina + soro no contato indireto com morcego; o Quadro 3 da NT 8/2022 indica não fazer profilaxia. O app segue o cartaz e a NT 35/2026 (morcego, independentemente do tipo de lesão).");
+        if (an === "prod") extra.push("Animal de produção: confirme se houve contato direto (por exemplo, mão na boca do animal ao tentar “desengasgá-lo”).");
+        // 2) ajuste pelo histórico vacinal
+        const previo = hist !== "nunca";
+        const reexp = { prep: "Vacina nos <b>dias 0 e 3</b>, <b>sem soro</b> (PrEP completa).", pepc: "<b>Não indicar profilaxia</b>: PEP completa há menos de 90 dias. Sem soro.", pepi: "Aplicar só as <b>doses que faltam</b> do esquema anterior. Sem soro.", pep90: "Vacina nos <b>dias 0 e 3</b>, <b>sem soro</b> (≥ 2 doses de PEP há 90 dias ou mais)." };
+        if (base === "nada") { classe = "baixo"; txt = `<span class="grande">Não indicar profilaxia</span><br>Lavar com água e sabão. Notificar o atendimento.`; }
+        else if (base === "obs") {
+          classe = "baixo";
+          const se = previo ? reexp[hist] : ex === "grave" ? `${VAC} + ${SORO}` : VAC;
+          txt = `<span class="grande">Não iniciar: observar o animal por 10 dias</span><br>Lavar com água e sabão e notificar. Vivo e saudável no 10º dia → encerrar o caso.<br>Se o animal <b>morrer, desaparecer ou tiver sinais de raiva</b>: ${se}`;
+          if (ex === "grave") extra.push("NT 35/2026: cão de domicílio ou comunitário, saudável e observável não precisa de soro nem de vacina, mesmo em acidente grave.");
+        } else if (previo) { classe = hist === "pepc" ? "baixo" : "medio"; txt = `<span class="grande">Reexposição</span><br>Lavar com água e sabão e notificar. ${reexp[hist]}`; extra.push("Vale só com comprovação (caderneta ou SI-PNI). Sem comprovação → marque “Nunca”. Quem tem esquema completo não recebe soro, mesmo em exposição grave por morcego (NT 35/2026)."); }
+        else if (base === "v") { classe = "medio"; txt = `<span class="grande">Vacina</span><br>Lavar com água e sabão, ${VAC} e notificar. Sem soro (exposição leve).`; }
+        else { classe = "alto"; txt = `<span class="grande">Vacina + soro</span><br>Lavar com água e sabão, ${VAC} + ${SORO}; o restante IM no músculo mais próximo. Soro até o 7º dia após a 1ª dose, no máximo. Notificar.`; }
+        if (imuno && base !== "nada") { classe = "alto"; extra.unshift("<b>Imunocomprometido:</b> avaliação individual com a referência (NT 8/2022). Preferir via IM; sorologia a partir do 14º dia após a última dose. NT 35/2026: é a exceção à regra do “soro uma vez na vida”, ou seja, recebe soro e vacina quando a exposição indicar, e o imunocomprometido grave pode precisar de soro mesmo com vacinação anterior. Acompanhamento médico indispensável."); }
+        out.className = "resultado " + classe;
+        out.innerHTML = txt + (extra.length ? `<ul style="margin:8px 0 0;padding-left:18px">${extra.map((x) => `<li>${x}</li>`).join("")}</ul>` : "");
+      };
+      el.addEventListener("change", upd); upd();
+    });
+
+    $$('[data-ferramenta="raivasoro"]', raiz).forEach((el) => {
+      const outD = $('[data-saida="dose"]', el), outT = $('[data-saida="datas"]', el);
+      const v = (k) => $(`[data-k="${k}"]`, el).value;
+      const MAXIM = { adulto: "deltoide 1,0 mL (até 2 mL) · ventroglúteo, dorsoglúteo ou vasto lateral 4,0 mL (até 5 mL)", adol: "deltoide 1,0 mL · ventroglúteo/dorsoglúteo 2,0–2,5 mL · vasto lateral 1,5–2,0 mL", "6a14": "deltoide 0,5 mL · ventroglúteo/dorsoglúteo 1,5–2,0 mL · vasto lateral 1,5 mL", "3a6": "ventroglúteo 1,5 mL · dorsoglúteo 1,0 mL · vasto lateral 1,5 mL (deltoide não)", lact: "somente vasto lateral, 1,0 mL" };
+      const dataBR = (d) => d.toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" });
+      const upd = () => {
+        const p = parseFloat(String(v("peso")).replace(",", "."));
+        if (!(p > 0)) { outD.className = "resultado"; outD.textContent = "Informe o peso."; }
+        else {
+          const sar = v("prod") === "sar", uikg = sar ? 40 : 20, conc = sar ? 200 : 150;
+          const ui = p * uikg, ml = ui / conc;
+          const frascos = sar ? `<br>Frascos de SAR de 5 mL (1.000 UI): até <b>${Math.ceil(ml / 5 - 1e-9)}</b> — abra um de cada vez e só abra o próximo se faltar volume para infiltrar a ferida.` : `<br>Confira o volume do frasco de IGHAR disponível; abra um de cada vez.`;
+          outD.className = "resultado medio";
+          outD.innerHTML = `<span class="grande">${fmt(ui)} UI = ${fmt(ml)} mL de ${sar ? "SAR" : "IGHAR"}</span><br>${fmt(p)} kg × ${uikg} UI/kg ÷ ${conc} UI/mL. Não exceder esta dose.${frascos}<br>Infiltrar o máximo na(s) lesão(ões). Volume máximo IM por músculo nesta idade: ${MAXIM[v("idade")]}. Nunca no mesmo local da vacina.`;
+        }
+        const d0 = v("d0");
+        if (!d0) { outT.className = "resultado"; outT.textContent = "Informe a data da 1ª dose para ver o calendário."; return; }
+        const base = new Date(d0 + "T00:00:00Z");
+        const dia = (n) => { const d = new Date(base); d.setUTCDate(d.getUTCDate() + n); return dataBR(d); };
+        outT.className = "resultado baixo";
+        outT.innerHTML = `<span class="grande">Calendário da PEP</span><br><b>Dia 0:</b> ${dia(0)} (1ª dose + soro, se indicado)<br><b>Dia 3:</b> ${dia(3)}<br><b>Dia 7:</b> ${dia(7)} — último dia para o soro<br><b>Dia 14:</b> ${dia(14)} (esquema concluído)<br><small>Reexposição com esquema completo: só dia 0 e dia 3 (${dia(3)}). Se faltar, aplicar no dia em que voltar e manter os intervalos seguintes.</small>`;
+      };
+      el.addEventListener("input", upd); el.addEventListener("change", upd); upd();
     });
 
     $$('[data-ferramenta="hipo"]', raiz).forEach((el) => {

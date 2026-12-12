@@ -1,7 +1,7 @@
 /* Sífilis em gestante, congênita e vigilância — PCDT IST 2022 (5.9.1, cap. 6, cap. 15) e NT 14/2023 */
 (window.GUIA_TOPICOS = window.GUIA_TOPICOS || {}).sifilis = (window.GUIA_TOPICOS.sifilis || []).concat([
 {
-  id: "gestante-manejo", num: "12", titulo: "Sífilis na gestante: testagem, tratamento e seguimento", grupo: "gestante", pag: 67,
+  id: "gestante-manejo", num: "13", titulo: "Sífilis na gestante: testagem, tratamento e seguimento", grupo: "gestante", pag: 67,
   fonte: "PCDT IST 2022 · seção 5.9.1 e Figura 6 · Nota Técnica nº 14/2023-DATHI/SVSA/MS",
   resumo: "Testar na 1ª consulta, no 3º trimestre e no parto. TR reagente = tratar na hora (assintomática → 3 doses). Intervalo de 7 dias (tolerância até 9). VDRL mensal. Pré-natal do parceiro.",
   secoes: [
@@ -26,7 +26,7 @@
   ]
 },
 {
-  id: "gestante-resposta", num: "13", titulo: "Gestante: resposta ao tratamento e reinfecção", grupo: "gestante", pag: 81,
+  id: "gestante-resposta", num: "14", titulo: "Gestante: resposta ao tratamento e reinfecção", grupo: "gestante", pag: 81,
   fonte: "PCDT IST 2022 · seções 5.7, 5.9.1 e 6.1",
   resumo: "Resposta adequada: queda de 2 diluições em 3 meses ou 4 em 6 meses (ou 2 diluições em 6/12 meses). Título ≤ 1:4 pode ficar estável. Aumento de 2 diluições = retratar gestante e parceria.",
   secoes: [
@@ -40,7 +40,7 @@
   ]
 },
 {
-  id: "avaliacao-rn", num: "14", titulo: "Avaliação do recém-nascido de mãe com sífilis", grupo: "congenita", pag: 80,
+  id: "avaliacao-rn", num: "15", titulo: "Avaliação do recém-nascido de mãe com sífilis", grupo: "congenita", pag: 80,
   fonte: "PCDT IST 2022 · seções 6.1–6.2.2, Figura 7 e Quadro 21",
   resumo: "Mãe adequadamente tratada → RN exposto (não notificar se tudo normal). Mãe não tratada ou inadequada → sífilis congênita (notificar). VDRL pareado em sangue periférico; nunca de cordão.",
   secoes: [
@@ -56,7 +56,7 @@
   ]
 },
 {
-  id: "sc-clinica", num: "15", titulo: "Manifestações da sífilis congênita", grupo: "congenita", pag: 88,
+  id: "sc-clinica", num: "16", titulo: "Manifestações da sífilis congênita", grupo: "congenita", pag: 88,
   fonte: "PCDT IST 2022 · seção 6.3.1, Quadros 23 e 24",
   resumo: "Precoce (até 2 anos): hepatoesplenomegalia, icterícia, rinite sifilítica, exantema palmoplantar, pseudoparalisia de Parrot, periostite. Tardia (após 2 anos): nariz em sela, dentes de Hutchinson, ceratite, surdez.",
   secoes: [
@@ -82,7 +82,7 @@
   ]
 },
 {
-  id: "sc-exames-tratamento", num: "16", titulo: "Sífilis congênita: exames e tratamento", grupo: "congenita", pag: 93,
+  id: "sc-exames-tratamento", num: "17", titulo: "Sífilis congênita: exames e tratamento", grupo: "congenita", pag: 93,
   fonte: "PCDT IST 2022 · seções 6.3.2–6.4, Quadros 25 e 26, Figura 8",
   resumo: "Investigação: hemograma, plaquetas, função hepática/renal, líquor, RX de ossos longos e tórax. Tratamento: benzatina dose única (só se tudo normal e TNT não reagente), procaína ou cristalina por 10 dias; neurossífilis = cristalina.",
   secoes: [
@@ -110,7 +110,7 @@
   ]
 },
 {
-  id: "fluxo-maternidade", num: "17", titulo: "Fluxograma da maternidade (Figura 9)", grupo: "congenita", pag: 100,
+  id: "fluxo-maternidade", num: "18", titulo: "Fluxograma da maternidade (Figura 9)", grupo: "congenita", pag: 100,
   fonte: "PCDT IST 2022 · Figura 9",
   resumo: "Passo a passo SIM/NÃO para RN de mãe com sífilis na gestação ou no parto: tratamento materno, TNT pareado, exame físico, exames e líquor.",
   secoes: [
@@ -124,7 +124,7 @@
   ]
 },
 {
-  id: "seguimento-crianca", num: "18", titulo: "Seguimento da criança exposta e com SC na APS", grupo: "congenita", pag: 86,
+  id: "seguimento-crianca", num: "19", titulo: "Seguimento da criança exposta e com SC na APS", grupo: "congenita", pag: 86,
   fonte: "PCDT IST 2022 · seções 6.2.3 e 6.3.4, Quadros 21, 22 e 27, Figura 10",
   resumo: "Puericultura na 1ª semana e nos meses 1, 2, 4, 6, 9, 12 e 18. TNT com 1, 3, 6, 12 e 18 meses. SC: oftalmo, audiologia e neuro semestrais por 2 anos. Falha = líquor + penicilina 10 dias.",
   secoes: [
@@ -150,7 +150,7 @@
   ]
 },
 {
-  id: "definicao-caso", num: "19", titulo: "Definição de caso e notificação", grupo: "vigilancia", pag: 185,
+  id: "definicao-caso", num: "20", titulo: "Definição de caso e notificação", grupo: "vigilancia", pag: 185,
   fonte: "PCDT IST 2022 · Quadros 53 a 56",
   resumo: "Sífilis adquirida, em gestante e congênita são de notificação compulsória (Sinan). Critérios das três definições de caso; cicatriz sorológica não se notifica.",
   secoes: [
@@ -168,6 +168,7 @@
       ["2 (criança &lt; 13 anos)", "Pelo menos um: manifestação clínica, liquórica ou radiológica de SC <b>E</b> TNT reagente · TNT do lactente ≥ 2 diluições acima do materno (amostras simultâneas no parto) · TNT ascendente ≥ 2 diluições no seguimento · TNT ainda reagente após 6 meses em criança tratada no período neonatal · treponêmico reagente após 18 meses sem diagnóstico prévio de SC"],
       ["3", "Evidência microbiológica de <i>T. pallidum</i> (secreção nasal, lesão cutânea, biópsia ou necrópsia de criança, aborto ou natimorto)"]
     ], nota: "Tratamento adequado = completo para o estágio, com benzatina, iniciado até 30 dias antes do parto. O tratamento da parceria NÃO entra na definição de caso (mas deve ser feito para evitar reinfecção). Na situação 2, afastar sífilis adquirida por violência sexual." },
+    { t: "box", v: "info", titulo: "Preenchimento das fichas (Nota Informativa nº 2-SEI/2017-DIAHV/SVS/MS)", html: "<ul><li>Mulher com sífilis diagnosticada no <b>pré-natal, parto ou puerpério</b> é notificada como <b>sífilis em gestante</b>, não como sífilis adquirida.</li><li>Na ficha de sífilis em gestante, campos <b>37 a 40</b> (resultados dos exames): considerar as informações do pré-natal, do parto e/ou do puerpério.</li><li>Na ficha de sífilis congênita, o <b>campo 46</b> (parceiro tratado concomitantemente) recebe provisoriamente <b>“1-SIM”</b>, qualquer que seja a informação coletada — o tratamento da parceria não faz parte da definição de caso.</li><li>Sífilis adquirida: usar a Ficha de Notificação Individual do Sinan.</li></ul><p>As definições de caso desta nota são as mesmas reproduzidas no PCDT IST 2022 (Quadros 54 a 56).</p>" },
     { t: "tabela", titulo: "Quadro 53 — Desde quando é notificação compulsória", head: ["Agravo", "Desde", "Portaria"], rows: [
       ["Sífilis congênita", "1986", "Portaria nº 542/1986"],
       ["Sífilis em gestante", "2005", "Portaria nº 33/2005"],
@@ -176,7 +177,7 @@
   ]
 },
 {
-  id: "fichas-links", num: "20", titulo: "Fichas do Sinan e documentos oficiais", grupo: "vigilancia", pag: 187,
+  id: "fichas-links", num: "21", titulo: "Fichas do Sinan e documentos oficiais", grupo: "vigilancia", pag: 187,
   fonte: "Ministério da Saúde · Sinan · PCDT IST 2022",
   resumo: "Fichas de investigação de sífilis em gestante e adquirida para baixar, PCDT IST 2022 completo e links oficiais (Sinan, PCDT, notas técnicas).",
   secoes: [
@@ -186,6 +187,7 @@
       { titulo: "PCDT IST — Ministério da Saúde", desc: "Protocolo Clínico e Diretrizes Terapêuticas para Atenção Integral às Pessoas com IST (página oficial dos PCDTs).", url: "https://www.gov.br/aids/pt-br/central-de-conteudo/pcdts" },
       { titulo: "Notas técnicas — DATHI/MS", desc: "Inclui a Nota Técnica nº 14/2023 (intervalo entre doses de benzatina na gestante).", url: "https://www.gov.br/aids/pt-br/central-de-conteudo/notas-tecnicas" },
       { titulo: "Portal Sinan — fichas por agravo", desc: "Fichas de notificação/investigação de sífilis adquirida, em gestante e congênita.", url: "https://portalsinan.saude.gov.br/doencas-e-agravos" },
+      { titulo: "Manual Técnico para o Diagnóstico da Sífilis (2021)", desc: "Fluxogramas laboratoriais, testes, laudos e falsos resultados.", url: "https://www.gov.br/aids/pt-br/central-de-conteudo/publicacoes/2021/manual-tecnico-para-o-diagnostico-da-sifilis" },
       { titulo: "Guia rápido de sífilis — Ministério da Saúde", desc: "Material informativo oficial.", url: "https://www.gov.br/aids/pt-br/assuntos/ist/materiais-informativos/guia-rapido-sifilis.pdf" },
       { titulo: "Boletim Epidemiológico de Sífilis 2025", desc: "Dados nacionais atualizados.", url: "https://www.gov.br/aids/pt-br/central-de-conteudo/boletins-epidemiologicos/2025/boletim_sifilis_2025.pdf" }
     ] }

@@ -116,5 +116,34 @@
     { t: "box", v: "trat", titulo: "Parcerias sexuais", html: "<p>Um terço das parcerias de pessoas com sífilis recente se infecta em até 30 dias. Para quem teve exposição nos <b>últimos 90 dias</b>: tratamento <b>presuntivo</b> com <b>benzilpenicilina benzatina 2,4 milhões UI, IM, dose única</b> (1,2 milhão em cada glúteo), independentemente de estágio ou sintomas. <b>Todas</b> as parcerias devem ser testadas; se reagente, completar o tratamento pelo estágio.</p>" },
     { t: "box", v: "alerta", titulo: "Nunca é só um caso", html: "<p>São sempre pelo menos duas pessoas infectadas, muitas vezes uma rede sexual inteira. Conversar sobre práticas e parcerias faz parte da boa assistência. Ofertar também testes para HIV, hepatites e outras IST e Prevenção Combinada.</p>" }
   ]
+},
+{
+  id: "diagnostico-laboratorial", num: "12", titulo: "Diagnóstico laboratorial: fluxogramas e falsos resultados", grupo: "adquirida", pag: 27,
+  fonte: "Manual Técnico para o Diagnóstico da Sífilis (Ministério da Saúde, 2021) · Quadros 2 e 3, Fluxogramas 1 e 2",
+  resumo: "Abordagem reversa (começa pelo treponêmico/TR) e clássica (começa pelo VDRL). Com histórico de sífilis, começar pelo não treponêmico. Prozona: amostra pura e 1:8. Causas de VDRL falso-reagente.",
+  secoes: [
+    { t: "tabela", titulo: "Quadro 3 — O que pedir e qual fluxograma o laboratório usa", head: ["Solicitação", "Quando", "Conduta laboratorial"], rows: [
+      ["<b>Diagnóstico de sífilis</b>", "Sem teste rápido no serviço", "Fluxograma 2 (reverso) se o histórico de sífilis é desconhecido; Fluxograma 1 (clássico) se há sífilis passada registrada"],
+      ["<b>Diagnóstico de sífilis após TR reagente</b>", "TR feito no serviço, reagente", "Continua o Fluxograma 2 a partir do teste não treponêmico"],
+      ["<b>Monitoramento do tratamento de sífilis</b>", "Diagnóstico e tratamento já feitos", "Só teste não treponêmico com título, de preferência com a mesma metodologia do diagnóstico"]
+    ], nota: "A coleta deve ser feita no próprio serviço e o resultado deve voltar à unidade, sem a pessoa precisar ir ao laboratório." },
+    { t: "duas", titulo: "Os dois fluxogramas laboratoriais", a: { tipo: "nao-atb", rotulo: "Fluxograma 2 — abordagem reversa (preferencial)", passos: ["1º teste: <b>treponêmico</b> (TR ou laboratorial)", "Reagente → VDRL/RPR (puro e 1:8, depois titulado)", "Ambos reagentes = sugestivo de sífilis ativa (ou cicatriz — ver clínica)", "Treponêmico R + VDRL NR → 3º teste treponêmico de outra metodologia: R = sífilis muito recente ou cicatriz; NR = provável falso-reagente do 1º teste"] }, b: { tipo: "talvez", rotulo: "Fluxograma 1 — abordagem clássica", passos: ["1º teste: <b>não treponêmico</b> (VDRL/RPR) — usar quando há <b>histórico de sífilis</b>", "Reagente → titular e fazer treponêmico (pode ser TR)", "Ambos reagentes = sugestivo de sífilis ativa (ou cicatriz)", "VDRL R + treponêmico NR → 3º treponêmico: R = falso-não reagente do 2º; NR = provável falso-reagente do VDRL"] } },
+    { t: "lista", titulo: "Recomendações do Manual Técnico", itens: [
+      "Caso novo: começar pelo <b>teste treponêmico</b> (fica reagente primeiro)",
+      "Pessoa com <b>histórico de sífilis</b>: começar pelo <b>não treponêmico</b> (o treponêmico fica reagente para sempre)",
+      "Na maternidade, se a gestante tem tratamento adequado registrado: começar pelo não treponêmico, para comparar com os títulos do pré-natal",
+      "Tratou com 1 teste reagente (ex.: TR)? Colher o VDRL/RPR <b>no 1º dia do tratamento</b>: fecha o diagnóstico e vira a referência do monitoramento",
+      "Só variações de <b>2 ou mais diluições</b> têm relevância clínica",
+      "Teste rápido <b>Duo/Combo HIV/Sífilis</b> vale como teste treponêmico comum",
+      "Sífilis curada <b>não</b> dá imunidade: a pessoa pode se reinfectar quantas vezes for exposta",
+      "Laudo não reagente com suspeita mantida: nova coleta em 30 dias"] },
+    { t: "tabela", titulo: "Quadro 2 — Causas de VDRL/RPR falso-reagente", head: ["Transitórias (até 6 meses)", "Permanentes (mais de 6 meses)"], rows: [
+      ["Após imunizações", "Uso de drogas injetáveis"],
+      ["Após infarto do miocárdio", "Doenças autoimunes (colagenoses)"],
+      ["Doenças infecciosas febris (malária, hepatite, varicela, sarampo)", "Infecção pelo HIV"],
+      ["Gravidez", "Hanseníase, hepatite crônica, idade avançada"]
+    ], nota: "Falso-reagentes costumam ter títulos baixos (&lt; 1:4), mas <b>qualquer título deve ser investigado como suspeita de sífilis, sem ponto de corte</b>. Falso-não reagente: fenômeno prozona (sobretudo na secundária) — por isso o laboratório testa a amostra pura e diluída 1:8." },
+    { t: "box", v: "alerta", titulo: "Diferenças entre o Manual (2021) e o PCDT IST (2022)", html: "<ul><li><b>Exame direto positivo com sorologia negativa:</b> o Manual manda nova coleta de sangue <b>após 15 dias</b>; o PCDT, para teste não reagente com suspeita clínica, fala em <b>30 dias</b>. Em nenhum dos dois casos se deve atrasar o tratamento se a sífilis for provável.</li><li><b>Fim do seguimento laboratorial da criança:</b> o Manual admite interromper após dois testes não reagentes consecutivos <b>ou queda de duas diluições</b>; o PCDT (mais recente) diz interromper após <b>dois testes não reagentes consecutivos</b>. Neste guia segue-se o PCDT.</li></ul>" }
+  ]
 }
 ]);
