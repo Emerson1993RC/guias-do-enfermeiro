@@ -239,6 +239,7 @@ tr.oculto { display: none; }
 .resultado.alto { background: var(--sim-bg); border-color: color-mix(in srgb, var(--sim) 40%, transparent); }
 .resultado .grande { font-size: 26px; font-weight: 800; font-family: var(--serif); }
 .campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.campo[hidden] { display: none; }
 .campo label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 4px; }
 .campo input, .campo select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; }
 .colunas-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

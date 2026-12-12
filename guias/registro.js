@@ -193,5 +193,39 @@ self.GUIAS = [
       { rotulo: "Tratamento", topico: "tratamento" },
       { rotulo: "Notificação", topico: "definicao-caso" }
     ]
+  },
+  {
+    id: "raiva",
+    sigla: "RAI",
+    titulo: "Profilaxia da Raiva Humana",
+    subtitulo: "Atendimento antirrábico: classificação da exposição, observação do animal, vacina, soro e reexposição",
+    fonte: "Ministério da Saúde · Nota Técnica nº 8/2022-CGZV/DEIDT/SVS/MS e Nota Técnica Conjunta nº 35/2026",
+    pdf: "guias/raiva/nota-tecnica-8-2022-profilaxia-raiva.pdf",
+    cor: "#b7791f",
+    notificacao: "Atendimento antirrábico humano: notificar no Sinan (CID W64)",
+    fichas: [
+      { titulo: "Ficha de Investigação — Atendimento Antirrábico Humano (Sinan)", desc: "Ficha do Sinan para todo atendimento por exposição a animal potencialmente transmissor da raiva.", arquivo: "guias/raiva/fichas/ficha-sinan-atendimento-antirrabico.pdf", tipo: "PDF", tamanho: "22 KB", origem: "Ministério da Saúde" },
+      { titulo: "Nota Técnica Conjunta nº 35/2026 — soro antirrábico (VINRAB) e indicações", desc: "Novo soro equino na rede e reforço das indicações de soro, reexposição e situações especiais.", arquivo: "guias/raiva/fichas/nota-tecnica-conjunta-35-2026-soro-antirrabico.pdf", tipo: "PDF", tamanho: "167 KB", origem: "Ministério da Saúde" }
+    ],
+    preencher: { titulo: "Preencher a ficha de Atendimento Antirrábico Humano", desc: "Notificações Compulsórias — APS: preenche a ficha oficial no navegador e gera o PDF pronto. Os dados do paciente ficam só no seu aparelho.", url: "https://notifica-aps-vjt.vercel.app/anti-rabico/" },
+    links: [
+      { titulo: "Nota Técnica nº 8/2022 — protocolo de profilaxia pré, pós e reexposição", desc: "Documento base do esquema atual (Ministério da Saúde).", url: "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/notas-tecnicas/2022/copy_of_nota-tecnica-n-8_2022-cgzv_deidt_svs_ms.pdf/view" },
+      { titulo: "Nota Técnica nº 134/2022 — soro em período de escassez", desc: "Uso do SAR e da IGHAR quando faltam imunobiológicos.", url: "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/notas-tecnicas/2022/nota-tecnica-no-134-2022-cgzv-deidt-svs-ms" },
+      { titulo: "Portal Sinan — fichas por doença e agravo", desc: "Ficha de atendimento antirrábico humano e instruções de preenchimento.", url: "https://portalsinan.saude.gov.br/doencas-e-agravos" }
+    ],
+    arquivos: ["guias/raiva/topicos-1.js"],
+    grupos: [
+      { id: "exposicao", sigla: "EX", eyebrow: "Acidente e animal", nome: "Avaliação da exposição" },
+      { id: "profilaxia", sigla: "PX", eyebrow: "Vacina e soro", nome: "Profilaxia pós-exposição" },
+      { id: "situacoes", sigla: "SE", eyebrow: "Reexposição e casos especiais", nome: "Situações especiais" },
+      { id: "notificacao", sigla: "NT", eyebrow: "Sinan e SI-PNI", nome: "Notificação" },
+      { id: "utilitarios", sigla: "UC", eyebrow: "Apoio à decisão", nome: "Utilitários clínicos" }
+    ],
+    atalhos: [
+      { rotulo: "Calculadora de conduta", topico: "calc-conduta" },
+      { rotulo: "Quadro do MS", topico: "quadro-conduta" },
+      { rotulo: "Reexposição", topico: "reexposicao" },
+      { rotulo: "Soro", topico: "soro" }
+    ]
   }
 ];

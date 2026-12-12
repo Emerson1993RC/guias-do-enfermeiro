@@ -23,6 +23,8 @@ Quarto documento incluído:
 
 **Sífilis** (PCDT IST 2022 do Ministério da Saúde e Nota Técnica nº 14/2023-DATHI/SVSA/MS) — 20 tópicos em 5 grupos (mapas de conduta rápida, sífilis adquirida, sífilis na gestante, congênita e criança exposta, notificação), com infográficos de conduta para adquirida, gestante e congênita (também em PDF para imprimir), comparador de títulos de VDRL/RPR e fichas de investigação do Sinan.
 
+**Profilaxia da Raiva Humana** (Nota Técnica nº 8/2022-CGZV/DEIDT/SVS/MS e Nota Técnica Conjunta nº 35/2026 do Ministério da Saúde, conferidas com os cartazes do MS de 2022) — 12 tópicos em 5 grupos (avaliação da exposição, profilaxia pós-exposição, situações especiais, notificação, utilitários), com o quadro de conduta do MS, reexposição, soro em escassez, a **calculadora de conduta antirrábica** (animal, exposição, vacinação anterior, datas das doses e volume do soro pelo peso) e link para preencher a ficha do Sinan no Notificações Compulsórias — APS.
+
 ## Fichas para baixar
 
 Guias de agravos de notificação compulsória podem listar `fichas` em `guias/registro.js` (`titulo`, `desc`, `arquivo`, `tipo`, `tamanho`, `origem`) e o campo `notificacao`. Elas aparecem no card da biblioteca (selo “Notificação compulsória”), na página do guia, na página `#/fichas` e em qualquer tópico com a seção `{ t: "fichas", guia: "<id>" }`. O service worker coloca as fichas no cache para baixar offline. O campo opcional `preencher` (`titulo`, `desc`, `url`) mostra, acima das fichas, um link para preencher a notificação on-line (ex.: Hanseníase → Notificações Compulsórias — APS).
