@@ -27,7 +27,7 @@ Quarto documento incluído:
 
 ## Fichas para baixar
 
-Guias de agravos de notificação compulsória podem listar `fichas` em `guias/registro.js` (`titulo`, `desc`, `arquivo`, `tipo`, `tamanho`, `origem`) e o campo `notificacao`. Elas aparecem no card da biblioteca (selo “Notificação compulsória”), na página do guia, na página `#/fichas` e em qualquer tópico com a seção `{ t: "fichas", guia: "<id>" }`. O service worker coloca as fichas no cache para baixar offline. O campo opcional `preencher` (`titulo`, `desc`, `url`) mostra, acima das fichas, um link para preencher a notificação on-line (ex.: Hanseníase → Notificações Compulsórias — APS).
+Guias de agravos de notificação compulsória podem listar `fichas` em `guias/registro.js` (`titulo`, `desc`, `arquivo`, `tipo`, `tamanho`, `origem`) e o campo `notificacao`. Elas aparecem no card da biblioteca (selo “Notificação compulsória”), na página do guia, na página `#/fichas` e em qualquer tópico com a seção `{ t: "fichas", guia: "<id>" }`. O service worker coloca as fichas no cache para baixar offline. O campo opcional `preencher` (`titulo`, `desc`, `url`, ou uma lista desses objetos) mostra, acima das fichas, um link para preencher a notificação on-line (ex.: Hanseníase → Notificações Compulsórias — APS).
 
 > Ferramenta de apoio. O conteúdo foi transcrito do PDF oficial; confirme sempre a conduta conforme o quadro do paciente e as diretrizes vigentes.
 
