@@ -236,6 +236,7 @@
       case "pqtu": return renderPqtu(s, id);
       case "desmame": return renderDesmame(s, id);
       case "gif": return renderGif(s, id);
+      case "raiva": return renderRaiva(s, id);
       case "checklist": return renderChecklist(s, id);
       case "escore": return renderEscore(s, id);
       case "mapa": return renderMapa(s, id);
@@ -505,6 +506,29 @@
           </div>
           <div class="resultado" data-saida></div>
           <p class="nota">GIF do paciente = maior grau encontrado. OMP = soma dos graus dos dois olhos, das duas mãos e dos dois pés (0 a 12). Critérios de cada grau: ver <a href="#/hanseniase/ans-gif">ANS e grau de incapacidade</a>. Graus 1 e 2 só são atribuídos à hanseníase quando excluídas outras causas.</p>
+        </div>
+      </section>`;
+  }
+
+  /* ---------- profilaxia antirrábica (NT 8/2022 e NT 35/2026) ---------- */
+  function renderRaiva(s, id) {
+    const op = (v, t) => `<option value="${v}">${t}</option>`;
+    return `
+      <section class="card bloco" id="${id}">
+        <h2>${s.titulo}</h2>
+        <div class="ferramenta" data-ferramenta="raiva">
+          <div class="campos">
+            <div class="campo"><label for="${id}-an">Animal</label><select id="${id}-an" data-r="animal">${op("", "—")}${op("caogato", "Cão ou gato")}${op("producao", "Herbívoro doméstico (boi, cavalo, cabra, porco…)")}${op("silvestre", "Mamífero silvestre (raposa, macaco, sagui…)")}${op("morcego", "Morcego")}</select></div>
+            <div class="campo" data-so="caogato"><label for="${id}-cg">Cão ou gato</label><select id="${id}-cg" data-r="cond">${op("obs", "Sadio e pode ser observado 10 dias")}${op("nobs", "Não pode ser observado ou tem sinais de raiva")}${op("morto", "Morreu, desapareceu ou adoeceu na observação")}</select></div>
+            <div class="campo"><label for="${id}-ex">Tipo de exposição</label><select id="${id}-ex" data-r="exp">${op("", "—")}${op("indireto", "Contato indireto (tocar, lamber pele íntegra)")}${op("leve", "Leve (superficial em tronco/membros, exceto mãos e pés)")}${op("grave", "Grave (cabeça, mãos, pés, mucosa, profunda, múltipla)")}</select></div>
+            <div class="campo"><label for="${id}-va">Vacina antirrábica anterior</label><select id="${id}-va" data-r="prev">${op("nenhuma", "Nenhuma")}${op("prep", "Pré-exposição completa (2 doses), comprovada")}${op("pep", "Pós-exposição completa, comprovada")}${op("pepinc", "Pós-exposição incompleta (2 ou mais doses)")}${op("uma", "Apenas 1 dose")}${op("semdoc", "Diz que tomou, sem comprovante")}</select></div>
+            <div class="campo" data-so="pep"><label for="${id}-in">Fim do esquema anterior</label><select id="${id}-in" data-r="interv">${op("ate90", "Há 90 dias ou menos")}${op("mais90", "Há mais de 90 dias")}</select></div>
+            <div class="campo"><label for="${id}-pe">Peso (kg) — para o soro</label><input id="${id}-pe" data-r="peso" type="number" min="1" max="250" step="0.1" inputmode="decimal" placeholder="ex.: 60"></div>
+            <div class="campo"><label for="${id}-d0">Data da 1ª dose (dia 0)</label><input id="${id}-d0" data-r="d0" type="date"></div>
+          </div>
+          <div class="checks"><label class="check"><input type="checkbox" data-r="imuno">Imunocomprometido (doença ou medicamento)</label></div>
+          <div class="resultado" data-saida>Escolha o animal e o tipo de exposição.</div>
+          <p class="nota">Conforme o quadro de profilaxia pós-exposição da NT nº 8/2022 (cartazes do MS, 2022) e a NT Conjunta nº 35/2026. Volumes calculados para SAR com 200 UI/mL (ampola de 5 mL = 1.000 UI, como o VINRAB) e IGHAR com 150 UI/mL: <b>confira a concentração do frasco</b>. Ferramenta de apoio — não substitui a avaliação clínica.</p>
         </div>
       </section>`;
   }
@@ -814,6 +838,72 @@
         const cls = v >= 60 ? "baixo" : v >= 30 ? "medio" : "alto";
         out.className = "resultado " + cls;
         out.innerHTML = `<span class="grande">${fmt(v)} mL/min</span><br>Use a faixa correspondente na coluna “Insuficiência renal” da tabela abaixo (ex.: 30-50, 10-30, &lt;10).`;
+      };
+      el.addEventListener("input", upd); el.addEventListener("change", upd); upd();
+    });
+
+    $$('[data-ferramenta="raiva"]', raiz).forEach((el) => {
+      const out = $("[data-saida]", el);
+      const v = (k) => { const i = $(`[data-r="${k}"]`, el); return i.type === "checkbox" ? i.checked : i.value; };
+      const datas = (d0, dias) => {
+        if (!d0) return dias.map((d) => `dia ${d}`).join(", ");
+        const b = new Date(d0 + "T12:00:00");
+        return dias.map((d) => { const x = new Date(b); x.setDate(x.getDate() + d); return `dia ${d}: <b>${x.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", weekday: "short" })}</b>`; }).join(" · ");
+      };
+      const upd = () => {
+        const an = v("animal"), ex = v("exp"), cond = v("cond"), prev = v("prev"), imuno = v("imuno");
+        $$("[data-so]", el).forEach((c) => { c.hidden = c.dataset.so === "caogato" ? an !== "caogato" : !(prev === "pep" || prev === "pepinc"); });
+        if (!an || !ex) { out.className = "resultado"; out.textContent = "Escolha o animal e o tipo de exposição."; return; }
+        // conduta-base (paciente nunca vacinado), quadro da NT 8/2022
+        let base, obs = false;
+        if (an === "morcego") base = "sv";
+        else if (ex === "indireto") base = "nada";
+        else if (an === "silvestre") base = "sv";
+        else if (an === "caogato" && cond === "obs") { base = "nada"; obs = true; }
+        else base = ex === "grave" ? "sv" : "v";
+        const linhas = ["🧼 <b>Lavar o local com água e sabão</b>, abundantemente."];
+        let cls = "baixo", titulo;
+        const d0 = v("d0");
+        const reexp = prev === "prep" || prev === "pep" || prev === "pepinc";
+        if (obs) {
+          titulo = "Não iniciar a profilaxia — observar o animal por 10 dias";
+          cls = "medio";
+          linhas.push("Se o animal permanecer <b>vivo e saudável no 10º dia</b>: encerrar o caso sem profilaxia.");
+          linhas.push(`Se <b>morrer, desaparecer ou apresentar sinais de raiva</b>: iniciar imediatamente — escolha “Morreu, desapareceu ou adoeceu” para ver a conduta (${ex === "grave" ? "soro + vacina" : "vacina"}${reexp ? ", ajustada à vacinação anterior" : ""}).`);
+        } else if (base === "nada") {
+          titulo = "Não indicar profilaxia";
+        } else if (imuno) {
+          titulo = "Soro + vacina (imunocomprometido)";
+          cls = "alto";
+          linhas.push(`💉 <b>Vacina, 4 doses:</b> ${datas(d0, [0, 3, 7, 14])}.`);
+          linhas.push("🧪 <b>Soro (SAR ou IGHAR)</b> no dia 0 — imunocomprometido recebe soro e vacina sistematicamente, mesmo com vacinação anterior (NT 35/2026).");
+          linhas.push("🔬 <b>Sorologia</b> após o 14º dia da última dose. <b>Acompanhamento médico indispensável.</b>");
+        } else if (reexp) {
+          cls = "medio";
+          const mais90 = v("interv") === "mais90";
+          if (prev === "prep" || mais90) { titulo = "Reexposição: vacina nos dias 0 e 3, sem soro"; linhas.push(`💉 <b>Vacina, 2 doses:</b> ${datas(d0, [0, 3])}.`); }
+          else if (prev === "pep") { titulo = "Reexposição até 90 dias após PEP completa: não indicar profilaxia"; cls = "baixo"; }
+          else { titulo = "Reexposição até 90 dias após PEP incompleta: completar as doses faltantes, sem soro"; linhas.push("💉 Aplicar <b>as doses que faltaram</b> do esquema anterior (dias 0, 3, 7 e 14), mantendo os intervalos."); }
+          linhas.push("🚫 <b>Soro não indicado</b> na reexposição de quem já fez PrEP ou PEP (com 2 ou mais doses), mesmo em exposição grave ou por morcego.");
+        } else {
+          cls = base === "sv" ? "alto" : "medio";
+          titulo = base === "sv" ? "Soro + vacina" : "Vacina (sem soro)";
+          linhas.push(`💉 <b>Vacina, 4 doses:</b> ${datas(d0, [0, 3, 7, 14])}. ID: 0,2 mL em 2 sítios (0,1 mL cada); IM: frasco todo, deltoide (vasto lateral em &lt; 2 anos), nunca no glúteo.`);
+          if (base === "sv") linhas.push("🧪 <b>Soro (SAR ou IGHAR) no dia 0</b> ou até o 7º dia após a 1ª dose da vacina (depois disso é contraindicado). Infiltrar o máximo possível dentro e ao redor da(s) lesão(ões); o restante IM, longe do local da vacina.");
+        }
+        if (prev === "uma") linhas.push("ℹ️ A dose única anterior é <b>desconsiderada</b>: o esquema é o de quem nunca foi vacinado.");
+        if (prev === "semdoc") linhas.push("ℹ️ Sem comprovante, o paciente é tratado como <b>não vacinado</b> (NT 35/2026).");
+        const temSoro = !obs && base !== "nada" && (imuno || (!reexp && base === "sv"));
+        if (temSoro) {
+          const p = parseFloat(String(v("peso")).replace(",", "."));
+          if (p > 0) {
+            const sar = 40 * p, ig = 20 * p;
+            linhas.push(`⚖️ <b>${fmt(p)} kg</b> → <b>SAR ${fmt(sar)} UI</b> = ${fmt(sar / 200)} mL a 200 UI/mL (${Math.ceil(sar / 1000)} ampola(s) de 5 mL) <b>ou IGHAR ${fmt(ig)} UI</b> = ${fmt(ig / 150)} mL a 150 UI/mL. Não exceder a dose calculada.`);
+          } else linhas.push("⚖️ Informe o <b>peso</b> para calcular o soro (SAR 40 UI/kg ou IGHAR 20 UI/kg).");
+        }
+        linhas.push("📝 Notificar na ficha do Sinan (Atendimento Antirrábico Humano) e registrar as doses no SI-PNI.");
+        out.className = "resultado " + cls;
+        out.innerHTML = `<span class="grande" style="font-size:20px">${titulo}</span><ul style="margin:8px 0 0;padding-left:18px">${linhas.map((l) => `<li>${l}</li>`).join("")}</ul>`;
       };
       el.addEventListener("input", upd); el.addEventListener("change", upd); upd();
     });
