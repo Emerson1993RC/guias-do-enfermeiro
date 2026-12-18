@@ -14,7 +14,9 @@ um prompt pronto para a outra sessão, que mantém o **Notificações Compulsór
    /sifilis-gestante/, /sifilis-adquirida/; conferido em 18/12/2026): o PDF oficial é preenchido com pdf-lib em
    coordenadas calibradas com pdfplumber; usa `sinan-comum.js`, `sinan-ficha.css` e `historico.js` (IndexedDB +
    Google Drive); cartão na página inicial com link "Guia clínico" para o tópico do guia; dados só no aparelho.
-   Antes de escrever o prompt, abrir https://notifica-aps-vjt.vercel.app/ para ver quais fichas já existem.
+   **Sempre** abrir https://notifica-aps-vjt.vercel.app/ antes de escrever o prompt (o host já está liberado no
+   ambiente), comparar com as notificações de TODOS os guias de `guias/registro.js` e pedir no prompt só as fichas
+   que faltam, dizendo ao usuário quais já existem e quais faltam.
 3. Trazer as regras de preenchimento que o guia levantou (quem notifica, tipo de entrada, datas, encerramento)
    e dizer o que NÃO vai no Sinan (ex.: IL-TB, Site-TB) ou não está publicado.
 4. Pedir de volta as URLs finais, para ligar o campo `preencher` do guia em `guias/registro.js`.
