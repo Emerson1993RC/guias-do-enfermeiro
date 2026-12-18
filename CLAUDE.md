@@ -1,0 +1,18 @@
+# Guia + Enfermagem — instruções para o Claude
+
+- Responder em português. Nunca usar a palavra "curso": o conteúdo é apresentado como guia de protocolos.
+- Basear tudo em documentos oficiais e atuais do Ministério da Saúde; sinalizar divergências entre fontes nos tópicos, nunca resolvê-las em silêncio.
+- A cada mudança de conteúdo, subir `VERSAO` em `sw.js`.
+
+## Tema novo = prompt para o app de notificações
+Sempre que um tema/guia novo entrar aqui e tiver notificação compulsória, entregar também ao usuário
+um prompt pronto para a outra sessão, que mantém o **Notificações Compulsórias — APS**
+(https://notifica-aps-vjt.vercel.app/). O prompt deve:
+1. Listar cada ficha do Sinan (ou do sistema próprio) do agravo, com o link da ficha em branco publicada
+   em `https://emerson1993rc.github.io/guias-do-enfermeiro/guias/<id>/fichas/...` e a origem oficial (Portal Sinan).
+2. Sugerir a rota (ex.: `/tuberculose/`) e o padrão das fichas já existentes (/hanseniase/, /anti-rabico/,
+   /sifilis-gestante/, /sifilis-adquirida/): ficha fiel ao modelo oficial, PDF pronto, dados só no aparelho.
+3. Trazer as regras de preenchimento que o guia levantou (quem notifica, tipo de entrada, datas, encerramento)
+   e dizer o que NÃO vai no Sinan (ex.: IL-TB, Site-TB) ou não está publicado.
+4. Pedir de volta as URLs finais, para ligar o campo `preencher` do guia em `guias/registro.js`.
+Nunca incluir dados de pacientes no prompt.
