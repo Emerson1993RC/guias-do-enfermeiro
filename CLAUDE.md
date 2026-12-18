@@ -11,7 +11,10 @@ um prompt pronto para a outra sessão, que mantém o **Notificações Compulsór
 1. Listar cada ficha do Sinan (ou do sistema próprio) do agravo, com o link da ficha em branco publicada
    em `https://emerson1993rc.github.io/guias-do-enfermeiro/guias/<id>/fichas/...` e a origem oficial (Portal Sinan).
 2. Sugerir a rota (ex.: `/tuberculose/`) e o padrão das fichas já existentes (/hanseniase/, /anti-rabico/,
-   /sifilis-gestante/, /sifilis-adquirida/): ficha fiel ao modelo oficial, PDF pronto, dados só no aparelho.
+   /sifilis-gestante/, /sifilis-adquirida/; conferido em 18/12/2026): o PDF oficial é preenchido com pdf-lib em
+   coordenadas calibradas com pdfplumber; usa `sinan-comum.js`, `sinan-ficha.css` e `historico.js` (IndexedDB +
+   Google Drive); cartão na página inicial com link "Guia clínico" para o tópico do guia; dados só no aparelho.
+   Antes de escrever o prompt, abrir https://notifica-aps-vjt.vercel.app/ para ver quais fichas já existem.
 3. Trazer as regras de preenchimento que o guia levantou (quem notifica, tipo de entrada, datas, encerramento)
    e dizer o que NÃO vai no Sinan (ex.: IL-TB, Site-TB) ou não está publicado.
 4. Pedir de volta as URLs finais, para ligar o campo `preencher` do guia em `guias/registro.js`.
