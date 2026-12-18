@@ -291,5 +291,52 @@ self.GUIAS = [
       { rotulo: "Esquema de TARV", topico: "esquema-inicial" },
       { rotulo: "Notificação", topico: "notificacao" }
     ]
+  },
+  {
+    id: "tuberculose",
+    sigla: "TB",
+    titulo: "Tuberculose",
+    subtitulo: "Sintomático respiratório, TRM-TB, Esquema Básico, TDO, contatos, ILTB e notificação: mapas de conduta rápida e calculadoras",
+    fonte: "Ministério da Saúde · Manual de Recomendações para o Controle da TB no Brasil 2019 · Protocolo de Enfermagem TB na APS 2022 · NI nº 4/2024 e nº 2/2025-CGTM · PCDT HIV Módulo 2 2024 · Boletim Epidemiológico 2026",
+    pdf: "guias/tuberculose/manual-recomendacoes-controle-tb-2019.pdf",
+    cor: "#3d5a80",
+    notificacao: "Notificação compulsória (Sinan-TB) do caso confirmado; ILTB no IL-TB; esquemas especiais e TB DR no Site-TB",
+    arquivos: ["guias/tuberculose/topicos-1.js", "guias/tuberculose/topicos-2.js", "guias/tuberculose/topicos-3.js"],
+    fichas: [
+      { titulo: "Mapa de conduta rápida — Sintomático respiratório e diagnóstico (para imprimir)", desc: "Infográfico A4: tempo de tosse, classificação de risco, escarro e leitura do TRM-TB.", arquivo: "guias/tuberculose/fichas/mapa-conduta-tb-diagnostico.pdf", tipo: "PDF", tamanho: "175 KB", origem: "Guia + Enfermagem · Protocolo de Enfermagem 2022 · Manual 2019" },
+      { titulo: "Mapa de conduta rápida — Tratamento e encerramento (para imprimir)", desc: "Infográfico A4: notificação, Esquema Básico, TDO, seguimento mensal e encerramento.", arquivo: "guias/tuberculose/fichas/mapa-conduta-tb-tratamento.pdf", tipo: "PDF", tamanho: "202 KB", origem: "Guia + Enfermagem · Manual 2019" },
+      { titulo: "Mapa de conduta rápida — Contatos e ILTB (para imprimir)", desc: "Infográfico A4: contatos ≥ 10 e < 10 anos, RN, esquemas 3HP/4R/H e IL-TB.", arquivo: "guias/tuberculose/fichas/mapa-conduta-tb-contatos-iltb.pdf", tipo: "PDF", tamanho: "193 KB", origem: "Guia + Enfermagem · Manual 2019 · NI nº 4/2024" },
+      { titulo: "Ficha de notificação/investigação — Tuberculose (Sinan NET v5)", desc: "Ficha oficial para notificar o caso confirmado.", arquivo: "guias/tuberculose/fichas/ficha-sinan-tuberculose.pdf", tipo: "PDF", tamanho: "26 KB", origem: "Ministério da Saúde · Sinan" },
+      { titulo: "Tela/boletim de acompanhamento — Tuberculose (Sinan)", desc: "Atualização mensal do caso até o encerramento.", arquivo: "guias/tuberculose/fichas/boletim-acompanhamento-sinan-tb.pdf", tipo: "PDF", tamanho: "12 KB", origem: "Ministério da Saúde · Sinan" },
+      { titulo: "Instruções de preenchimento — Ficha de TB (Sinan NET 5.0)", desc: "Campo a campo, obrigatórios e essenciais.", arquivo: "guias/tuberculose/fichas/instrutivo-sinan-tuberculose.pdf", tipo: "PDF", tamanho: "287 KB", origem: "Ministério da Saúde · Sinan" },
+      { titulo: "Livro de Registro de Pessoas com TB e Acompanhamento do Tratamento", desc: "Modelo do livro e orientações para o estudo de coorte.", arquivo: "guias/tuberculose/fichas/livro-registro-tb.pdf", tipo: "PDF", tamanho: "880 KB", origem: "Ministério da Saúde" },
+      { titulo: "Tuberculose na Atenção Primária: Protocolo de Enfermagem (2022)", desc: "Acolhimento do SR, TDO, vigilância e atribuições do enfermeiro.", arquivo: "guias/tuberculose/fichas/protocolo-enfermagem-tb-aps-2022.pdf", tipo: "PDF", tamanho: "3,2 MB", origem: "Ministério da Saúde" },
+      { titulo: "Manual de Recomendações para o Controle da Tuberculose no Brasil (2ª ed., 2019)", desc: "Documento-base: diagnóstico, esquemas, reações adversas, ILTB e vigilância.", arquivo: "guias/tuberculose/manual-recomendacoes-controle-tb-2019.pdf", tipo: "PDF", tamanho: "3,6 MB", origem: "Ministério da Saúde" },
+      { titulo: "Folder — Tratamento da TB em adolescentes e adultos", desc: "Tabela de comprimidos RHZE e RH por faixa de peso.", arquivo: "guias/tuberculose/fichas/folder-tratamento-tb-adultos.pdf", tipo: "PDF", tamanho: "114 KB", origem: "Ministério da Saúde" },
+      { titulo: "Folder — Tratamento da TB em crianças", desc: "DFC pediátricas, ≥ 25 kg e menores de 4 kg.", arquivo: "guias/tuberculose/fichas/folder-tratamento-tb-criancas.pdf", tipo: "PDF", tamanho: "121 KB", origem: "Ministério da Saúde" },
+      { titulo: "Folder — Tratamento da ILTB com 3HP", desc: "Doses de rifapentina + isoniazida para adultos e crianças.", arquivo: "guias/tuberculose/fichas/folder-iltb-3hp.pdf", tipo: "PDF", tamanho: "221 KB", origem: "Ministério da Saúde" },
+      { titulo: "Nota Informativa nº 4/2024 — Enfermeiros e o tratamento da ILTB", desc: "IGRA, PT, radiografia, indicações, algoritmos e esquemas (MS + Cofen).", arquivo: "guias/tuberculose/fichas/ni-04-2024-enfermeiros-iltb.pdf", tipo: "PDF", tamanho: "826 KB", origem: "Ministério da Saúde" },
+      { titulo: "Nota Informativa nº 2/2025 — “Interrupção do tratamento” no Site-TB", desc: "Substitui o termo “abandono” nos esquemas especiais.", arquivo: "guias/tuberculose/fichas/ni-02-2025-interrupcao-tratamento.pdf", tipo: "PDF", tamanho: "53 KB", origem: "Ministério da Saúde" }
+    ],
+    links: [
+      { titulo: "Publicações de tuberculose (Ministério da Saúde)", desc: "Manual, protocolo de enfermagem, folders, TRM-TB.", url: "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/tuberculose" },
+      { titulo: "Folder TRM-TB (teste rápido molecular)", desc: "Fluxos de diagnóstico com TRM-TB (PDF de 3,8 MB).", url: "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/tuberculose/teste-rapido-molecular-para-tuberculose-trm-tb/view" },
+      { titulo: "Portal Sinan — Tuberculose", desc: "Ficha, tela de acompanhamento e instrutivo.", url: "https://portalsinan.saude.gov.br/tuberculose" }
+    ],
+    grupos: [
+      { id: "mapas", sigla: "MR", eyebrow: "Infográficos e calculadoras", nome: "Mapas de conduta rápida" },
+      { id: "diagnostico", sigla: "DX", eyebrow: "SR, TRM-TB, criança", nome: "Diagnóstico" },
+      { id: "tratamento", sigla: "TA", eyebrow: "Esquema Básico e TDO", nome: "Tratamento e acompanhamento" },
+      { id: "prevencao", sigla: "PV", eyebrow: "Contatos, ILTB, BCG", nome: "Prevenção" },
+      { id: "vigilancia", sigla: "VG", eyebrow: "Sinan, IL-TB, Site-TB", nome: "Notificação e vigilância" }
+    ],
+    atalhos: [
+      { rotulo: "Mapa: SR e diagnóstico", topico: "mapa-sr" },
+      { rotulo: "Mapa: tratamento", topico: "mapa-tratamento" },
+      { rotulo: "Dose do Esquema Básico", topico: "calc-dose" },
+      { rotulo: "Escore da criança", topico: "calc-escore" },
+      { rotulo: "ILTB / 3HP", topico: "calc-3hp" },
+      { rotulo: "Notificação", topico: "notificacao" }
+    ]
   }
 ];

@@ -245,6 +245,9 @@
       case "raivasoro": return renderRaivaSoro(s, id);
       case "hivrn": return renderHivRn(s, id);
       case "hivazt": return renderHivAzt(s, id);
+      case "tbdose": return renderTbDose(s, id);
+      case "tbescore": return renderTbEscore(s, id);
+      case "tb3hp": return renderTb3hp(s, id);
       case "hipo": return renderHipo(s, id);
       case "insulina": return renderInsulina(s, id);
       case "fichas": return renderFichasSecao(s, id);
@@ -765,6 +768,58 @@
       </section>`;
   }
 
+  function renderTbDose(s, id) {
+    return `
+      <section class="card bloco" id="${id}">
+        <h2>${s.titulo}</h2>
+        <div class="ferramenta" data-ferramenta="tbdose">
+          <div class="campos">
+            <div class="campo"><label for="${id}-idade">Idade</label><select id="${id}-idade" data-k="idade"><option value="adulto">10 anos ou mais</option><option value="crianca">Menos de 10 anos</option></select></div>
+            <div class="campo"><label for="${id}-peso">Peso (kg)</label><input id="${id}-peso" data-k="peso" type="number" min="1" max="250" step="0.1" inputmode="decimal" placeholder="ex.: 58"></div>
+            <div class="campo"><label for="${id}-forma">Forma clínica</label><select id="${id}-forma" data-k="forma"><option value="comum">Pulmonar e demais formas</option><option value="meningo">Meningoencefálica ou osteoarticular</option></select></div>
+          </div>
+          <div class="resultado" data-saida>Informe o peso.</div>
+          ${s.nota ? `<p class="nota">${s.nota}</p>` : ""}
+        </div>
+      </section>`;
+  }
+
+  function renderTbEscore(s, id) {
+    const g = [
+      ["clin", "Quadro clínico", [["15", "Febre ou tosse, adinamia, expectoração, emagrecimento, sudorese por ≥ 2 semanas (+15)"], ["0", "Assintomático ou sintomas há menos de 2 semanas (0)"], ["-10", "Infecção respiratória que melhorou com antibiótico para germes comuns ou sem antibiótico (−10)"]]],
+      ["rx", "Radiografia de tórax", [["15", "Adenomegalia hilar ou padrão miliar e/ou condensação/infiltrado ≥ 2 semanas inalterado, ou piorando sem melhora com antibiótico (+15)"], ["5", "Condensação ou infiltrado de qualquer tipo há menos de 2 semanas (+5)"], ["-5", "Radiografia normal (−5)"]]],
+      ["cont", "Contato com adulto com TB", [["10", "Próximo, nos últimos 2 anos (+10)"], ["0", "Ocasional ou negativo (0)"]]],
+      ["pt", "Prova tuberculínica", [["10", "PT ≥ 10 mm (+10)"], ["5", "PT de 5 a 9 mm (+5)"], ["0", "PT &lt; 5 mm (0)"]]],
+      ["nut", "Estado nutricional", [["5", "Desnutrição grave — peso &lt; percentil 10 (+5)"], ["0", "Peso ≥ percentil 10 (0)"]]]
+    ];
+    return `
+      <section class="card bloco" id="${id}">
+        <h2>${s.titulo}</h2>
+        <div class="ferramenta" data-ferramenta="tbescore">
+          ${g.map(([k, t, ops]) => `<p style="margin:10px 0 4px"><b>${t}</b></p><div class="checks">${ops.map(([v, l]) => `<label class="check"><input type="radio" name="${id}-${k}" data-g="${k}" value="${v}"><span>${l}</span></label>`).join("")}</div>`).join("")}
+          <div class="resultado" data-saida>Marque uma opção em cada critério.</div>
+          ${s.nota ? `<p class="nota">${s.nota}</p>` : ""}
+        </div>
+      </section>`;
+  }
+
+  function renderTb3hp(s, id) {
+    return `
+      <section class="card bloco" id="${id}">
+        <h2>${s.titulo}</h2>
+        <div class="ferramenta" data-ferramenta="tb3hp">
+          <div class="campos">
+            <div class="campo"><label for="${id}-idade">Idade (anos)</label><input id="${id}-idade" data-k="idade" type="number" min="0" max="120" step="1" inputmode="numeric" placeholder="ex.: 34"></div>
+            <div class="campo"><label for="${id}-peso">Peso (kg)</label><input id="${id}-peso" data-k="peso" type="number" min="1" max="250" step="0.1" inputmode="decimal" placeholder="ex.: 62"></div>
+            <div class="campo"><label for="${id}-data">Data da 1ª dose</label><input id="${id}-data" data-k="data" type="date"></div>
+          </div>
+          <div class="resultado" data-saida="dose">Informe idade e peso.</div>
+          <div class="resultado" data-saida="datas">Informe a data da 1ª dose para ver o calendário do 3HP.</div>
+          ${s.nota ? `<p class="nota">${s.nota}</p>` : ""}
+        </div>
+      </section>`;
+  }
+
   function renderHipo(s, id) {
     return `
       <section class="card bloco" id="${id}">
@@ -1138,6 +1193,96 @@
           `<small>Início: no começo do trabalho de parto ou 3 h antes da cesárea eletiva. Concentração ≤ 4 mg/mL.</small>`;
       };
       inp.addEventListener("input", upd); upd();
+    });
+
+    $$('[data-ferramenta="tbdose"]', raiz).forEach((el) => {
+      const out = $("[data-saida]", el);
+      const val = (k) => $(`[data-k="${k}"]`, el).value;
+      const upd = () => {
+        const p = parseFloat(String(val("peso")).replace(",", "."));
+        if (!(p > 0)) { out.className = "resultado"; out.textContent = "Informe o peso."; return; }
+        const men = val("forma") === "meningo", mant = men ? 10 : 4, tot = 2 + mant;
+        const cor = men ? `<br><small>Meningoencefálica: associar prednisona 1–2 mg/kg/dia por 4 semanas (${fmt(p)} kg → ${fmt(p)}–${fmt(2 * p)} mg/dia; ou dexametasona IV 0,3–0,4 mg/kg/dia nos casos graves). Conduzir com a referência.</small>` : "";
+        if (val("idade") === "adulto") {
+          if (p < 20) { out.className = "resultado alto"; out.innerHTML = `<span class="grande">Peso abaixo de 20 kg</span><br>As faixas do Esquema Básico para ≥ 10 anos começam em 20 kg. Discutir dose individualizada com a referência.`; return; }
+          const f = p <= 35 ? [2, "1 RH 300/150"] : p <= 50 ? [3, "1 RH 300/150 + 1 RH 150/75"] : p <= 70 ? [4, "2 RH 300/150"] : [5, "2 RH 300/150 + 1 RH 150/75"];
+          const faixa = p <= 35 ? "20 a 35 kg" : p <= 50 ? "36 a 50 kg" : p <= 70 ? "51 a 70 kg" : "acima de 70 kg";
+          out.className = "resultado medio";
+          out.innerHTML = `<span class="grande">${f[0]} comprimidos de RHZE por dia</span> (faixa ${faixa})<br>` +
+            `<b>Fase intensiva — 2 meses:</b> ${f[0]} cp RHZE 150/75/400/275 mg, 1×/dia<br>` +
+            `<b>Manutenção — ${mant} meses:</b> ${f[1]} por dia <small>(ou ${f[0]} cp de RH 150/75)</small><br>` +
+            `Duração total: <b>${tot} meses</b>. TDO: mínimo 24 doses observadas na fase intensiva${men ? "" : " e 48 na manutenção"}.` + cor;
+          return;
+        }
+        if (p < 4) {
+          out.className = "resultado alto";
+          out.innerHTML = `<span class="grande">Menos de 4 kg: sem DFC</span><br>Rifampicina suspensão 20 mg/mL: <b>${fmt(15 * p)} mg/dia</b> (15 mg/kg; faixa ${fmt(10 * p)}–${fmt(20 * p)} mg = ${fmt(15 * p / 20)} mL)<br>Isoniazida: <b>${fmt(10 * p)} mg/dia</b> (10 mg/kg; faixa ${fmt(7 * p)}–${fmt(15 * p)} mg)<br>Pirazinamida dispersível: <b>${fmt(35 * p)} mg/dia</b> (35 mg/kg; só nos 2 primeiros meses)<br>Duração: 2 meses RHZ + ${mant} meses RH (${tot} meses).` + cor;
+          return;
+        }
+        if (p < 25) {
+          const n = p < 8 ? 1 : p < 12 ? 2 : p < 16 ? 3 : 4;
+          out.className = "resultado medio";
+          out.innerHTML = `<span class="grande">${n} comprimido${n > 1 ? "s" : ""} dispersíve${n > 1 ? "is" : "l"} por dia</span><br>` +
+            `<b>Fase intensiva — 2 meses:</b> ${n} cp RHZ 75/50/150 mg<br><b>Manutenção — ${mant} meses:</b> ${n} cp RH 75/50 mg<br>` +
+            `Duração total: <b>${tot} meses</b>. Sem etambutol. Pesar todo mês e mudar de faixa quando ganhar peso.` + cor;
+          return;
+        }
+        const t = p <= 30 ? [450, 900] : p <= 35 ? [500, 1000] : p < 40 ? [600, 1500] : p < 45 ? [600, 1500] : [600, 2000];
+        out.className = "resultado medio";
+        out.innerHTML = `<span class="grande">Criança ≥ 25 kg: fármacos individualizados</span><br>` +
+          `<b>Fase intensiva — 2 meses:</b> rifampicina ${t[0]} mg + isoniazida 300 mg + pirazinamida ${fmt(t[1])} mg por dia<br>` +
+          `<b>Manutenção — ${mant} meses:</b> rifampicina ${t[0]} mg + isoniazida 300 mg<br>` +
+          `<small>Pirazinamida: dispersível 150 mg até 35 kg; comprimido 500 mg a partir de 36 kg.</small>` + cor;
+      };
+      el.addEventListener("input", upd); el.addEventListener("change", upd); upd();
+    });
+
+    $$('[data-ferramenta="tbescore"]', raiz).forEach((el) => {
+      const out = $("[data-saida]", el);
+      const upd = () => {
+        const g = ["clin", "rx", "cont", "pt", "nut"];
+        const sel = g.map((k) => $(`input[data-g="${k}"]:checked`, el));
+        const feitos = sel.filter(Boolean).length;
+        const soma = sel.reduce((a, c) => a + (c ? parseInt(c.value, 10) : 0), 0);
+        if (!feitos) { out.className = "resultado"; out.textContent = "Marque uma opção em cada critério."; return; }
+        const falta = feitos < g.length ? `<br><small>Faltam ${g.length - feitos} critério(s): o total ainda pode mudar.</small>` : "";
+        let cls, txt;
+        if (soma >= 40) { cls = "alto"; txt = "Diagnóstico muito provável — iniciar o tratamento da TB"; }
+        else if (soma >= 30) { cls = "medio"; txt = "Diagnóstico possível — indicativo de TB; tratar a critério médico"; }
+        else { cls = "baixo"; txt = "Diagnóstico pouco provável — prosseguir a investigação"; }
+        out.className = "resultado " + cls;
+        out.innerHTML = `<span class="grande">${soma} pontos</span><br>${txt}` + falta;
+      };
+      el.addEventListener("change", upd); upd();
+    });
+
+    $$('[data-ferramenta="tb3hp"]', raiz).forEach((el) => {
+      const outD = $('[data-saida="dose"]', el), outT = $('[data-saida="datas"]', el);
+      const val = (k) => $(`[data-k="${k}"]`, el).value;
+      const upd = () => {
+        const i = parseFloat(String(val("idade")).replace(",", ".")), p = parseFloat(String(val("peso")).replace(",", "."));
+        if (!(i >= 0) || !(p > 0)) { outD.className = "resultado"; outD.textContent = "Informe idade e peso."; }
+        else {
+          const r4 = i < 10 ? `${fmt(Math.min(15 * p, 600))} mg/dia (15 mg/kg, faixa 10–20 mg/kg, máx. 600 mg)` : `${fmt(Math.min(10 * p, 600))} mg/dia (10 mg/kg, máx. 600 mg)`;
+          const h = i < 10 ? `${fmt(Math.min(10 * p, 300))} mg/dia (10 mg/kg, máx. 300 mg)` : `${fmt(Math.min(10 * p, 300))} mg/dia (5–10 mg/kg, máx. 300 mg)`;
+          let hp;
+          if (i > 14 && p >= 30) hp = `<span class="grande">3HP: 3 comprimidos de H+P 300/300 mg, 1×/semana</span><br>= isoniazida 900 mg + rifapentina 900 mg por semana, 12 semanas`;
+          else if (i >= 2 && i <= 14 && p >= 10) {
+            const f = p <= 15 ? [300, 300] : p <= 23 ? [500, 450] : p <= 30 ? [600, 600] : [700, 750];
+            hp = `<span class="grande">3HP: isoniazida ${f[0]} mg + rifapentina ${f[1]} mg, 1×/semana</span><br>Criança de 2 a 14 anos, 12 semanas (doses do folder do MS por faixa de peso)`;
+          } else hp = `<span class="grande">3HP não indicado para esta idade/peso</span><br>O folder do MS prevê 3HP de 2 a 14 anos (a partir de 10 kg) e acima de 14 anos com ≥ 30 kg. Use 4R ou isoniazida.`;
+          outD.className = "resultado medio";
+          outD.innerHTML = hp + `<br><b>Alternativa 4R:</b> rifampicina ${r4} por 4 meses (120 doses)<br><b>Alternativa 6H/9H:</b> isoniazida ${h} (180 ou 270 doses)<br><small>Afastar TB ativa antes. Não usar 3HP na gestação.</small>`;
+        }
+        const d0 = val("data");
+        if (!d0) { outT.className = "resultado"; outT.textContent = "Informe a data da 1ª dose para ver o calendário do 3HP."; return; }
+        const base = new Date(d0 + "T12:00:00");
+        const dia = (n) => { const d = new Date(base); d.setDate(d.getDate() + n); return d.toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit" }); };
+        const ds = Array.from({ length: 12 }, (_, k) => `<b>${k + 1}ª</b> ${dia(7 * k)}`);
+        outT.className = "resultado baixo";
+        outT.innerHTML = `<span class="grande">Calendário do 3HP</span><br>${ds.join(" · ")}<br><small>Prazo máximo para completar as 12 doses: ${dia(7 * 15 - 1)} (15 semanas).</small>`;
+      };
+      el.addEventListener("input", upd); el.addEventListener("change", upd); upd();
     });
 
     $$('[data-ferramenta="hipo"]', raiz).forEach((el) => {

@@ -65,7 +65,7 @@
     { t: "box", v: "trat", titulo: "Regra", html: "Iniciar TARV em <b>todas</b> as pessoas vivendo com HIV, independentemente do CD4, <b>no mesmo dia ou em até 7 dias</b> do diagnóstico. Pode começar antes dos resultados de CV e CD4. Controladores de elite também iniciam." },
     { t: "tabela", head: ["Situação", "Quando iniciar"], rows: [
       ["Sem infecção oportunista do SNC", "Mesmo dia ou até 7 dias"],
-      ["TB (não meníngea)", "Iniciar precocemente durante o tratamento da TB; com CD4 ≤ 50, em até 7 dias (recomendação da OMS citada no PCDT) — detalhes no PCDT Módulo 2"],
+      ["TB (não meníngea)", "Em até 7 dias após iniciar o tratamento da TB, independentemente do CD4 (PCDT Módulo 2 2024, item 3.4) — o Manual de TB 2019 ainda traz 2 semanas (CD4 &lt; 50) ou 8ª semana; ver guia de Tuberculose"],
       ["Meningite tuberculosa", "4 a 6 semanas após iniciar o tratamento da TB (2 semanas possível se CD4 &lt; 50, com especialista; até 8 semanas em locais de difícil acesso) · usar corticoide"],
       ["Meningite criptocócica", "4 a 6 semanas após iniciar o antifúngico"]
     ], nota: "Rastrear sintomas de TB e meningite antes de iniciar. Não confundir “adiar” com “não tratar”: a pessoa fica vinculada e em acompanhamento." },
