@@ -8,8 +8,9 @@
     { t: "fluxo", passos: [
       { pergunta: "TR1 (teste rápido em sangue) é reagente?", nao: { tipo: "nao-atb", html: "<b>Amostra não reagente para HIV.</b> Se a suspeita de infecção recente continuar, repetir com nova amostra em 30 dias." } },
       { pergunta: "TR2 (outro fabricante, nova punção) é reagente?", sim: { tipo: "atb", html: "<b>Amostra reagente para HIV.</b> Coletar imediatamente carga viral e CD4 (médico, enfermeiro ou outro profissional pode solicitar)." }, nao: { tipo: "talvez", html: "<b>Discordante:</b> repetir TR1 e TR2 (mesmos kits, mesma ordem). Persistindo, coletar amostra venosa para fluxograma laboratorial." } },
-      { pergunta: "Carga viral ≥ 5.000 cópias/mL?", sim: { tipo: "atb", html: "Diagnóstico confirmado. Seguir com TARV, notificação e exames iniciais." }, nao: { tipo: "talvez", html: "CV &lt; 5.000: pode ser duplo falso reagente ou controlador de elite → fluxograma laboratorial com Western blot/Imunoblot/Imunoblot rápido." } }
+      { pergunta: "Carga viral ≥ 5.000 cópias/mL?", sim: { tipo: "atb", html: "Resultado compatível com infecção pelo HIV. Seguir com TARV, notificação e exames iniciais." }, nao: { tipo: "talvez", html: "CV &lt; 5.000: pode ser duplo falso reagente ou controlador de elite → fluxograma laboratorial com Western blot/Imunoblot/Imunoblot rápido." } }
     ], nota: "Na repetição por discordância, use conjuntos do mesmo fabricante, de preferência de outro lote. TR inválido: repetir; persistindo, coletar amostra venosa. Fluxograma feito sem a presença da pessoa (amostra venosa): coletar uma 2ª amostra e repetir o TR1 para afastar troca de amostra (Portaria nº 29/2013)." },
+    { t: "box", v: "alerta", titulo: "Divergência: dois TR “fecham” o diagnóstico?", html: "<b>Manual Técnico 2018 (Tabela 5):</b> TR1 e TR2 reagentes geram o laudo “Amostra reagente para HIV”, conforme a Portaria nº 29/2013, e permitem iniciar a TARV; a carga viral é pedida na hora e, se &lt; 5.000 cópias/mL, segue-se para Western blot/Imunoblot.<br><b>Webinar PluralMed (dez/2026, infectologista):</b> TR e imunoensaio são “testes de triagem”; dois TR reagentes autorizam a TARV, mas o diagnóstico precisa ser confirmado por teste molecular (carga viral) ou Western blot.<br>Na prática as duas condutas coincidem: <b>colete sempre a carga viral no mesmo atendimento</b> e não atrase a TARV." },
     { t: "box", v: "alerta", titulo: "Quando NÃO usar o Fluxograma 1", html: "Crianças com 18 meses ou menos (usar carga viral/DNA pró-viral) · suspeita de <b>infecção aguda</b> (usar imunoensaio de 4ª geração + teste molecular) · suspeita de <b>HIV-2</b>." },
     { t: "lista", titulo: "Como liberar o resultado", itens: [
       "Laudo com os dois testes, lote e validade dos kits — o diagnóstico segue a Portaria SVS/MS nº 29/2013",
@@ -28,7 +29,7 @@
       ["3 — IE 4ª geração + teste molecular", "Imunoensaio de 4ª geração; se reagente, carga viral (≥ 5.000 cópias confirma)", "Laboratório; é o que detecta a infecção mais cedo (janela de cerca de 15 dias)"],
       ["4 a 6 — IE + WB/IB/IBR", "Imunoensaio seguido de Western blot, Imunoblot ou Imunoblot rápido", "Laboratório; esclarece discordâncias e CV &lt; 5.000"]
     ], nota: "Manual Técnico 2018. A escolha do fluxograma é do serviço/laboratório; na APS o mais usado é o Fluxograma 1." },
-    { t: "box", v: "info", titulo: "Janela diagnóstica", html: "Teste rápido não reagente logo após uma exposição não exclui infecção recente. Com suspeita mantida, repetir em 30 dias. Exposição de risco nas últimas 72 h → avaliar <b>PEP</b> agora. Sinais de infecção aguda (febre, faringite, exantema, linfadenopatia 2–4 semanas após exposição) → pedir carga viral." },
+    { t: "box", v: "info", titulo: "Janela diagnóstica", html: "Ordem de positivação: teste molecular (carga viral/NAT, cerca de 10 dias) → imunoensaio de 4ª geração (cerca de 15 dias) → testes rápidos e sorologias de anticorpo (até cerca de 30 dias) → Western blot (semanas depois). Teste rápido não reagente logo após uma exposição não exclui infecção recente: mostra só que a pessoa não tinha HIV antes da exposição. Com suspeita mantida, repetir em 30 dias. Exposição de risco nas últimas 72 h → avaliar <b>PEP</b> agora. Sinais de infecção aguda (febre, faringite, exantema, linfadenopatia 2–4 semanas após exposição) → pedir carga viral." },
     { t: "lista", titulo: "Situações especiais", itens: [
       "≤ 18 meses: anticorpos maternos atravessam a placenta — diagnóstico por carga viral e DNA pró-viral (ver Criança exposta)",
       "Gestante com TR reagente: não aguardar confirmação para iniciar TARV",
@@ -52,7 +53,7 @@
     { t: "lista", titulo: "Na consulta de enfermagem", itens: [
       "Escuta, acolhimento e sigilo; avaliar rede de apoio, saúde mental, uso de álcool e drogas",
       "Orientar I = I, adesão e retirada na farmácia (SICLOM)",
-      "Atualizar vacinas (calendário de PVHIV; vacinas vivas dependem do CD4)",
+      "Atualizar vacinas (calendário de PVHIV; vacinas vivas dependem do CD4) · <b>HPV: PVHA de qualquer idade acima de 9 anos, 3 doses (0, 2 e 6 meses)</b> — acima de 45 anos pela NT Conjunta nº 10/2026",
       "Testar parcerias sexuais e filhos; rastrear sífilis e outras IST"] }
   ]
 },

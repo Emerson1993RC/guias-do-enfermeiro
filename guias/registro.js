@@ -246,7 +246,7 @@ self.GUIAS = [
     sigla: "HIV",
     titulo: "HIV / Aids",
     subtitulo: "Diagnóstico (fluxogramas), TARV, gestante, criança exposta, PEP, PrEP e notificação: mapas de conduta rápida e calculadoras",
-    fonte: "Ministério da Saúde · PCDT HIV Adultos Módulo 1 2024 · PCDT Criança Exposta 2024 · PCDT TV 2020 · PCDT PEP 2024 · PCDT PrEP 2025 · NT nº 104/2026 · NT nº 200/2025 · NT nº 167/2024 · Manual de Diagnóstico 2018",
+    fonte: "Ministério da Saúde · PCDT HIV Adultos Módulo 1 2024 · PCDT Criança Exposta 2024 · PCDT TV 2020 · PCDT PEP 2024 · PCDT PrEP 2025 · NT nº 104/2026 · NT nº 200/2025 · NT nº 167/2024 · NT Conjunta nº 10/2026 · Manual de Diagnóstico 2018",
     pdf: "guias/hiv/pcdt-hiv-adultos-modulo1-tratamento-2024.pdf",
     cor: "#0f7a5a",
     notificacao: "Notificação compulsória (Sinan): HIV/aids, gestante/parturiente/puérpera com HIV e criança exposta",
@@ -266,6 +266,7 @@ self.GUIAS = [
       { titulo: "PCDT PrEP Oral (2025)", desc: "Indicação, PrEP diária e sob demanda, seguimento.", arquivo: "guias/hiv/fichas/pcdt-prep-oral-2025.pdf", tipo: "PDF", tamanho: "1,5 MB", origem: "Ministério da Saúde" },
       { titulo: "Nota Técnica nº 200/2025 — Lamivudina/dolutegravir em dose fixa", desc: "Quem recebe 3TC/DTG em comprimido único e critérios da terapia dupla.", arquivo: "guias/hiv/fichas/nt-200-2025-3tc-dtg.pdf", tipo: "PDF", tamanho: "57 KB", origem: "Ministério da Saúde" },
       { titulo: "Nota Técnica nº 167/2024 — Fim do raltegravir 400 mg e esquemas preferenciais", desc: "DTG + TDF/3TC preferencial (inclusive gestantes); RAL granulado só para profilaxia do RN.", arquivo: "guias/hiv/fichas/nt-167-2024-raltegravir-esquemas.pdf", tipo: "PDF", tamanho: "82 KB", origem: "Ministério da Saúde" },
+      { titulo: "Nota Técnica Conjunta nº 10/2026 — Vacina HPV para PVHA e PrEP acima de 45 anos", desc: "Esquema de 3 doses (0, 2 e 6 meses), locais de oferta e registro.", arquivo: "guias/hiv/fichas/nt-conjunta-10-2026-hpv-pvha-prep.pdf", tipo: "PDF", tamanho: "88 KB", origem: "Ministério da Saúde" },
       { titulo: "Nota Técnica nº 104/2026 — Bictegravir/entricitabina/tenofovir alafenamida", desc: "Critérios de uso de BIC/FTC/TAF e de simplificação para 3TC/DTG.", arquivo: "guias/hiv/fichas/nt-104-2026-bictegravir.pdf", tipo: "PDF", tamanho: "290 KB", origem: "Ministério da Saúde" }
     ],
     links: [

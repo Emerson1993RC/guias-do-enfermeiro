@@ -9,7 +9,10 @@
   secoes: [
     { t: "mapa", titulo: "Conduta rápida — adulto com teste rápido para HIV", intro: "Siga as etapas na ordem. Azul = testar, verde = tratar, laranja = atenção/notificar, roxo = acompanhar.", etapas: [
       { tag: "Testar", cor: "diag", titulo: "Ofereça o teste rápido (TR1) com consentimento e sigilo", itens: [
-        "Sempre que houver exposição de risco, outra IST, TB, hepatite viral, gestação/parceria gestante, sinais de infecção aguda ou de imunodeficiência",
+        "Toda pessoa sexualmente ativa, sem “cara de risco”: inclusive idosos e pessoas em relação monogâmica",
+        "Sempre: exposição de risco, outra IST, TB, hepatite viral, gestação/parceria gestante",
+        "Sinais de imunossupressão: candidíase oral/esofágica, herpes-zóster, furunculose ou pneumonia de repetição, TB pulmonar",
+        "Febre + faringite + exantema + linfonodos 2–4 semanas após exposição (infecção aguda) → pedir carga viral, não só TR",
         "Pessoa ≤ 18 meses, suspeita de infecção aguda ou de HIV-2: não use este fluxograma (ver “Fluxogramas laboratoriais”)",
         "Janela: um TR não reagente com suspeita mantida → repetir com nova amostra em 30 dias"] },
       { tag: "TR1", cor: "diag", titulo: "Resultado do TR1", ramos: [
@@ -19,8 +22,9 @@
         { tipo: "atb", rotulo: "TR1 e TR2 reagentes", html: "<b>Amostra reagente para HIV.</b> Coletar na hora <b>carga viral</b> (antes de iniciar TARV) e <b>CD4</b> — enfermeiro(a) pode solicitar." },
         { tipo: "talvez", rotulo: "Discordante (TR1 R / TR2 NR)", html: "Repetir os dois testes, mesmos kits e mesma ordem. Nova discordância → <b>amostra venosa</b> para fluxograma laboratorial." },
         { tipo: "talvez", rotulo: "Inválido", html: "Repetir o teste. Persistindo inválido → coleta venosa para o laboratório." }] },
-      { tag: "Confirmar", cor: "alerta", titulo: "Carga viral confirma o diagnóstico", itens: [
-        "CV ≥ 5.000 cópias/mL: diagnóstico confirmado",
+      { tag: "Confirmar", cor: "alerta", titulo: "Carga viral imediata complementa o laudo", itens: [
+        "TR1 + TR2 reagentes = laudo “Amostra reagente para HIV” (Portaria nº 29/2013) — já autoriza iniciar a TARV",
+        "CV ≥ 5.000 cópias/mL: resultado compatível, segue o cuidado",
         "CV < 5.000 cópias/mL: considerar duplo falso reagente ou controlador de elite → fluxograma laboratorial com Western blot/Imunoblot",
         "Não espere o resultado da CV/CD4 para vincular a pessoa ao cuidado"] },
       { tag: "Tratar", cor: "trat", titulo: "TARV no mesmo dia ou em até 7 dias (pode começar antes do resultado da CV e do CD4)", ramos: [
@@ -156,7 +160,7 @@
         "HIV, sífilis ou hepatite diagnosticados no atendimento: ficha do agravo"] },
       { tag: "Seguir", cor: "monit", titulo: "Seguimento", itens: [
         "Teste anti-HIV: 1º atendimento, <b>4ª semana</b> e <b>12ª semana</b> (não usar fluido oral)",
-        "Ao terminar os 28 dias: avaliar PrEP e iniciá-la logo em seguida se indicada"] }
+        "Ao terminar os 28 dias: avaliar PrEP e iniciá-la logo em seguida se indicada — PEP repetida indica PrEP"] }
     ], nota: "PCDT PEP (MS, 2024)." },
     { t: "fichas", guia: "hiv", so: ["mapa-conduta-hiv-pep.pdf"] }
   ]

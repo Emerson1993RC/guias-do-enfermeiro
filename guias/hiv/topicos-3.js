@@ -125,7 +125,8 @@
       ["Glicemia", "Se diabetes", "✓", "", ""],
       ["Hemograma", "Se PEP com zidovudina", "✓", "", ""]
     ], nota: "Quadro 12 do PCDT PEP 2024. Investigar também sífilis, hepatites B e C e outras IST; contracepção de emergência quando indicada." },
-    { t: "box", v: "info", titulo: "Depois da PEP", html: "Ao completar os 28 dias, quem tem exposições repetidas deve ser avaliado para <b>PrEP</b>, iniciada logo após o término da PEP." }
+    { t: "box", v: "info", titulo: "Depois da PEP", html: "Ao completar os 28 dias, quem tem exposições repetidas deve ser avaliado para <b>PrEP</b>, iniciada logo após o término da PEP. “Excesso de PEP é falta de PrEP”: a PEP é urgência e pode não estar acessível a tempo; a PrEP é programada." },
+    { t: "box", v: "diag", titulo: "Por que testar até a 12ª semana (≈ 90 dias)?", html: "Se a PEP falhar, o antirretroviral mantém a carga viral muito baixa e pode atrasar a produção de anticorpos, alongando a janela. Por isso o seguimento vai além dos 30 dias usuais (4ª e 12ª semanas no PCDT; “30 e 90 dias” na prática dos serviços)." }
   ]
 },
 {
@@ -155,6 +156,8 @@
       ["Creatinina/clearance", "12 meses (&lt; 50 anos, sem comorbidade, ClCr ≥ 90) ou 6 meses (demais)"],
       ["Teste de gravidez", "Quadrimestral ou quando necessário"]
     ], nota: "Dispensação: 30 dias na 1ª vez, depois a cada 90 ou 120 dias. Adesão mínima: 6 cp/semana (mulheres cis e uso de estradiol) ou 4 cp/semana (demais) — Quadro 6." },
+    { t: "box", v: "trat", titulo: "Vacina HPV para quem usa PrEP (NT Conjunta nº 10/2026)", html: "Usuários de PrEP (a partir de 15 anos) e PVHA (a partir de 9 anos) <b>não vacinados ou com esquema incompleto</b> recebem a vacina quadrivalente, agora <b>também acima de 45 anos</b>. Esquema de adulto imunossuprimido/PrEP: <b>3 doses — 0, 2 e 6 meses</b> (não é a dose única do adolescente). Na UBS basta indicação de profissional ou comprovante de PrEP (receita, cartão de seguimento, frasco). Registrar D1, D2 e D3 na estratégia especial (e-SUS APS ou SI-PNI)." },
+    { t: "box", v: "info", titulo: "PrEP injetável", html: "Cabotegravir injetável (a cada 2 meses) e lenacapavir (semestral) têm registro na Anvisa, mas <b>não estão no SUS</b>. No SUS, a PrEP é só oral (TDF/FTC). Segundo o webinar PluralMed, a Conitec deu parecer final desfavorável ao cabotegravir em nov/2026 — não conferi o relatório." },
     { t: "lista", titulo: "Interromper a PrEP se", itens: [
       "Diagnóstico de HIV (vincular e iniciar TARV)", "Desejo da pessoa", "Efeitos adversos relevantes persistentes", "Adesão inadequada mesmo após abordagem individual",
       "Parar com segurança: 1 cp/dia por 7 dias (mulheres cis/estradiol) ou 2 dias (demais) após a última relação"] }
@@ -173,7 +176,7 @@
       ["Acidente de trabalho com material biológico", "Ficha específica do Sinan", "No atendimento"],
       ["Violência sexual", "Ficha de violência interpessoal/autoprovocada (+ Conselho Tutelar se criança/adolescente)", "No atendimento"]
     ], nota: "A notificação de gestante HIV não substitui a de HIV/aids da mulher (se ainda não notificada). A falta de notificação gera alerta no SICLOM, mas não impede a entrega dos ARV." },
-    { t: "box", v: "info", titulo: "Lista nacional", html: "A lista de doenças e agravos de notificação compulsória foi atualizada pela <b>Portaria GM/MS nº 10.175, de 23/01/2026</b>. HIV/aids, HIV em gestante/parturiente/puérpera e criança exposta constam da lista com notificação <b>semanal</b> nas versões anteriores (Portaria de Consolidação nº 4/2017); confira o anexo da portaria vigente e o fluxo do seu município." },
+    { t: "box", v: "info", titulo: "Lista nacional", html: "HIV/aids, HIV em gestante/parturiente/puérpera e criança exposta são de notificação compulsória <b>semanal</b> (HIV desde 2014; gestante e criança exposta desde 2000). A lista foi atualizada em 2026 pela <b>Portaria GM/MS nº 10.175 (23/01/2026)</b> e pela <b>Portaria GM/MS nº 12.508 (16/11/2026)</b>, que inclui a brucelose humana e vale 45 dias após a publicação (início de 2027) — os agravos de HIV não mudaram. Confira o fluxo do seu município." },
     { t: "lista", titulo: "Boas práticas", itens: [
       "Preencher todos os campos — escolaridade, raça/cor e categoria de exposição só existem no Sinan",
       "Enviar a ficha à vigilância epidemiológica do município no prazo",
@@ -183,7 +186,42 @@
   ]
 },
 {
-  id: "fichas-links", num: "24", titulo: "Documentos oficiais e links", grupo: "vigilancia", pag: 1,
+  id: "indicadores", num: "24", titulo: "Vigilância: indicadores, sistemas e rede no município", grupo: "vigilancia", pag: 30,
+  fonte: "Boletim Epidemiológico HIV e Aids 2026 · PCDT Criança Exposta 2024 (1.1) · Webinar PluralMed dez/2026 (vigilância)",
+  resumo: "Diagnóstico tardio, perda de seguimento e supressão viral são os indicadores que mostram onde a rede falha; a notificação é a base deles.",
+  secoes: [
+    { t: "tabela", head: ["Indicador", "O que mostra", "Dado nacional"], rows: [
+      ["1º CD4 &lt; 200 células/mm³ (doença avançada)", "Oportunidades de testagem perdidas", "27,0% dos casos novos de aids (Boletim 2026)"],
+      ["1º CD4 &lt; 350 células/mm³ (diagnóstico tardio)", "Acesso tardio ao diagnóstico", "Cerca de 1 em cada 4 diagnósticos de 2025 já em estágio de aids"],
+      ["Perda de seguimento", "Vínculo e retenção no cuidado", "13,0% das pessoas vinculadas (2026); 17% entre pretos e indígenas"],
+      ["Supressão viral", "Efetividade da TARV", "Meta 95-95-95: diagnosticados → em tratamento → indetectáveis"],
+      ["Testagem de HIV em pessoas com TB", "Integração TB-HIV", "Indicador obrigatório, muitas vezes perdido"],
+      ["Transmissão vertical", "Pré-natal, parto e seguimento da criança exposta", "Brasil certificado pela eliminação em 2025 — precisa ser mantida"]
+    ], nota: "Fonte dos dados: Boletim Epidemiológico HIV e Aids 2026 (Painel Pimc). Os cortes de CD4 &lt; 350 (tardio) e &lt; 200 (avançado) e a meta do PQA-VS (reduzir 1 ponto percentual por ano a proporção de diagnóstico tardio) foram apresentados no webinar PluralMed citando a “NT nº 11/2026”, que não encontrei publicada — confira com a vigilância estadual." },
+    { t: "tabela", head: ["Sistema", "Para que serve"], rows: [
+      ["Sinan", "Notificação dos casos (única fonte de escolaridade, raça/cor e categoria de exposição)"],
+      ["SIM", "Óbitos por HIV/aids (CID-10 B20–B24)"],
+      ["Siscel", "Exames de CD4 e carga viral"],
+      ["Siclom", "Dispensação de ARV e PrEP; alerta de pessoas sem notificação no Sinan"],
+      ["SIMC", "Monitoramento clínico individual (acesso só para profissionais autorizados)"],
+      ["Pimc", "Painel integrado do cuidado: indicadores por UF, município e serviço"]
+    ], nota: "PCDT Criança Exposta 2024 (1.1) e Boletim 2026." },
+    { t: "lista", titulo: "Agenda da vigilância e da APS", itens: [
+      "Semanal: revisar notificações novas (HIV, gestante HIV, criança exposta) e casos prioritários",
+      "Mensal: indicadores (diagnóstico tardio, abandono, crianças expostas sem encerramento), discutidos junto com a APS",
+      "Quadrimestral: relatório de gestão com os indicadores",
+      "Cada diagnóstico com CD4 &lt; 200: investigar quais oportunidades de teste foram perdidas"] },
+    { t: "lista", titulo: "O que a equipe pode fazer no território", itens: [
+      "Oferecer teste rápido como rotina anual para toda pessoa sexualmente ativa — prevenção é para todos, não só para “grupos de risco”",
+      "Campanhas também nos bairros periféricos, não só no centro",
+      "Garantir sigilo: a quebra de sigilo afasta as pessoas da testagem e do acompanhamento perto de casa (Lei nº 14.289/2022)",
+      "Conhecer o fluxo da rede: encaminhar ao SAE com agendamento; paciente grave vai para hospital, não para o ambulatório",
+      "Garantir transporte às consultas e busca ativa de faltosos e retiradas atrasadas",
+      "Fazer educação em saúde (sala de espera, rodas de conversa) o ano todo, não só no Dezembro Vermelho"] }
+  ]
+},
+{
+  id: "fichas-links", num: "25", titulo: "Documentos oficiais e links", grupo: "vigilancia", pag: 1,
   fonte: "Ministério da Saúde — PCDTs e notas técnicas do DATHI",
   resumo: "PCDTs de HIV (adultos, criança exposta, PEP, PrEP), NT 104/2026, Manual de Diagnóstico e portal do Sinan.",
   secoes: [
@@ -195,7 +233,9 @@
       { titulo: "Notas técnicas do DATHI", desc: "Inclui a NT 104/2026 (bictegravir) e notas sobre esquemas.", url: "https://www.gov.br/aids/pt-br/central-de-conteudo/notas-tecnicas" },
       { titulo: "Notificação compulsória — Ministério da Saúde", desc: "Lista nacional atualizada pela Portaria GM/MS nº 10.175/2026.", url: "https://www.gov.br/saude/pt-br/composicao/svsa/notificacao-compulsoria" },
       { titulo: "Portal Sinan — fichas por agravo", desc: "Fichas de HIV/aids adulto e criança, gestante HIV e criança exposta.", url: "https://portalsinan.saude.gov.br/doencas-e-agravos" },
-      { titulo: "Laudo — exames de CD4, carga viral e genotipagem", desc: "Sistema do MS para consulta de laudos e solicitação de pareceres.", url: "https://laudo.aids.gov.br" }
+      { titulo: "Laudo — exames de CD4, carga viral e genotipagem", desc: "Sistema do MS para consulta de laudos e solicitação de pareceres.", url: "https://laudo.aids.gov.br" },
+      { titulo: "Boletim Epidemiológico HIV e Aids 2026", desc: "Dados de 2025: diagnóstico tardio, perda de seguimento, índice composto por município.", url: "https://www.gov.br/aids/pt-br/central-de-conteudo/boletins-epidemiologicos/2026/boletim_epidemiologico_hiv_aids_2026.pdf/@@display-file/file" },
+      { titulo: "Webinar PluralMed — HIV: prevenção, diagnóstico, tratamento e vigilância (dez/2026)", desc: "Live com infectologista e enfermeira da vigilância; o conteúdo foi conferido com os documentos oficiais.", url: "https://www.youtube.com/live/FjQUU6x-iYc" }
     ] }
   ]
 }
