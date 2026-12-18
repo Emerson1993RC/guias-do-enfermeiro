@@ -248,6 +248,10 @@
       case "tbdose": return renderTbDose(s, id);
       case "tbescore": return renderTbEscore(s, id);
       case "tb3hp": return renderTb3hp(s, id);
+      case "hepapri": return renderHepApri(s, id);
+      case "hepchild": return renderHepChild(s, id);
+      case "hepint": return renderHepInt(s, id);
+      case "hepnasc": return renderHepNasc(s, id);
       case "hipo": return renderHipo(s, id);
       case "insulina": return renderInsulina(s, id);
       case "fichas": return renderFichasSecao(s, id);
@@ -820,6 +824,81 @@
       </section>`;
   }
 
+  function renderHepApri(s, id) {
+    const campo = (k, rot, ph) => `<div class="campo"><label for="${id}-${k}">${rot}</label><input id="${id}-${k}" data-k="${k}" type="number" min="0" step="any" inputmode="decimal" placeholder="${ph}"></div>`;
+    return `
+      <section class="card bloco" id="${id}">
+        <h2>${s.titulo}</h2>
+        <div class="ferramenta" data-ferramenta="hepapri">
+          <div class="campos">
+            ${campo("ast", "AST/TGO (U/L)", "ex.: 48")}
+            ${campo("lsn", "Limite superior da AST (U/L)", "ex.: 40")}
+            ${campo("plaq", "Plaquetas (mil/mm³)", "ex.: 210")}
+            ${campo("alt", "ALT/TGP (U/L) — FIB-4", "ex.: 55")}
+            ${campo("idade", "Idade (anos) — FIB-4", "ex.: 52")}
+          </div>
+          <div class="resultado" data-saida="apri">Informe AST, limite superior da AST e plaquetas para o APRI.</div>
+          <div class="resultado" data-saida="fib4">Some ALT e idade para o FIB-4.</div>
+          ${s.nota ? `<p class="nota">${s.nota}</p>` : ""}
+        </div>
+      </section>`;
+  }
+
+  function renderHepChild(s, id) {
+    const g = [
+      ["bil", "Bilirrubina total (mg/dL)", [["1", "&lt; 2,0 (1)"], ["2", "2,0 a 3,0 (2)"], ["3", "&gt; 3,0 (3)"]]],
+      ["alb", "Albumina (g/dL)", [["1", "&gt; 3,5 (1)"], ["2", "2,8 a 3,5 (2)"], ["3", "&lt; 2,8 (3)"]]],
+      ["asc", "Ascite", [["1", "Ausente (1)"], ["2", "Leve (2)"], ["3", "Moderada (3)"]]],
+      ["enc", "Encefalopatia", [["1", "Ausente (1)"], ["2", "Leve (2)"], ["3", "Moderada (3)"]]],
+      ["tp", "Tempo de protrombina acima do controle OU RNI", [["1", "0–4 s ou RNI &lt; 1,7 (1)"], ["2", "4–6 s ou RNI 1,7–2,3 (2)"], ["3", "&gt; 6 s ou RNI &gt; 2,3 (3)"]]]
+    ];
+    return `
+      <section class="card bloco" id="${id}">
+        <h2>${s.titulo}</h2>
+        <div class="ferramenta" data-ferramenta="hepchild">
+          ${g.map(([k, t, ops]) => `<p style="margin:10px 0 4px"><b>${t}</b></p><div class="checks">${ops.map(([v, l]) => `<label class="check"><input type="radio" name="${id}-${k}" data-g="${k}" value="${v}"><span>${l}</span></label>`).join("")}</div>`).join("")}
+          <div class="resultado" data-saida>Marque uma opção em cada critério.</div>
+          ${s.nota ? `<p class="nota">${s.nota}</p>` : ""}
+        </div>
+      </section>`;
+  }
+
+  function renderHepInt(s, id) {
+    const r = (k, v, l) => `<label class="check"><input type="radio" name="${id}-${k}" data-g="${k}" value="${v}"><span>${l}</span></label>`;
+    return `
+      <section class="card bloco" id="${id}">
+        <h2>${s.titulo}</h2>
+        <div class="ferramenta" data-ferramenta="hepint">
+          <div class="campos">
+            <div class="campo"><label for="${id}-dias">Dias seguidos sem tomar</label><input id="${id}-dias" data-k="dias" type="number" min="1" max="400" step="1" inputmode="numeric" placeholder="ex.: 10"></div>
+          </div>
+          <p style="margin:10px 0 4px"><b>Antes de parar, já tinha completado 1 mês de tratamento?</b></p>
+          <div class="checks">${r("mes", "sim", "Sim, 1 mês ou mais")}${r("mes", "nao", "Não, menos de 1 mês")}</div>
+          <div class="resultado" data-saida>Informe os dias sem tomar e se já tinha 1 mês de tratamento.</div>
+          ${s.nota ? `<p class="nota">${s.nota}</p>` : ""}
+        </div>
+      </section>`;
+  }
+
+  function renderHepNasc(s, id) {
+    const r = (v, l) => `<label class="check"><input type="radio" name="${id}-mae" data-g="mae" value="${v}"><span>${l}</span></label>`;
+    return `
+      <section class="card bloco" id="${id}">
+        <h2>${s.titulo}</h2>
+        <div class="ferramenta" data-ferramenta="hepnasc">
+          <div class="campos">
+            <div class="campo"><label for="${id}-data">Data do nascimento</label><input id="${id}-data" data-k="data" type="date"></div>
+            <div class="campo"><label for="${id}-hora">Hora do nascimento</label><input id="${id}-hora" data-k="hora" type="time"></div>
+          </div>
+          <p style="margin:10px 0 4px"><b>HBsAg da mãe</b></p>
+          <div class="checks">${r("r", "Reagente")}${r("nr", "Não reagente")}${r("d", "Desconhecido")}</div>
+          <div class="resultado" data-saida="rn">Informe a data e a hora do nascimento e o HBsAg da mãe.</div>
+          <div class="resultado" data-saida="seg">O calendário da criança aparece aqui.</div>
+          ${s.nota ? `<p class="nota">${s.nota}</p>` : ""}
+        </div>
+      </section>`;
+  }
+
   function renderHipo(s, id) {
     return `
       <section class="card bloco" id="${id}">
@@ -1281,6 +1360,97 @@
         const ds = Array.from({ length: 12 }, (_, k) => `<b>${k + 1}ª</b> ${dia(7 * k)}`);
         outT.className = "resultado baixo";
         outT.innerHTML = `<span class="grande">Calendário do 3HP</span><br>${ds.join(" · ")}<br><small>Prazo máximo para completar as 12 doses: ${dia(7 * 15 - 1)} (15 semanas).</small>`;
+      };
+      el.addEventListener("input", upd); el.addEventListener("change", upd); upd();
+    });
+
+    $$('[data-ferramenta="hepapri"]', raiz).forEach((el) => {
+      const oA = $('[data-saida="apri"]', el), oF = $('[data-saida="fib4"]', el);
+      const v = (k) => parseFloat(String($(`[data-k="${k}"]`, el).value).replace(",", "."));
+      const f2 = (n) => n.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const upd = () => {
+        const ast = v("ast"), lsn = v("lsn"), pl = v("plaq"), alt = v("alt"), id = v("idade");
+        if (ast > 0 && lsn > 0 && pl > 0) {
+          const apri = (ast / lsn) * 100 / pl;
+          let cls, txt;
+          if (apri < 1) { cls = "baixo"; txt = "<b>APRI &lt; 1</b>: baixa probabilidade de cirrose. Hepatite C sem cirrose: <b>sofosbuvir + daclatasvir 12 semanas</b>, podendo tratar na APS se não houver outra condição de encaminhamento."; }
+          else if (apri < 2) { cls = "medio"; txt = "<b>APRI ≥ 1 (zona cinza)</b>: não define a fibrose. Avaliação adicional (ultrassom/elastografia) e <b>atenção especializada</b>. Hepatite C: sofosbuvir/velpatasvir 12 semanas (24 se Child B/C)."; }
+          else { cls = "alto"; txt = "<b>APRI ≥ 2</b>: alta probabilidade de cirrose. Calcular Child-Pugh e encaminhar à <b>atenção especializada</b>. Hepatite C: sofosbuvir/velpatasvir 12 semanas (Child A) ou 24 semanas (Child B/C)."; }
+          oA.className = "resultado " + cls;
+          oA.innerHTML = `<span class="grande">APRI = ${f2(apri)}</span><br>${txt}`;
+        } else { oA.className = "resultado"; oA.textContent = "Informe AST, limite superior da AST e plaquetas para o APRI."; }
+        if (ast > 0 && pl > 0 && alt > 0 && id > 0) {
+          const fib = (id * ast) / (pl * Math.sqrt(alt));
+          let cls, txt;
+          if (fib < 1.45) { cls = "baixo"; txt = "&lt; 1,45: baixa probabilidade de fibrose F2–F4 (hepatite C)."; }
+          else if (fib < 3.25) { cls = "medio"; txt = "1,45 a 3,24: zona cinza — não define o estádio."; }
+          else { cls = "alto"; txt = "≥ 3,25: alta probabilidade de F3–F4."; }
+          const hbv = id > 30 ? (fib <= 0.7 ? "<br><small>Hepatite B (&gt; 30 anos): FIB-4 ≤ 0,70 exclui cirrose com boa acurácia — menor urgência de estadiamento.</small>" : "<br><small>Hepatite B (&gt; 30 anos): FIB-4 &gt; 0,70 não exclui cirrose — priorizar elastografia.</small>") : "";
+          oF.className = "resultado " + cls;
+          oF.innerHTML = `<span class="grande">FIB-4 = ${f2(fib)}</span><br>${txt}${hbv}`;
+        } else { oF.className = "resultado"; oF.textContent = "Some ALT e idade para o FIB-4."; }
+      };
+      el.addEventListener("input", upd); upd();
+    });
+
+    $$('[data-ferramenta="hepchild"]', raiz).forEach((el) => {
+      const out = $("[data-saida]", el);
+      const upd = () => {
+        const g = ["bil", "alb", "asc", "enc", "tp"];
+        const sel = g.map((k) => $(`input[data-g="${k}"]:checked`, el));
+        const feitos = sel.filter(Boolean).length;
+        if (!feitos) { out.className = "resultado"; out.textContent = "Marque uma opção em cada critério."; return; }
+        const soma = sel.reduce((a, c) => a + (c ? parseInt(c.value, 10) : 0), 0);
+        const falta = feitos < g.length ? `<br><small>Faltam ${g.length - feitos} critério(s): o total ainda pode mudar.</small>` : "";
+        let cls, txt;
+        if (soma <= 6) { cls = "baixo"; txt = "<b>Child A</b> — cirrose compensada. Hepatite C: sofosbuvir/velpatasvir 12 semanas."; }
+        else if (soma <= 9) { cls = "medio"; txt = "<b>Child B</b> — cirrose descompensada. Hepatite C: sofosbuvir/velpatasvir <b>24 semanas</b>, na atenção especializada."; }
+        else { cls = "alto"; txt = "<b>Child C</b> — cirrose descompensada grave. Hepatite C: sofosbuvir/velpatasvir <b>24 semanas</b>; avaliação especializada (transplante)."; }
+        out.className = "resultado " + cls;
+        out.innerHTML = `<span class="grande">${soma} pontos</span><br>${txt}` + falta;
+      };
+      el.addEventListener("change", upd); upd();
+    });
+
+    $$('[data-ferramenta="hepint"]', raiz).forEach((el) => {
+      const out = $("[data-saida]", el);
+      const upd = () => {
+        const d = parseInt($('[data-k="dias"]', el).value, 10);
+        const m = $('input[data-g="mes"]:checked', el);
+        if (!(d > 0) || !m) { out.className = "resultado"; out.textContent = "Informe os dias sem tomar e se já tinha 1 mês de tratamento."; return; }
+        let cls, html;
+        if (d <= 7) { cls = "baixo"; html = `<span class="grande">Até 7 dias: retomar e completar</span><br>Retomar já e completar o tempo previsto (12 ou 24 semanas). Não precisa de carga viral.`; }
+        else if (m.value === "nao") { cls = "medio"; html = `<span class="grande">Mais de 7 dias, antes de 1 mês</span><br>Retomar o medicamento e colher <b>HCV-RNA imediatamente</b>.<br>• <b>Não detectável</b> → completar o tempo previsto (12 ou 24 semanas).<br>• <b>Detectável ou sem exame</b> → completar o tempo restante <b>+ 4 semanas</b>.`; }
+        else if (d <= 20) { cls = "medio"; html = `<span class="grande">8 a 20 dias, depois de 1 mês</span><br>Retomar e colher <b>HCV-RNA no reinício</b>.<br>• <b>Não detectável</b> → completar o tempo previsto.<br>• <b>Detectável ou sem exame</b> → <b>interromper</b>: tratar como falha e encaminhar para <b>retratamento</b>.`; }
+        else { cls = "alto"; html = `<span class="grande">21 dias ou mais, depois de 1 mês</span><br><b>Não reiniciar por conta própria</b>: colher <b>HCV-RNA a partir de 12 semanas após a suspensão</b> (avaliação de RVS).<br>• <b>Não detectável</b> → RVS confirmada, não precisa retomar.<br>• <b>Detectável ou sem exame</b> → falha terapêutica → <b>retratamento</b>.`; }
+        out.className = "resultado " + cls; out.innerHTML = html;
+      };
+      el.addEventListener("input", upd); el.addEventListener("change", upd); upd();
+    });
+
+    $$('[data-ferramenta="hepnasc"]', raiz).forEach((el) => {
+      const oR = $('[data-saida="rn"]', el), oS = $('[data-saida="seg"]', el);
+      const upd = () => {
+        const d0 = $('[data-k="data"]', el).value, h0 = $('[data-k="hora"]', el).value || "12:00";
+        const m = $('input[data-g="mae"]:checked', el);
+        if (!d0 || !m) { oR.className = "resultado"; oR.textContent = "Informe a data e a hora do nascimento e o HBsAg da mãe."; oS.className = "resultado"; oS.textContent = "O calendário da criança aparece aqui."; return; }
+        const nasc = new Date(`${d0}T${h0}:00`);
+        const mais = (h) => new Date(nasc.getTime() + h * 3600e3);
+        const dh = (x) => x.toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+        const dd = (x) => x.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
+        const mes = (n) => { const x = new Date(nasc); x.setMonth(x.getMonth() + n); return x; };
+        const agora = new Date(), horas = (agora - nasc) / 3600e3;
+        const idade = horas < 0 ? "" : horas < 72 ? `<br><small>Agora: ${Math.floor(horas)} h de vida.</small>` : `<br><small>Agora: ${Math.floor(horas / 24)} dias de vida.</small>`;
+        let vac = `<b>Vacina hepatite B (monovalente):</b> ideal até ${dh(mais(12))} (12 h) · até ${dh(mais(24))} (24 h) · limite ${dd(mais(30 * 24))} (30 dias — depois disso não aplicar)`;
+        let html, cls;
+        if (m.value === "r") { cls = "alto"; html = `<span class="grande">Vacina + IGHAHB</span><br>${vac}<br><b>IGHAHB</b> (em outro músculo): ideal até ${dh(mais(12))} · até ${dh(mais(24))} · máximo ${dd(mais(7 * 24))} (7 dias)<br><small>Notificar a criança exposta e a mãe.</small>`; }
+        else if (m.value === "d") { cls = "medio"; html = `<span class="grande">Vacina já + TR de HBsAg na mãe</span><br>${vac}<br>Fazer o <b>TR de HBsAg da mãe</b> agora (admissão/puerpério). Se reagente, aplicar <b>IGHAHB</b> até ${dd(mais(7 * 24))} (máximo 7 dias), de preferência nas primeiras 12–24 h.`; }
+        else { cls = "baixo"; html = `<span class="grande">Vacina ao nascer</span><br>${vac}`; }
+        oR.className = "resultado " + cls; oR.innerHTML = html + idade;
+        let seg = `<span class="grande">Calendário da criança</span><br><b>Pentavalente:</b> 2 meses ${dd(mes(2))} · 4 meses ${dd(mes(4))} · 6 meses ${dd(mes(6))} (a 3ª nunca antes dos 6 meses)`;
+        if (m.value === "r") seg += `<br><b>HBsAg + anti-HBs:</b> a partir de ${dd(mes(9))} (9 meses, porque recebeu IGHAHB), até 1–2 meses após a última dose`;
+        else seg += `<br><small>Sorologia pós-vacinal (HBsAg + anti-HBs) só para filhos de mãe reagente ou com HBsAg desconhecido, mãe com HIV e outros grupos de risco: 1–2 meses após a última dose.</small>`;
+        oS.className = "resultado baixo"; oS.innerHTML = seg;
       };
       el.addEventListener("input", upd); el.addEventListener("change", upd); upd();
     });

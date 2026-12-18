@@ -152,7 +152,7 @@
       ["Sífilis", "Quadrimestral"],
       ["Clamídia e gonococo (biologia molecular)", "Semestral (ou se sintomas)"],
       ["Hepatite B (HBsAg, anti-HBs)", "Anual se não imune"],
-      ["Hepatite C (anti-HCV)", "Conforme avaliação inicial (PCDT: repetir a cada 3 meses se não reagente)"],
+      ["Hepatite C (anti-HCV)", "Conforme avaliação inicial (PCDT de PrEP: repetir a cada 3 meses se não reagente; o PCDT de hepatite C 2026 fala em a cada 4 meses)"],
       ["Creatinina/clearance", "12 meses (&lt; 50 anos, sem comorbidade, ClCr ≥ 90) ou 6 meses (demais)"],
       ["Teste de gravidez", "Quadrimestral ou quando necessário"]
     ], nota: "Dispensação: 30 dias na 1ª vez, depois a cada 90 ou 120 dias. Adesão mínima: 6 cp/semana (mulheres cis e uso de estradiol) ou 4 cp/semana (demais) — Quadro 6." },

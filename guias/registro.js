@@ -338,5 +338,50 @@ self.GUIAS = [
       { rotulo: "ILTB / 3HP", topico: "calc-3hp" },
       { rotulo: "Notificação", topico: "notificacao" }
     ]
+  },
+  {
+    id: "hepatites",
+    sigla: "HV",
+    titulo: "Hepatites virais",
+    subtitulo: "Testagem, diagnóstico e tratamento das hepatites B e C, gestante e criança exposta, vacina, IGHAHB e notificação: mapas de conduta rápida e calculadoras",
+    fonte: "Ministério da Saúde · PCDT Hepatite C e Coinfecções 2026 (Portaria SCTIE/MS nº 39/2026) · PCDT Hepatite B e Coinfecções 2023 · NT nº 3/2026-CGIST · NT nº 108/2025-CGICI · NT Conjunta nº 184/2025 · NI nº 55/2019",
+    pdf: "guias/hepatites/pcdt-hepatite-c-2026.pdf",
+    cor: "#1f7f8c",
+    notificacao: "Notificação compulsória (Sinan) do caso confirmado de hepatite A, B, C, D ou E — HBsAg e anti-HCV reagentes no teste rápido já contam; gestante e criança exposta ao HBV também",
+    arquivos: ["guias/hepatites/topicos-1.js", "guias/hepatites/topicos-2.js", "guias/hepatites/topicos-3.js"],
+    fichas: [
+      { titulo: "Mapa de conduta rápida — Hepatite C (para imprimir)", desc: "Infográfico A4: quem testar, anti-HCV, HCV-RNA, APRI, esquemas, encaminhamento e cura.", arquivo: "guias/hepatites/fichas/mapa-conduta-hepatite-c.pdf", tipo: "PDF", tamanho: "188 KB", origem: "Guia + Enfermagem · PCDT Hepatite C 2026" },
+      { titulo: "Mapa de conduta rápida — Hepatite B (para imprimir)", desc: "Infográfico A4: TR HBsAg, confirmação, exames, contatos e critérios de tratamento.", arquivo: "guias/hepatites/fichas/mapa-conduta-hepatite-b.pdf", tipo: "PDF", tamanho: "179 KB", origem: "Guia + Enfermagem · PCDT Hepatite B 2023" },
+      { titulo: "Mapa de conduta rápida — Gestante e recém-nascido (para imprimir)", desc: "Infográfico A4: HBsAg e anti-HCV no pré-natal, TDF, vacina + IGHAHB e criança exposta.", arquivo: "guias/hepatites/fichas/mapa-conduta-hepatites-gestante-rn.pdf", tipo: "PDF", tamanho: "185 KB", origem: "Guia + Enfermagem · PCDT Hepatite B 2023 · NT nº 3/2026" },
+      { titulo: "Ficha de investigação — Hepatites virais (Sinan NET)", desc: "Ficha oficial única para as hepatites A, B, C, D e E.", arquivo: "guias/hepatites/fichas/ficha-sinan-hepatites-virais.pdf", tipo: "PDF", tamanho: "30 KB", origem: "Ministério da Saúde · Sinan" },
+      { titulo: "Instrucional de preenchimento — Ficha de hepatites virais", desc: "Campo a campo: obrigatórios, essenciais e encerramento.", arquivo: "guias/hepatites/fichas/instrucional-sinan-hepatites-virais.pdf", tipo: "PDF", tamanho: "100 KB", origem: "Ministério da Saúde · Sinan" },
+      { titulo: "Nota Informativa nº 55/2019 — Definição de caso para notificação", desc: "Critérios de caso confirmado e códigos do campo Observações (HBV-DNA_SIM, OBITO_B…).", arquivo: "guias/hepatites/fichas/ni-55-2019-definicao-caso-hepatites.pdf", tipo: "PDF", tamanho: "65 KB", origem: "Ministério da Saúde" },
+      { titulo: "PCDT Hepatite C e Coinfecções (2026)", desc: "Documento-base: rastreio, diagnóstico, APRI, esquemas, retratamento, interrupção e pós-cura.", arquivo: "guias/hepatites/pcdt-hepatite-c-2026.pdf", tipo: "PDF", tamanho: "820 KB", origem: "Ministério da Saúde · Portaria SCTIE/MS nº 39/2026" },
+      { titulo: "PCDT Hepatite B e Coinfecções (2023)", desc: "Rastreio, marcadores, vacina, PEP, critérios de tratamento, gestação e coinfecções.", arquivo: "guias/hepatites/fichas/pcdt-hepatite-b-2023.pdf", tipo: "PDF", tamanho: "3,4 MB", origem: "Ministério da Saúde" },
+      { titulo: "Nota Técnica nº 3/2026-CGIST — Transmissão vertical da hepatite B", desc: "Vacina nas primeiras 12 h, IGHAHB e notificação da gestante e da criança exposta.", arquivo: "guias/hepatites/fichas/nt-03-2026-tv-hepatite-b.pdf", tipo: "PDF", tamanho: "61 KB", origem: "Ministério da Saúde" },
+      { titulo: "Nota Técnica nº 108/2025-CGICI — Vacina hepatite B no RN na maternidade", desc: "Dose ao nascer nas primeiras 12 h e IGHAHB para filhos de mãe HBsAg reagente.", arquivo: "guias/hepatites/fichas/nt-108-2025-vacina-hb-rn.pdf", tipo: "PDF", tamanho: "56 KB", origem: "Ministério da Saúde" },
+      { titulo: "Nota Técnica Conjunta nº 184/2025 — Vacina hepatite A na PrEP", desc: "Esquema de 2 doses para usuários de PrEP.", arquivo: "guias/hepatites/fichas/nt-184-2025-vacina-ha-prep.pdf", tipo: "PDF", tamanho: "67 KB", origem: "Ministério da Saúde" }
+    ],
+    links: [
+      { titulo: "PCDT Hepatite C e Coinfecções — página oficial", desc: "Versão 2026.", url: "https://www.gov.br/saude/pt-br/assuntos/pcdt/h/hepatite-c-coinfeccoes" },
+      { titulo: "Notas técnicas e informativas — hepatites virais", desc: "Vacinas, IGHAHB, CRIE.", url: "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/h/hepatites-virais/notas-tecnicas-e-informativas" },
+      { titulo: "Portal Sinan — Hepatites virais", desc: "Ficha, instrucional e dicionário de dados.", url: "https://portalsinan.saude.gov.br/hepatites-virais" }
+    ],
+    grupos: [
+      { id: "mapas", sigla: "MR", eyebrow: "Infográficos e calculadoras", nome: "Mapas de conduta rápida" },
+      { id: "diagnostico", sigla: "DX", eyebrow: "Quem testar e marcadores", nome: "Rastreamento e diagnóstico" },
+      { id: "tratamento", sigla: "TA", eyebrow: "Hepatite C, hepatite B, coinfecções", nome: "Tratamento e acompanhamento" },
+      { id: "gestacao", sigla: "GR", eyebrow: "Pré-natal e criança exposta", nome: "Gestação e transmissão vertical" },
+      { id: "prevencao", sigla: "PV", eyebrow: "Vacinas, anti-HBs, IGHAHB", nome: "Prevenção" },
+      { id: "vigilancia", sigla: "VG", eyebrow: "Sinan", nome: "Notificação e vigilância" }
+    ],
+    atalhos: [
+      { rotulo: "Mapa: hepatite C", topico: "mapa-hcv" },
+      { rotulo: "Mapa: hepatite B", topico: "mapa-hbv" },
+      { rotulo: "Gestante e RN", topico: "mapa-gestante" },
+      { rotulo: "APRI / FIB-4", topico: "calc-apri" },
+      { rotulo: "Vacina hepatite B", topico: "vacina-hb" },
+      { rotulo: "Notificação", topico: "notificacao" }
+    ]
   }
 ];
