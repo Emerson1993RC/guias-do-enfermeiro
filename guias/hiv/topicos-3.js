@@ -2,14 +2,14 @@
 (window.GUIA_TOPICOS = window.GUIA_TOPICOS || {}).hiv = (window.GUIA_TOPICOS.hiv || []).concat([
 {
   id: "gestante-tarv", num: "16", titulo: "Gestante: testagem, TARV e exames", grupo: "gestante", pag: 67,
-  fonte: "PCDT Transmissão Vertical 2020 (cap. 3, Quadro 13) · PCDT HIV Adultos Módulo 1, 2024",
+  fonte: "PCDT Transmissão Vertical 2020 (cap. 3, Quadro 13) · PCDT HIV Adultos Módulo 1, 2024 · NT nº 167/2024",
   resumo: "TR na 1ª consulta, no 3º trimestre e no parto; TARV imediata com TDF/3TC + DTG; CV na 1ª consulta, 2–4 semanas após iniciar e na 34ª semana.",
   secoes: [
-    { t: "box", v: "alerta", titulo: "Conflito entre documentos oficiais: dolutegravir no 1º trimestre", html: "<b>PCDT TV 2020 (Quadro 13):</b> “iniciar DTG após 12 semanas; contraindicado no 1º trimestre”.<br><b>PCDT Adultos 2024 e PCDT PEP 2024:</b> o uso de DTG no período periconcepcional e no 1º trimestre <b>não aumenta</b> defeitos de tubo neural; TDF/3TC + DTG é o preferencial, inclusive para quem deseja engravidar.<br>O guia segue os documentos mais recentes. Confirme com o SAE/infectologista de referência e com a nota técnica vigente para gestantes." },
+    { t: "box", v: "alerta", titulo: "Conflito entre documentos oficiais: dolutegravir no 1º trimestre", html: "<b>PCDT TV 2020 (Quadro 13):</b> “iniciar DTG após 12 semanas; contraindicado no 1º trimestre”.<br><b>PCDT Adultos 2024 e PCDT PEP 2024:</b> o uso de DTG no período periconcepcional e no 1º trimestre <b>não aumenta</b> defeitos de tubo neural; TDF/3TC + DTG é o preferencial, inclusive para quem deseja engravidar.<br><b>NT nº 167/2024:</b> “para gestantes que vivem com HIV ou aids, o esquema preferencial é composto por dolutegravir 50 mg associado ao comprimido de tenofovir/lamivudina”.<br>O guia segue os documentos mais recentes (2024). Na dúvida, discuta com o SAE/infectologista de referência." },
     { t: "tabela", head: ["Situação", "Esquema (PCDT TV 2020, Quadro 13, atualizado pelo PCDT 2024)"], rows: [
       ["<b>Preferencial</b>", "<b>TDF/3TC + DTG</b> 1×/dia"],
       ["Contraindicação ao DTG", "Atazanavir/ritonavir ou darunavir/ritonavir · efavirenz só com genotipagem"],
-      ["Início tardio da TARV", "PCDT TV 2020: raltegravir, com troca para DTG até 90 dias após o parto. Com o DTG liberado em toda a gestação (PCDT 2024), confirmar a conduta com o SAE"],
+      ["Início tardio da TARV", "O PCDT TV 2020 indicava raltegravir; a <b>NT 167/2024 retirou o RAL 400 mg</b> da rede e mantém DTG + TDF/3TC como preferencial para gestantes (o RAL granulado ficou só para a profilaxia do RN)"],
       ["Já em TARV eficaz antes de engravidar", "Manter o esquema; checar CV"]
     ], nota: "Genotipagem pré-tratamento é indicada em toda gestante, sem atrasar o início." },
     { t: "tabela", head: ["Exame", "Quando"], rows: [
@@ -166,10 +166,10 @@
   resumo: "HIV, aids, gestante/parturiente/puérpera com HIV e criança exposta são de notificação compulsória no Sinan, por qualquer profissional de saúde.",
   secoes: [
     { t: "tabela", head: ["O que notificar", "Ficha (Sinan)", "Quando"], rows: [
-      ["Infecção pelo HIV e aids (adulto ≥ 13 anos)", "Ficha de notificação/investigação de HIV/aids — adulto", "No diagnóstico da infecção e, de novo, quando preencher critério de aids"],
-      ["HIV/aids em criança (&lt; 13 anos)", "Ficha de HIV/aids — criança", "No diagnóstico e ao preencher critério de aids, mesmo retroativamente"],
-      ["Gestante, parturiente ou puérpera com HIV", "Ficha de gestante HIV", "Em cada gestação, no momento do diagnóstico/identificação (pré-natal, parto ou puerpério)"],
-      ["Criança exposta ao HIV", "Ficha de criança exposta (inclui a evolução até o encerramento)", "Antes da alta da maternidade; atualizar com o desfecho (infectada/não infectada)"],
+      ["Infecção pelo HIV e aids (13 anos ou mais)", "Ficha de notificação/investigação Aids — adulto (Sinan v5)", "No diagnóstico da infecção e, de novo, quando preencher critério de aids"],
+      ["HIV/aids em criança (&lt; 13 anos)", "Ficha de notificação/investigação Aids — criança (Sinan v5)", "No diagnóstico e ao preencher critério de aids, mesmo retroativamente"],
+      ["Gestante, parturiente ou puérpera com HIV", "Ficha de investigação Gestante HIV (inclui dados do parto e início da profilaxia do RN)", "Em cada gestação, assim que detectada a infecção — <b>não espera teste confirmatório</b>"],
+      ["Criança exposta ao HIV", "Ficha de “Criança exposta ao HIV” citada no PCDT 2024 (não está publicada no Portal Sinan — pedir à vigilância municipal/estadual)", "Antes da alta da maternidade; encerrar com o desfecho (infectada/não infectada)"],
       ["Acidente de trabalho com material biológico", "Ficha específica do Sinan", "No atendimento"],
       ["Violência sexual", "Ficha de violência interpessoal/autoprovocada (+ Conselho Tutelar se criança/adolescente)", "No atendimento"]
     ], nota: "A notificação de gestante HIV não substitui a de HIV/aids da mulher (se ainda não notificada). A falta de notificação gera alerta no SICLOM, mas não impede a entrega dos ARV." },

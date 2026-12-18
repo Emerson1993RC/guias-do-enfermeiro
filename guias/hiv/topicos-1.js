@@ -59,7 +59,7 @@
         "TR reagente no parto: tratar como alto risco para o RN e suspender amamentação até definir o diagnóstico"] },
       { tag: "Tratar", cor: "trat", titulo: "TARV o mais cedo possível, inclusive no 1º trimestre", ramos: [
         { tipo: "atb", rotulo: "Preferencial", html: "<b>TDF/3TC + DTG</b> 1×/dia. O PCDT Adultos 2024 e o PCDT PEP 2024 afirmam que o DTG no período periconcepcional e no 1º trimestre <b>não aumenta</b> defeitos de tubo neural." },
-        { tipo: "talvez", rotulo: "Conflito entre documentos", html: "O PCDT de TV 2020 (Quadro 13) ainda diz “iniciar DTG após 12 semanas”. Siga o documento mais recente e a orientação do SAE/infectologista." }] },
+        { tipo: "talvez", rotulo: "Conflito entre documentos", html: "O PCDT de TV 2020 (Quadro 13) ainda diz “iniciar DTG após 12 semanas”. O PCDT 2024 e a NT 167/2024 indicam DTG + TDF/3TC como preferencial na gestante: siga os documentos mais recentes." }] },
       { tag: "Exames", cor: "monit", titulo: "Carga viral e CD4 na gestação", itens: [
         "CV: 1ª consulta · 2 a 4 semanas após iniciar ou trocar a TARV · <b>34ª semana</b> (define a via de parto)",
         "CD4: 1ª consulta (e trimestral se iniciando TARV; se já suprimida, 1º trimestre e 34ª semana)",

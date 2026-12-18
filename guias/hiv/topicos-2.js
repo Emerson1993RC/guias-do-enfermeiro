@@ -96,7 +96,7 @@
 },
 {
   id: "bictegravir", num: "13", titulo: "Bictegravir/entricitabina/tenofovir alafenamida (NT 104/2026)", grupo: "tratamento", pag: 1,
-  fonte: "Nota Técnica nº 104/2026-CGHA/DATHI/SVSA/MS (21/08/2026)",
+  fonte: "Nota Técnica nº 104/2026-CGHA/DATHI/SVSA/MS (21/08/2026) · NT nº 200/2025",
   resumo: "BIC/FTC/TAF entrou no SUS para PVHA ≥ 6 anos e ≥ 25 kg com contraindicação ao tenofovir (TDF) e para crianças e adolescentes de 6 a 17 anos.",
   secoes: [
     { t: "lista", titulo: "Início de TARV com BIC/FTC/TAF (preferencial nestes casos)", itens: [
@@ -111,7 +111,8 @@
     { t: "tabela", head: ["Critério para simplificar para 3TC/DTG (NT 104/2026, Quadro 3)"], rows: [
       ["Adesão regular à TARV"], ["CV ≤ 50 cópias/mL há ≥ 12 meses"], ["Sem falha virológica prévia"], ["Dano renal/ósseo ou alto risco"],
       ["Anti-HBc não reagente e vacinação para hepatite B documentada"], ["Sem TB ativa · não gestante"], ["TFGe &gt; 30 mL/min"], ["Idade ≥ 12 anos e peso ≥ 25 kg"]
-    ], nota: "Detalhes na NT nº 200/2025 (não pude abrir o arquivo; os critérios acima estão resumidos na NT 104/2026)." }
+    ], nota: "Quadro 3 da NT 104/2026. Atenção à hepatite B: a NT 104/2026 pede “anti-HBc não reagente + vacinação comprovada”; a NT 200/2025 e o PCDT 2024 pedem “HBsAg não reagente e vacinação completa com resposta vacinal documentada”. Cumpra os dois para não errar." },
+    { t: "box", v: "info", titulo: "3TC/DTG em comprimido único (NT nº 200/2025)", html: "A terapia dupla <b>não é para início de TARV</b>. A dose fixa combinada 3TC/DTG 300/50 mg é dispensada para quem já faz terapia dupla e tem <b>≥ 35 anos</b>, ou ≥ 12 anos e &gt; 25 kg com TARV iniciada antes dos 18 anos, ou usa 3TC + DTG junto com TAF (hepatite B), inibidor de protease ou ARV de uso restrito, ou iniciou a DFC no exterior. Os demais tomam os monofármacos (3TC 150 mg 2 cp + DTG 50 mg 1 cp/dia). Carbamazepina, oxcarbazepina, fenitoína e fenobarbital <b>não impedem mais</b> a terapia dupla (com DTG 50 mg 12/12 h); <b>tuberculose continua impedindo</b>." }
   ]
 },
 {
