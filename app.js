@@ -243,6 +243,8 @@
       case "titulos": return renderTitulos(s, id);
       case "raivaconduta": return renderRaivaConduta(s, id);
       case "raivasoro": return renderRaivaSoro(s, id);
+      case "hivrn": return renderHivRn(s, id);
+      case "hivazt": return renderHivAzt(s, id);
       case "hipo": return renderHipo(s, id);
       case "insulina": return renderInsulina(s, id);
       case "fichas": return renderFichasSecao(s, id);
@@ -718,6 +720,51 @@
       </section>`;
   }
 
+  function renderHivRn(s, id) {
+    const crit = [
+      ["semprenatal", "Pré-natal não realizado"],
+      ["semtarv", "TARV não usada na gestação"],
+      ["tardia", "TARV iniciada na 2ª metade da gestação"],
+      ["intraparto", "ARV somente no intraparto, ou profilaxia do parto indicada e não feita"],
+      ["aguda", "Infecção materna aguda pelo HIV na gestação ou no aleitamento"],
+      ["cvdet", "CV ≥ 50 cópias/mL no 3º trimestre (ou &lt; 50 não documentada a partir da 28ª semana)"],
+      ["cvdesc", "CV materna desconhecida"],
+      ["diagparto", "Diagnóstico materno no momento do parto"],
+      ["adesao", "Falha de adesão à TARV na gestação"]
+    ];
+    return `
+      <section class="card bloco" id="${id}">
+        <h2>${s.titulo}</h2>
+        <div class="ferramenta" data-ferramenta="hivrn">
+          <p style="margin:0 0 6px"><b>1. Marque tudo o que se aplica à mãe</b> (nenhum item = baixo risco)</p>
+          <div class="checks">
+            ${crit.map(([k, t]) => `<label class="check"><input type="checkbox" data-c="${k}"><span>${t}</span></label>`).join("")}
+          </div>
+          <p style="margin:12px 0 6px"><b>2. Dados do recém-nascido</b></p>
+          <div class="campos">
+            <div class="campo"><label for="${id}-ig">Idade gestacional ao nascer (semanas)</label><input id="${id}-ig" data-k="ig" type="number" min="22" max="44" step="0.1" inputmode="decimal" placeholder="ex.: 38"></div>
+            <div class="campo"><label for="${id}-peso">Peso (kg)</label><input id="${id}-peso" data-k="peso" type="number" min="0.3" max="6" step="0.01" inputmode="decimal" placeholder="ex.: 3,1"></div>
+          </div>
+          <div class="resultado" data-saida>Informe a idade gestacional e o peso.</div>
+          ${s.nota ? `<p class="nota">${s.nota}</p>` : ""}
+        </div>
+      </section>`;
+  }
+
+  function renderHivAzt(s, id) {
+    return `
+      <section class="card bloco" id="${id}">
+        <h2>${s.titulo}</h2>
+        <div class="ferramenta" data-ferramenta="hivazt">
+          <div class="campos">
+            <div class="campo"><label for="${id}-peso">Peso da parturiente (kg)</label><input id="${id}-peso" data-k="peso" type="number" min="30" max="200" step="0.1" inputmode="decimal" placeholder="ex.: 70"></div>
+          </div>
+          <div class="resultado" data-saida>Informe o peso.</div>
+          ${s.nota ? `<p class="nota">${s.nota}</p>` : ""}
+        </div>
+      </section>`;
+  }
+
   function renderHipo(s, id) {
     return `
       <section class="card bloco" id="${id}">
@@ -1034,6 +1081,63 @@
         outT.innerHTML = `<span class="grande">Calendário da PEP</span><br><b>Dia 0:</b> ${dia(0)} (1ª dose + soro, se indicado)<br><b>Dia 3:</b> ${dia(3)}<br><b>Dia 7:</b> ${dia(7)} — último dia para o soro<br><b>Dia 14:</b> ${dia(14)} (esquema concluído)<br><small>Reexposição com esquema completo: só dia 0 e dia 3 (${dia(3)}). Se faltar, aplicar no dia em que voltar e manter os intervalos seguintes.</small>`;
       };
       el.addEventListener("input", upd); el.addEventListener("change", upd); upd();
+    });
+
+    $$('[data-ferramenta="hivrn"]', raiz).forEach((el) => {
+      const out = $("[data-saida]", el);
+      const num = (k) => parseFloat(String($(`[data-k="${k}"]`, el).value).replace(",", "."));
+      const f2 = (n) => (Math.round(n * 100) / 100).toLocaleString("pt-BR");
+      const dose = (nome, mgkg, peso, freq) => `<b>${nome}</b>: ${f2(mgkg)} mg/kg = <b>${f2(mgkg * peso)} mg</b> (${f2(mgkg * peso / 10)} mL se 10 mg/mL) ${freq}`;
+      const upd = () => {
+        const marcados = $$("input[data-c]:checked", el).map((c) => c.closest("label").textContent.trim());
+        const alto = marcados.length > 0;
+        const ig = num("ig"), p = num("peso");
+        if (!(ig > 0) || !(p > 0)) { out.className = "resultado"; out.textContent = "Informe a idade gestacional e o peso."; return; }
+        let azt;
+        if (ig >= 35) azt = dose("Zidovudina (AZT) VO", 4, p, "de 12/12 h por 4 semanas");
+        else if (ig >= 30) azt = dose("Zidovudina (AZT) VO", 2, p, "de 12/12 h por 14 dias") + `<br>→ a partir do 15º dia: ${f2(3 * p)} mg (3 mg/kg; ${f2(0.3 * p)} mL) de 12/12 h até completar 4 semanas`;
+        else azt = dose("Zidovudina (AZT) VO", 2, p, "de 12/12 h por 4 semanas");
+        const linhas = [azt];
+        let esquema, alerta = "";
+        if (!alto) esquema = "AZT isolado";
+        else if (ig >= 37 && p >= 2) {
+          esquema = "AZT + 3TC + RAL (preferencial)";
+          linhas.push(dose("Lamivudina (3TC) VO", 2, p, "de 12/12 h por 4 semanas"));
+          linhas.push(`<b>Raltegravir (RAL) granulado</b>: 1ª semana ${f2(1.5 * p)} mg (1,5 mg/kg) <b>1×/dia</b>; da 2ª à 4ª semana ${f2(3 * p)} mg (3 mg/kg) de 12/12 h <small>(recalcular pelo peso atual na 2ª semana)</small>`);
+          alerta = "Alternativa ao RAL: nevirapina " + f2(6 * p) + " mg (6 mg/kg) de 12/12 h. Mãe usou RAL 2–24 h antes do parto → 1ª dose de RAL do RN em 24–48 h.";
+        } else if (ig >= 34) {
+          esquema = "AZT + 3TC + NVP";
+          linhas.push(dose("Lamivudina (3TC) VO", 2, p, "de 12/12 h por 4 semanas"));
+          linhas.push(`<b>Nevirapina (NVP) VO</b>: 1ª semana ${f2(4 * p)} mg (4 mg/kg) de 12/12 h; da 2ª à 4ª semana ${f2(6 * p)} mg (6 mg/kg) de 12/12 h`);
+          if (ig >= 37) alerta = "Raltegravir não indicado com peso &lt; 2 kg — por isso NVP (PCDT, nota c do Quadro 5).";
+        } else {
+          esquema = "AZT isolado (IG &lt; 34 semanas)";
+          alerta = "Alto risco em prematuro &lt; 34 semanas: o PCDT indica AZT isolado; discutir com especialista.";
+        }
+        out.className = "resultado " + (alto ? "alto" : "baixo");
+        out.innerHTML = `<span class="grande">${alto ? "Alto risco" : "Baixo risco"}: ${esquema}</span><br>` +
+          (alto ? `<small>Critério(s): ${marcados.join(" · ")}</small><br>` : "") +
+          linhas.join("<br>") + `<br>Iniciar em até 4 horas após o nascimento. Duração total: 4 semanas.` +
+          (alerta ? `<br><small>${alerta}</small>` : "") +
+          `<br><small>AZT IV (se VO impossível) = 75% da dose oral. Depois: SMX-TMP a partir de 4 semanas; CV com 14 dias, 6 e 12 semanas.</small>`;
+      };
+      el.addEventListener("input", upd); el.addEventListener("change", upd); upd();
+    });
+
+    $$('[data-ferramenta="hivazt"]', raiz).forEach((el) => {
+      const out = $("[data-saida]", el), inp = $("input", el);
+      const upd = () => {
+        const p = parseFloat(String(inp.value).replace(",", "."));
+        if (!(p > 0)) { out.className = "resultado"; out.textContent = "Informe o peso."; return; }
+        const mlA = 0.2 * p, mlM = 0.1 * p;
+        const gA = Math.round((100 + mlA) / 3), gM = Math.round((100 + mlM) / 3);
+        out.className = "resultado medio";
+        out.innerHTML = `<span class="grande">Ataque: ${fmt(2 * p)} mg = ${fmt(mlA)} mL de AZT</span><br>` +
+          `Diluir em SG 5% 100 mL e correr em 1 hora: <b>${gA} gotas/min</b>.<br>` +
+          `<b>Manutenção: ${fmt(p)} mg/h = ${fmt(mlM)} mL de AZT por hora</b>: a cada hora, ${fmt(mlM)} mL de AZT em SG 5% 100 mL a <b>${gM} gotas/min</b>, em infusão contínua até o clampeamento do cordão.<br>` +
+          `<small>Início: no começo do trabalho de parto ou 3 h antes da cesárea eletiva. Concentração ≤ 4 mg/mL.</small>`;
+      };
+      inp.addEventListener("input", upd); upd();
     });
 
     $$('[data-ferramenta="hipo"]', raiz).forEach((el) => {

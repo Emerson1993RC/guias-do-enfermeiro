@@ -240,5 +240,49 @@ self.GUIAS = [
       { rotulo: "Reexposição", topico: "reexposicao" },
       { rotulo: "Notificação", topico: "notificacao" }
     ]
+  },
+  {
+    id: "hiv",
+    sigla: "HIV",
+    titulo: "HIV / Aids",
+    subtitulo: "Diagnóstico (fluxogramas), TARV, gestante, criança exposta, PEP, PrEP e notificação: mapas de conduta rápida e calculadoras",
+    fonte: "Ministério da Saúde · PCDT HIV Adultos Módulo 1 2024 · PCDT Criança Exposta 2024 · PCDT TV 2020 · PCDT PEP 2024 · PCDT PrEP 2025 · NT nº 104/2026 · Manual de Diagnóstico 2018",
+    pdf: "guias/hiv/pcdt-hiv-adultos-modulo1-tratamento-2024.pdf",
+    cor: "#0f7a5a",
+    notificacao: "Notificação compulsória (Sinan): HIV/aids, gestante/parturiente/puérpera com HIV e criança exposta",
+    arquivos: ["guias/hiv/topicos-1.js", "guias/hiv/topicos-2.js", "guias/hiv/topicos-3.js"],
+    fichas: [
+      { titulo: "Mapa de conduta rápida — Diagnóstico e início do cuidado (para imprimir)", desc: "Infográfico A4: TR1 + TR2, CV e CD4, TARV em até 7 dias, notificação e retorno.", arquivo: "guias/hiv/fichas/mapa-conduta-hiv-diagnostico.pdf", tipo: "PDF", tamanho: "198 KB", origem: "Guia + Enfermagem · Manual de Diagnóstico 2018 · PCDT 2024" },
+      { titulo: "Mapa de conduta rápida — Gestante vivendo com HIV (para imprimir)", desc: "Infográfico A4: testagem, TARV, CV na 34ª semana, via de parto, AZT IV e puerpério.", arquivo: "guias/hiv/fichas/mapa-conduta-hiv-gestante.pdf", tipo: "PDF", tamanho: "184 KB", origem: "Guia + Enfermagem · PCDT TV 2020 · PCDT 2024" },
+      { titulo: "Mapa de conduta rápida — Criança exposta ao HIV (para imprimir)", desc: "Infográfico A4: sala de parto, risco, profilaxia, CV, SMX-TMP e notificação.", arquivo: "guias/hiv/fichas/mapa-conduta-hiv-crianca-exposta.pdf", tipo: "PDF", tamanho: "185 KB", origem: "Guia + Enfermagem · PCDT Criança Exposta 2024" },
+      { titulo: "Mapa de conduta rápida — PEP (para imprimir)", desc: "Infográfico A4: os quatro passos, esquema de 28 dias, notificação e seguimento.", arquivo: "guias/hiv/fichas/mapa-conduta-hiv-pep.pdf", tipo: "PDF", tamanho: "174 KB", origem: "Guia + Enfermagem · PCDT PEP 2024" },
+      { titulo: "PCDT HIV em Adultos — Módulo 1: Tratamento (2024)", desc: "Início da TARV, esquemas, TB-HIV, monitoramento, falha e retomada.", arquivo: "guias/hiv/pcdt-hiv-adultos-modulo1-tratamento-2024.pdf", tipo: "PDF", tamanho: "2,1 MB", origem: "Ministério da Saúde" },
+      { titulo: "PCDT HIV em Crianças — Módulo 1: Criança exposta (2024)", desc: "Sala de parto, profilaxia do RN, diagnóstico, SMX-TMP, seguimento e notificação.", arquivo: "guias/hiv/fichas/pcdt-hiv-crianca-exposta-2024.pdf", tipo: "PDF", tamanho: "1,4 MB", origem: "Ministério da Saúde" },
+      { titulo: "PCDT PEP — Profilaxia pós-exposição (2024)", desc: "HIV, IST e hepatites virais: avaliação, esquemas e seguimento.", arquivo: "guias/hiv/fichas/pcdt-pep-2024.pdf", tipo: "PDF", tamanho: "1,1 MB", origem: "Ministério da Saúde" },
+      { titulo: "PCDT PrEP Oral (2025)", desc: "Indicação, PrEP diária e sob demanda, seguimento.", arquivo: "guias/hiv/fichas/pcdt-prep-oral-2025.pdf", tipo: "PDF", tamanho: "1,5 MB", origem: "Ministério da Saúde" },
+      { titulo: "Nota Técnica nº 104/2026 — Bictegravir/entricitabina/tenofovir alafenamida", desc: "Critérios de uso de BIC/FTC/TAF e de simplificação para 3TC/DTG.", arquivo: "guias/hiv/fichas/nt-104-2026-bictegravir.pdf", tipo: "PDF", tamanho: "290 KB", origem: "Ministério da Saúde" }
+    ],
+    links: [
+      { titulo: "PCDTs — HIV, IST e hepatites (Ministério da Saúde)", desc: "Página oficial com todos os protocolos vigentes.", url: "https://www.gov.br/aids/pt-br/central-de-conteudo/pcdts" },
+      { titulo: "Manual Técnico para o Diagnóstico da Infecção pelo HIV (2018)", desc: "Fluxogramas oficiais de diagnóstico (PDF de 6 MB).", url: "https://www.gov.br/aids/pt-br/central-de-conteudo/publicacoes/2018/manual_tecnico_hiv_27_11_2018_web.pdf" },
+      { titulo: "Portal Sinan — fichas por agravo", desc: "Fichas de HIV/aids, gestante HIV e criança exposta.", url: "https://portalsinan.saude.gov.br/doencas-e-agravos" }
+    ],
+    grupos: [
+      { id: "mapas", sigla: "MR", eyebrow: "Infográficos e calculadoras", nome: "Mapas de conduta rápida" },
+      { id: "diagnostico", sigla: "DX", eyebrow: "Manual Técnico 2018", nome: "Diagnóstico" },
+      { id: "tratamento", sigla: "TA", eyebrow: "PCDT Adultos 2024", nome: "Tratamento e monitoramento" },
+      { id: "gestante", sigla: "GE", eyebrow: "Transmissão vertical", nome: "Gestante e parto" },
+      { id: "crianca", sigla: "CE", eyebrow: "PCDT 2024", nome: "Criança exposta" },
+      { id: "prevencao", sigla: "PV", eyebrow: "Prevenção combinada", nome: "PEP e PrEP" },
+      { id: "vigilancia", sigla: "VG", eyebrow: "Sinan", nome: "Notificação e documentos" }
+    ],
+    atalhos: [
+      { rotulo: "Mapa: diagnóstico", topico: "mapa-diagnostico" },
+      { rotulo: "Mapa: gestante", topico: "mapa-gestante" },
+      { rotulo: "Mapa: criança exposta", topico: "mapa-crianca" },
+      { rotulo: "Profilaxia do RN", topico: "calc-rn" },
+      { rotulo: "Esquema de TARV", topico: "esquema-inicial" },
+      { rotulo: "Notificação", topico: "notificacao" }
+    ]
   }
 ];
