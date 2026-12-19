@@ -452,6 +452,11 @@ self.GUIAS = [
     pdf: "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-mulher/publicacoes/caderneta-brasileira-da-gestante.pdf",
     cor: "#c2416b",
     arquivos: ["guias/prenatal/topicos-1.js", "guias/prenatal/topicos-2.js"],
+    preencher: {
+      titulo: "Preencher a ficha de Toxoplasmose gestacional e congênita",
+      desc: "Notificações Compulsórias — APS: Ficha de Notificação/Conclusão do Sinan NET (não há ficha própria de toxoplasmose), preenchida no navegador. Os dados ficam só no seu aparelho.",
+      url: "https://notifica-aps-vjt.vercel.app/toxoplasmose/"
+    },
     fichas: [
       { titulo: "Mapa de conduta rápida — Pré-natal na UBS (para imprimir)", desc: "Infográfico A4: captação, 1ª consulta, testes rápidos, retornos, sinais de alerta, parto e puerpério.", arquivo: "guias/prenatal/fichas/mapa-conduta-prenatal.pdf", tipo: "PDF", tamanho: "177 KB", origem: "Guia + Enfermagem · Caderneta da Gestante 2026" },
       { titulo: "Calendário do pré-natal (para imprimir)", desc: "Consultas, exames por trimestre e vacinas.", arquivo: "guias/prenatal/fichas/calendario-prenatal.pdf", tipo: "PDF", tamanho: "364 KB", origem: "Guia + Enfermagem · Caderneta da Gestante 2026" }

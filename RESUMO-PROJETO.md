@@ -4,7 +4,7 @@
 PWA offline de protocolos de enfermagem para a APS ("protocolos para seguir à risca").
 - Repositório: `Emerson1993RC/guias-do-enfermeiro`, branch `main` (publica sozinho no GitHub Pages).
 - Site: https://emerson1993rc.github.io/guias-do-enfermeiro/
-- Versão atual: **1.23.1** (inclui a ficha Sinan de dengue/chikungunya em branco no guia de dengue).
+- Versão atual: **1.23.2** (ficha Sinan de dengue/chikungunya no guia; botão de toxoplasmose no pré-natal).
 
 ## Regras do projeto
 (Também estão no `CLAUDE.md` do repositório.)
@@ -41,7 +41,7 @@ Sem build:
 | Tuberculose | 27 | Sinan-TB | ✅ + acompanhamento |
 | Hepatites | 26 | Sinan | ❌ falta (URL "preencher" pendente) |
 | Hipertensão e Diabetes | 35 | — | — |
-| Pré-natal (Rede Alyne) | 16 | (liga sífilis, HIV, hepatites) | ❌ toxoplasmose, HTLV |
+| Pré-natal (Rede Alyne) | 16 | (liga sífilis, HIV, hepatites) | ✅ toxoplasmose (/toxoplasmose/) · ❌ HTLV |
 | Colo do útero e mama | 16 | — | — |
 | Dengue | 17 | casos semanal, óbito 24 h | ❌ falta |
 | Tabagismo | 13 | — | — |
@@ -50,10 +50,10 @@ A fila definida em 19/12 (HAS/DM → pré-natal → colo/mama → dengue → tab
 
 ## Pendências
 1. **Notifica APS** (site conferido de novo em 19/12/2026):
-   - Já existem: raiva, hanseníase + ANS, sífilis (3 fichas), tuberculose + acompanhamento, aids adulto/criança, gestante HIV.
-   - Faltam: hepatites, dengue/chikungunya, mpox, toxoplasmose gestacional/congênita, HTLV, criança exposta ao HIV.
+   - Já existem: raiva, hanseníase + ANS, sífilis (3 fichas), tuberculose + acompanhamento, aids adulto/criança, gestante HIV, toxoplasmose (ligada em #/prenatal/mapa-infeccoes e na página de fichas do pré-natal).
+   - Faltam: hepatites, dengue/chikungunya, mpox, HTLV, criança exposta ao HIV.
    - Prompt único com tudo: `/home/user/prompt-notifica-aps-pendentes.md` (substitui os prompts anteriores).
-   - Toxoplasmose, HTLV e criança exposta não têm ficha própria no Portal Sinan: o prompt pede para conferir a Ficha Individual / e-SUS Sinan e avisar em vez de inventar.
+   - HTLV e criança exposta não têm ficha própria no Portal Sinan: o prompt pede para conferir a Ficha Individual / e-SUS Sinan e avisar em vez de inventar.
    - Quando voltarem as URLs, preencher o campo `preencher` em `guias/registro.js` (hepatites, dengue, mpox, pré-natal, HIV).
 2. **Pontos a conferir quando sair versão nova:**
    - PCDT do Tabagismo (o vigente é de 2020);
