@@ -4,7 +4,7 @@
 PWA offline de protocolos de enfermagem para a APS ("protocolos para seguir à risca").
 - Repositório: `Emerson1993RC/guias-do-enfermeiro`, branch `main` (publica sozinho no GitHub Pages).
 - Site: https://emerson1993rc.github.io/guias-do-enfermeiro/
-- Versão atual: **1.23.0** (commit 9c6fd9f).
+- Versão atual: **1.23.1** (inclui a ficha Sinan de dengue/chikungunya em branco no guia de dengue).
 
 ## Regras do projeto
 (Também estão no `CLAUDE.md` do repositório.)
@@ -34,7 +34,7 @@ Sem build:
 | Antimicrobianos | 20 | — | — |
 | Hanseníase | 23 | Sinan | ✅ |
 | Insulinoterapia | 52 | — | — |
-| Mpox | 12 | imediata 24 h | ❌ falta |
+| Mpox | 12 | imediata 24 h (e-SUS Sinan) | ❌ falta |
 | Sífilis | 21 | Sinan (adquirida, gestante, congênita) | ✅ as 3 |
 | Raiva | 16 | Sinan (atendimento antirrábico) | ✅ |
 | HIV/Aids | 25 | Sinan | ✅ adulto, criança, gestante · ❌ criança exposta |
@@ -49,11 +49,12 @@ Sem build:
 A fila definida em 19/12 (HAS/DM → pré-natal → colo/mama → dengue → tabagismo) está **concluída**.
 
 ## Pendências
-1. **Notifica APS:** pedir as fichas que faltam (os prompts estão em `/home/user/`):
-   - `prompt-notifica-aps-prenatal.md`: hepatites, toxoplasmose, HTLV, criança exposta ao HIV;
-   - `prompt-notifica-aps-dengue.md`: dengue/chikungunya.
-
-   Quando voltarem as URLs, preencher o campo `preencher` em `guias/registro.js`.
+1. **Notifica APS** (site conferido de novo em 19/12/2026):
+   - Já existem: raiva, hanseníase + ANS, sífilis (3 fichas), tuberculose + acompanhamento, aids adulto/criança, gestante HIV.
+   - Faltam: hepatites, dengue/chikungunya, mpox, toxoplasmose gestacional/congênita, HTLV, criança exposta ao HIV.
+   - Prompt único com tudo: `/home/user/prompt-notifica-aps-pendentes.md` (substitui os prompts anteriores).
+   - Toxoplasmose, HTLV e criança exposta não têm ficha própria no Portal Sinan: o prompt pede para conferir a Ficha Individual / e-SUS Sinan e avisar em vez de inventar.
+   - Quando voltarem as URLs, preencher o campo `preencher` em `guias/registro.js` (hepatites, dengue, mpox, pré-natal, HIV).
 2. **Pontos a conferir quando sair versão nova:**
    - PCDT do Tabagismo (o vigente é de 2020);
    - notas técnicas de cigarro eletrônico (2025; não abriram);

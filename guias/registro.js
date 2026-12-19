@@ -523,7 +523,9 @@ self.GUIAS = [
     notificacao: "Doença de notificação compulsória (Sinan): casos semanal, óbitos imediata (24 h)",
     arquivos: ["guias/dengue/topicos-1.js", "guias/dengue/topicos-2.js"],
     fichas: [
-      { titulo: "Mapa de conduta rápida — Dengue (para imprimir)", desc: "Caso suspeito, grupos A a D, hidratação, retorno, sinais de alarme, choque e medicamentos.", arquivo: "guias/dengue/fichas/mapa-conduta-dengue.pdf", tipo: "PDF", tamanho: "226 KB", origem: "Guia + Enfermagem · Manual de manejo clínico da dengue, 6ª ed. (MS, 2024)" }
+      { titulo: "Mapa de conduta rápida — Dengue (para imprimir)", desc: "Caso suspeito, grupos A a D, hidratação, retorno, sinais de alarme, choque e medicamentos.", arquivo: "guias/dengue/fichas/mapa-conduta-dengue.pdf", tipo: "PDF", tamanho: "226 KB", origem: "Guia + Enfermagem · Manual de manejo clínico da dengue, 6ª ed. (MS, 2024)" },
+      { titulo: "Ficha de investigação — Dengue e Chikungunya (Sinan)", desc: "Ficha oficial em branco (versão do portal Sinan, 2016), para notificar e investigar.", arquivo: "guias/dengue/fichas/ficha-sinan-dengue-chikungunya.pdf", tipo: "PDF", tamanho: "256 KB", origem: "Portal Sinan · Ministério da Saúde" },
+      { titulo: "Instrucional de preenchimento — Dengue e Chikungunya", desc: "Como preencher cada campo da ficha.", arquivo: "guias/dengue/fichas/instrucional-sinan-dengue-chikungunya.pdf", tipo: "PDF", tamanho: "136 KB", origem: "Portal Sinan · Ministério da Saúde" }
     ],
     links: [
       { titulo: "Ficha Sinan Dengue/Chikungunya", desc: "Ficha de notificação/investigação (PDF, portal do Sinan).", url: "https://portalsinan.saude.gov.br/images/documentos/Agravos/Dengue/Ficha_DENGCHIK_FINAL.pdf" },
