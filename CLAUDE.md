@@ -3,6 +3,13 @@
 - Responder em português. Nunca usar a palavra "curso": o conteúdo é apresentado como guia de protocolos.
 - Basear tudo em documentos oficiais e atuais do Ministério da Saúde; sinalizar divergências entre fontes nos tópicos, nunca resolvê-las em silêncio.
 - A cada mudança de conteúdo, subir `VERSAO` em `sw.js`.
+- Todo guia tem uma **definição breve do tema** no campo `definicao` de `guias/registro.js` (aparece em “O que é” no topo
+  do guia). Vale para todo guia novo; manter de 2 a 3 frases, em linguagem simples e conforme o documento oficial.
+- **Lembrete mensal de campanhas:** `guias/campanhas.js` lista, mês a mês, as cores/campanhas com definição breve,
+  a base (lei federal, Calendário da Saúde do MS ou “não oficial”) e as datas do mês. Fonte oficial:
+  https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/c/calendario/saude. A tela inicial mostra o mês atual
+  (no topo nos 7 primeiros dias) e `#/campanhas` mostra o ano todo. Ao criar um guia novo, ligar as campanhas e datas
+  do tema a ele (`link`), e sinalizar cores que divergem do calendário oficial em vez de escolher uma.
 
 ## Tema novo = prompt para o app de notificações
 Sempre que um tema/guia novo entrar aqui e tiver notificação compulsória, entregar também ao usuário

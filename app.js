@@ -47,6 +47,7 @@
     const { guiaId, topicoId, q, params } = rotaAtual();
     if (guiaId === "perguntar") { montarTopo(null, "Pergunte aos guias"); return renderPerguntar(params); }
     if (guiaId === "fichas") { montarTopo(null, "Fichas para baixar"); return renderPaginaFichas(); }
+    if (guiaId === "campanhas") { montarTopo(null, "Campanhas do ano"); return renderCampanhas(); }
     const g = guiaId && guia(guiaId);
     montarTopo(g);
     if (!g) return renderBiblioteca();
@@ -67,7 +68,9 @@
 
   /* ---------- biblioteca ---------- */
   function renderBiblioteca() {
+    const camp = cardCampanhaMes(), campTopo = camp.indexOf("camp-inicio") >= 0;
     app.innerHTML = `
+      ${campTopo ? camp : ""}
       <section class="card hero">
         <div>
           <p class="eyebrow">Biblioteca</p>
@@ -80,6 +83,7 @@
           <ol><li><span>Escolha um guia abaixo.</span></li><li><span>Navegue pelos grupos clínicos ou use a busca (tecla <b>/</b>).</span></li><li><span>No celular: menu do navegador → “Instalar app”.</span></li></ol>
         </aside>
       </section>
+      ${campTopo ? "" : camp}
       <div class="biblioteca">
         ${GUIAS.map((g) => `
           <a class="card guia-card" href="#/${g.id}" style="--cor:${g.cor || "var(--accent)"}">
@@ -96,6 +100,57 @@
           <p class="muted" style="margin:0">Outros guias e protocolos serão adicionados aqui.</p>
         </div>
       </div>`;
+    const vb = $("[data-campanha-visto]", app);
+    if (vb) vb.addEventListener("click", () => { try { localStorage.setItem(vb.dataset.campanhaVisto, "1"); } catch (e) {} renderBiblioteca(); });
+  }
+
+  /* ---------- campanhas do mês (meses coloridos) ---------- */
+  const TIPO_CAMP = { lei: "Lei federal", ms: "Calendário do MS", popular: "Não oficial" };
+  function itemCampanha(i) {
+    return `<li class="camp-item" style="--c:${i.hex}"><span class="camp-cor" aria-hidden="true"></span><div><b>${esc(i.cor)}.</b> ${esc(i.def)}
+      <small class="camp-base"><span class="camp-tipo ${i.tipo}">${TIPO_CAMP[i.tipo] || ""}</span> ${esc(i.base || "")}${i.link ? ` · <a href="${i.link}">Abrir o guia</a>` : ""}</small></div></li>`;
+  }
+  function datasCampanha(m) {
+    return m.datas && m.datas.length ? `<ul class="camp-datas">${m.datas.map(([d, t, l]) => `<li><b>${esc(d)}</b> — ${l ? `<a href="${l}">${esc(t)}</a>` : esc(t)}</li>`).join("")}</ul>` : "";
+  }
+  function cardCampanhaMes() {
+    const C = self.CAMPANHAS; if (!C) return "";
+    const hoje = new Date(), m = C[hoje.getMonth()];
+    const chave = `campanha-vista-${hoje.getFullYear()}-${hoje.getMonth() + 1}`;
+    let visto = false; try { visto = localStorage.getItem(chave) === "1"; } catch (e) {}
+    const inicio = hoje.getDate() <= 7 && !visto;
+    if (visto) return `<a class="card camp-mini" href="#/campanhas">🎗️ Campanhas de ${esc(m.nome)}: ${m.itens.map((i) => esc(i.cor)).join(" · ")} <span class="muted">— ver o ano todo</span></a>`;
+    return `
+      <section class="card bloco camp-card ${inicio ? "camp-inicio" : ""}">
+        <p class="eyebrow">${inicio ? "Lembrete — começou o mês" : "Campanhas do mês"}</p>
+        <h2 style="margin-top:2px">${esc(m.nome)}</h2>
+        <ul class="camp-lista">${m.itens.map(itemCampanha).join("")}</ul>
+        ${m.datas && m.datas.length ? `<p style="margin:10px 0 4px"><b>Datas do mês</b></p>${datasCampanha(m)}` : ""}
+        ${m.aviso ? `<p class="nota">⚠️ ${esc(m.aviso)}</p>` : ""}
+        <div class="acoes-hero" style="margin-top:10px"><a class="btn" href="#/campanhas">Ver o ano todo</a><button class="btn" data-campanha-visto="${chave}">Ok, visto este mês</button></div>
+      </section>`;
+  }
+  function renderCampanhas() {
+    const C = self.CAMPANHAS || [], F = self.CAMPANHAS_FONTE || {}, atual = new Date().getMonth();
+    app.innerHTML = `
+      <section class="card hero"><div>
+        <p class="eyebrow">Lembrete mensal</p>
+        <h1>Campanhas de saúde do ano</h1>
+        <p>Cada cor com uma definição breve e a base. <b>Lei federal</b> e <b>Calendário do MS</b> vêm do <a href="${F.oficial ? F.oficial.url : "#"}" target="_blank" rel="noopener">Calendário da Saúde do Ministério da Saúde</a>. <b>Não oficial</b> = cor usada por sociedades e ONGs, que não consta no calendário do MS — algumas se contradizem e isso aparece sinalizado.</p>
+      </div></section>
+      ${C.map((m, k) => `
+        <section class="card bloco camp-card ${k === atual ? "camp-inicio" : ""}" id="mes-${m.mes}">
+          <h2>${esc(m.nome)}${k === atual ? ' <span class="contador">mês atual</span>' : ""}</h2>
+          <ul class="camp-lista">${m.itens.map(itemCampanha).join("")}</ul>
+          ${datasCampanha(m)}
+          ${m.aviso ? `<p class="nota">⚠️ ${esc(m.aviso)}</p>` : ""}
+        </section>`).join("")}
+      <section class="card bloco"><h2>Fontes</h2>
+        <ul><li><a href="${F.oficial ? F.oficial.url : "#"}" target="_blank" rel="noopener">${esc(F.oficial ? F.oficial.titulo : "")}</a> (oficial)</li>
+        ${(F.populares || []).map((f) => `<li><a href="${f.url}" target="_blank" rel="noopener">${esc(f.titulo)}</a> (não oficial)</li>`).join("")}</ul>
+      </section>`;
+    const el = document.getElementById("mes-" + (atual + 1));
+    if (el && location.hash.indexOf("campanhas") >= 0) setTimeout(() => el.scrollIntoView({ block: "start" }), 50);
   }
 
   /* ---------- índice lateral ---------- */
@@ -130,6 +185,7 @@
               <p class="eyebrow">Índice clínico</p>
               <h1>${esc(g.titulo)}</h1>
               <p>Interface de consulta rápida baseada no guia <b>${esc(g.titulo.toUpperCase())}: ${esc(g.subtitulo.toUpperCase())}</b> para busca de diagnósticos, condutas e protocolos durante o atendimento.</p>
+              ${g.definicao ? `<div class="definicao"><b>O que é:</b> ${g.definicao}</div>` : ""}
               <p class="muted"><small>Fonte: ${esc(g.fonte)}.</small></p>
               <div class="acoes-hero">
                 <a class="btn primario" href="#/perguntar?g=${g.id}">Pergunte ao guia</a>

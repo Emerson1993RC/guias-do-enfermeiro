@@ -1,6 +1,6 @@
 /* Service worker: deixa o app 100% offline.
    Ao alterar qualquer conteúdo, suba VERSAO para os aparelhos baixarem a atualização. */
-const VERSAO = "1.18.1";
+const VERSAO = "1.19.0";
 const CACHE = "guias-aps-" + VERSAO;
 
 importScripts("guias/registro.js");
@@ -12,6 +12,7 @@ const BASE = [
   "app.js",
   "manifest.webmanifest",
   "guias/registro.js",
+  "guias/campanhas.js",
   "icons/icon.svg",
   "icons/icon-192.png",
   "icons/icon-512.png",
