@@ -548,5 +548,38 @@ self.GUIAS = [
       { rotulo: "Notificação", topico: "caso-suspeito" },
       { rotulo: "Divergências", topico: "divergencias" }
     ]
+  },
+  {
+    id: "tabagismo",
+    sigla: "TA",
+    titulo: "Tabagismo",
+    subtitulo: "Abordagem breve (PAAPA), teste de Fagerström, aconselhamento estruturado, reposição de nicotina, bupropiona, casos especiais e cigarro eletrônico na APS: mapa de conduta rápida e calculadoras",
+    definicao: "tabagismo é a dependência da nicotina, substância do cigarro (e também do cigarro eletrônico, do palheiro e do narguilé) que vicia o cérebro. Quando a pessoa fica sem fumar, sente irritação, ansiedade e muita vontade de fumar. É uma doença com tratamento no SUS: conversa em grupo ou individual e, quando precisa, adesivo, goma ou remédio.",
+    fonte: "Ministério da Saúde · Protocolo Clínico e Diretrizes Terapêuticas do Tabagismo (Portaria Conjunta SAES/SCTIE nº 10/2020) · Portaria GM/MS nº 502/2023 (Programa Nacional de Controle do Tabagismo) · Anvisa RDC nº 855/2024 · INCA",
+    pdf: "https://www.gov.br/conitec/pt-br/midias/protocolos/pcdt_tabagismo.pdf/@@download/file",
+    cor: "#7a5c3e",
+    arquivos: ["guias/tabagismo/topicos-1.js", "guias/tabagismo/topicos-2.js"],
+    fichas: [
+      { titulo: "Mapa de conduta rápida — Tabagismo (para imprimir)", desc: "PAAPA, quando usar medicamento, dose do adesivo, goma/pastilha, bupropiona e contraindicações.", arquivo: "guias/tabagismo/fichas/mapa-conduta-tabagismo.pdf", tipo: "PDF", tamanho: "240 KB", origem: "Guia + Enfermagem · PCDT do Tabagismo (MS, 2020)" }
+    ],
+    links: [
+      { titulo: "PCDT do Tabagismo — completo (2020)", desc: "Portaria Conjunta nº 10/2020 (Conitec).", url: "https://www.gov.br/conitec/pt-br/midias/protocolos/pcdt_tabagismo.pdf/@@download/file" },
+      { titulo: "PCDT do Tabagismo — resumido", desc: "4 páginas (Conitec).", url: "https://www.gov.br/conitec/pt-br/midias/protocolos/resumidos/20210113_pcdt_resumido_tabagismo.pdf" },
+      { titulo: "Programa Nacional de Controle do Tabagismo", desc: "Portaria GM/MS nº 502/2023.", url: "https://www.gov.br/saude/pt-br/composicao/saes/legislacao/portaria-gm-ms-no-502-de-1o-de-junho-de-2023/view" }
+    ],
+    grupos: [
+      { id: "mapas", sigla: "MR", eyebrow: "Infográfico e calculadoras", nome: "Mapas de conduta rápida" },
+      { id: "abordagem", sigla: "AB", eyebrow: "PAAPA, diagnóstico e CID", nome: "Abordagem" },
+      { id: "tratamento", sigla: "TR", eyebrow: "Sessões, medicamentos, casos especiais e vape", nome: "Tratamento" },
+      { id: "fontes", sigla: "FT", eyebrow: "Divergências, documentos e links", nome: "Fontes" }
+    ],
+    atalhos: [
+      { rotulo: "Fagerström", topico: "calc-fagerstrom" },
+      { rotulo: "Qual tratamento?", topico: "calc-tratamento" },
+      { rotulo: "Doses", topico: "medicamentos" },
+      { rotulo: "Abordagem breve", topico: "abordagem-breve" },
+      { rotulo: "Cigarro eletrônico", topico: "cigarro-eletronico" },
+      { rotulo: "Divergências", topico: "divergencias" }
+    ]
   }
 ];

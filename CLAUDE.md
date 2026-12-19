@@ -38,7 +38,7 @@ Seguir esta ordem, um guia por vez, marcando aqui o que ficar pronto:
    (links para os tópicos existentes, sem duplicar conteúdo); conferir a portaria vigente da Rede Alyne
 3. Rastreamento de câncer do colo do útero e de mama — **pronto** (`guias/colo-mama/`, v1.21.0)
 4. Dengue — **pronto** (`guias/dengue/`, v1.22.0; prompt do Notifica APS em `/home/user/prompt-notifica-aps-dengue.md`)
-5. Tabagismo
+5. Tabagismo — **pronto** (`guias/tabagismo/`, v1.23.0; sem notificação compulsória)
 6. **Ao terminar a fila:** fazer um resumo compacto do projeto (só pontos importantes, sem redundância: arquitetura,
    regras, guias e fontes, divergências abertas, pendências) e salvar numa pasta em **Documentos** no PC do usuário
    (pedir a conexão com a pasta via request_computer_folder). Objetivo: aliviar a janela de contexto das próximas sessões.

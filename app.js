@@ -322,6 +322,8 @@
       case "dggrupo": return renderDgGrupo(s, id);
       case "dghidra": return renderDgHidra(s, id);
       case "dglaco": return renderDgLaco(s, id);
+      case "tbfag": return renderTbFag(s, id);
+      case "tbtrn": return renderTbTrn(s, id);
       case "hipo": return renderHipo(s, id);
       case "insulina": return renderInsulina(s, id);
       case "fichas": return renderFichasSecao(s, id);
@@ -1102,6 +1104,31 @@
       <div class="campos">${hdCampo(id, "pas", "PAS (mmHg)", "ex.: 120")}${hdCampo(id, "pad", "PAD (mmHg)", "ex.: 80")}
       ${ccSel(id, "fx", "Idade", [["ad", "Adulto"], ["cr", "Criança"]])}${hdCampo(id, "pet", "Petéquias contadas (quadrado de 2,5 cm)", "ex.: 12")}</div>`,
       "Informe PAS e PAD.");
+  }
+
+  /* ---------- Tabagismo: Fagerström e tratamento ---------- */
+  function renderTbFag(s, id) {
+    const sn = [["", "Selecione"], ["1", "Sim"], ["0", "Não"]];
+    return hdSecao(s, id, "tbfag", `
+      <div class="campos">
+      ${ccSel(id, "q1", "1. Quanto tempo após acordar fuma o 1º cigarro?", [["", "Selecione"], ["3", "Nos primeiros 5 minutos"], ["2", "De 6 a 30 minutos"], ["1", "De 31 a 60 minutos"], ["0", "Mais de 60 minutos"]])}
+      ${ccSel(id, "q2", "2. Acha difícil não fumar em lugares proibidos?", sn)}
+      ${ccSel(id, "q3", "3. Qual cigarro do dia traz mais satisfação?", [["", "Selecione"], ["1", "O 1º da manhã"], ["0", "Os outros"]])}
+      ${ccSel(id, "q4", "4. Quantos cigarros fuma por dia?", [["", "Selecione"], ["0", "10 ou menos"], ["1", "11 a 20"], ["2", "21 a 30"], ["3", "31 ou mais"]])}
+      ${ccSel(id, "q5", "5. Fuma mais frequentemente pela manhã?", sn)}
+      ${ccSel(id, "q6", "6. Fuma mesmo doente, quando precisa ficar acamado?", sn)}</div>`,
+      "Responda as 6 perguntas.");
+  }
+  function renderTbTrn(s, id) {
+    return hdSecao(s, id, "tbtrn", `
+      <div class="campos">${hdCampo(id, "cig", "Cigarros por dia", "ex.: 20")}
+      ${ccSel(id, "prim", "1º cigarro após acordar", [["", "Selecione"], ["30", "Até 30 minutos"], ["60", "De 31 a 60 minutos"], ["mais", "Mais de 60 minutos"]])}
+      ${hdCampo(id, "fag", "Fagerström (0–10, se tiver)", "ex.: 6")}</div>
+      <p style="margin:10px 0 4px"><b>Marque se houver</b></p>
+      <div class="checks">${hdCheck("semabst", "Não sente sintomas de abstinência quando fica sem fumar")}${hdCheck("dific", "Mais de 20 cigarros/dia, com dificuldade para reduzir, e motivado a parar")}${hdCheck("recusa", "Prefere não usar medicamento (após orientação)")}${hdCheck("gest", "Gestante ou amamentando")}${hdCheck("menor", "Menor de 18 anos")}</div>
+      <p style="margin:10px 0 4px"><b>Contraindicações</b></p>
+      <div class="checks">${hdCheck("iam", "IAM nos últimos 15 dias")}${hdCheck("card", "Arritmia grave (fibrilação atrial), angina instável ou doença vascular periférica")}${hdCheck("ulc", "Úlcera péptica")}${hdCheck("pele", "Doença de pele (para o adesivo)")}${hdCheck("boca", "Lesão na boca, prótese dentária móvel, problema de ATM ou edema de corda vocal")}${hdCheck("conv", "Epilepsia, convulsão (inclusive febril na infância), tumor do SNC, TCE ou EEG alterado")}${hdCheck("imao", "Usa IMAO ou parou há menos de 15 dias")}${hdCheck("psiq", "Transtorno psiquiátrico (depressão, esquizofrenia…)")}${hdCheck("idoso", "Mais de 65 anos, doença renal ou hepática crônica")}</div>`,
+      "Informe quantos cigarros fuma por dia.");
   }
 
   function renderHipo(s, id) {
@@ -1979,6 +2006,56 @@
         if (pet === null) return hdOut(out, "", base);
         if (pet >= corte) return hdOut(out, "medio", `${base}<br><br><b>Prova do laço POSITIVA (${fmt(pet)} petéquias)</b>: sem sinal de alarme → <b>grupo B</b> (hemograma obrigatório).`);
         hdOut(out, "baixo", `${base}<br><br><b>Prova do laço negativa (${fmt(pet)} petéquias).</b> ⚠️ Negativa não exclui dengue nem gravidade (falso-negativo em obesos e no choque).`);
+      };
+      el.addEventListener("input", upd); el.addEventListener("change", upd); upd();
+    });
+
+    /* Tabagismo */
+    $$('[data-ferramenta="tbfag"]', raiz).forEach((el) => {
+      const out = $("[data-saida]", el);
+      const upd = () => {
+        const v = ["q1", "q2", "q3", "q4", "q5", "q6"].map((k) => ccVal(el, k));
+        const falta = v.filter((x) => x === "").length;
+        if (falta) return hdOut(out, "", `Responda as 6 perguntas (faltam ${falta}).`);
+        const t = v.reduce((a, x) => a + Number(x), 0);
+        const [g, cls] = t <= 2 ? ["muito baixa", "baixo"] : t <= 4 ? ["baixa", "baixo"] : t === 5 ? ["média", "medio"] : t <= 7 ? ["elevada", "alto"] : ["muito elevada", "alto"];
+        hdOut(out, cls, `<b>${t} pontos — dependência ${g}.</b>${t > 6 ? " Espere sintomas de abstinência desconfortáveis: planeje o medicamento junto com o aconselhamento." : t <= 4 ? " Fagerström ≤ 4 é um dos critérios para tratar <b>só com aconselhamento</b> (PCDT 7.2.2)." : ""} <a href="#/tabagismo/calc-tratamento">Ver tratamento</a>.`);
+      };
+      el.addEventListener("input", upd); el.addEventListener("change", upd); upd();
+    });
+
+    $$('[data-ferramenta="tbtrn"]', raiz).forEach((el) => {
+      const out = $("[data-saida]", el);
+      const upd = () => {
+        const c = hdNum(el, "cig"), prim = ccVal(el, "prim"), fag = hdNum(el, "fag");
+        const C = (k) => hdChk(el, k);
+        if (!(c >= 0) || $('[data-k="cig"]', el).value === "") return hdOut(out, "", "Informe quantos cigarros fuma por dia.");
+        const acons = "<b>Aconselhamento estruturado</b> (4 sessões semanais, 2 quinzenais, mensais até 12 meses), de preferência em grupo.";
+        if (C("gest")) return hdOut(out, "medio", `<b>Gestante ou nutriz: só aconselhamento, sem medicamento</b> (TRN e bupropiona sem evidência suficiente de segurança). ${acons}`);
+        if (C("menor")) return hdOut(out, "medio", `<b>Menor de 18 anos: aconselhamento estruturado, de preferência em grupo.</b> Bupropiona não é preconizada; medicamento só com avaliação médica.`);
+        if (C("recusa")) return hdOut(out, "medio", `<b>Só aconselhamento</b>, respeitando a escolha. ${acons} A pessoa pode rever a decisão depois.`);
+        const motivos = [];
+        if (C("semabst")) motivos.push("sem sintomas de abstinência");
+        if (c <= 5) motivos.push("5 cigarros/dia ou menos");
+        if (prim === "mais") motivos.push("1º cigarro 1 h ou mais após acordar");
+        if (fag >= 0 && fag <= 4 && $('[data-k="fag"]', el).value !== "") motivos.push("Fagerström ≤ 4");
+        const adOk = !(C("iam") || C("card") || C("ulc") || C("pele"));
+        const rapOk = !(C("ulc") || C("boca") || C("iam"));
+        const bupOk = !(C("conv") || C("imao"));
+        if (motivos.length) return hdOut(out, "baixo", `<b>Preferência: só aconselhamento</b> (${motivos.join("; ")}). ${acons}${c <= 5 && rapOk ? "<br>Se precisar de medicamento (abstinência na prática): <b>sem adesivo</b>; goma ou pastilha 2 mg, até 5 por dia." : ""}`);
+        let ad = c <= 10 ? 7 : c <= 19 ? 14 : 21, adTxt = `adesivo de <b>${ad} mg</b>`, red;
+        if (c > 20 && C("dific")) { const extra = c > 40 ? 21 : c > 30 ? 14 : 7; ad = 21 + extra; adTxt = `<b>associação de adesivos 21 + ${extra} mg</b> (${ad} mg/dia)`; red = "retirar 7 mg por semana, conforme a abstinência"; }
+        else red = ad === 21 ? "21 mg nas semanas 1–4 → 14 mg nas 5–8 → 7 mg nas 9–12" : ad === 14 ? "14 mg e depois 7 mg, completando cerca de 12 semanas (o PCDT só detalha o esquema que começa em 21 mg; confirmar com o prescritor)" : "7 mg por cerca de 12 semanas no total (confirmar com o prescritor)";
+        const linhas = [];
+        if (adOk && rapOk) linhas.push(`<b>1ª escolha — TRN combinada:</b> ${adTxt} 1 vez ao dia — ${red}; mais <b>goma ou pastilha 2 mg</b> nos momentos de fissura, até 5 por dia.`);
+        else if (adOk) linhas.push(`<b>TRN isolada — adesivo:</b> ${adTxt} — ${red}. Goma/pastilha contraindicadas.`);
+        else if (rapOk) linhas.push(`<b>TRN isolada — goma ou pastilha 2 mg:</b> 1 a cada 1–2 h (semanas 1–4), 2–4 h (5–8), 4–8 h (9–12); máximo 15 por dia. Adesivo contraindicado.`);
+        else linhas.push("<b>TRN contraindicada</b> (adesivo e formas rápidas).");
+        if (bupOk) linhas.push(`<b>Bupropiona</b> (receita médica de controle especial): ${C("idoso") ? "<b>150 mg/dia pela manhã</b> (idoso, doença renal ou hepática)" : "150 mg pela manhã nos dias 1–3, depois 150 mg 2 vezes ao dia (8 h de intervalo, 2ª dose até 16 h) até o 84º dia"}. ${adOk || rapOk ? "É opção à TRN combinada, sozinha ou com uma TRN isolada." : "<b>Opção principal</b>, já que a TRN está contraindicada."}${C("psiq") ? " Com transtorno psiquiátrico, deve ser considerada, com avaliação médica (de preferência saúde mental)." : ""}`);
+        else linhas.push(`<b>Bupropiona contraindicada</b> (${[C("conv") ? "risco de convulsão" : "", C("imao") ? "IMAO: esperar 15 dias após suspender" : ""].filter(Boolean).join("; ")}).`);
+        if (C("iam")) linhas.push("⚠️ IAM há menos de 15 dias: evitar TRN nas 2 primeiras semanas; uso antes disso só por decisão médica, com quadro cardiovascular estável.");
+        if (!adOk && !rapOk && !bupOk) return hdOut(out, "alto", `<b>Sem medicamento possível pelo PCDT.</b> ${acons} Discutir com o médico.`);
+        hdOut(out, "medio", `${acons}<br>${linhas.map((l) => "• " + l).join("<br>")}<br><b>A TRN só começa no dia em que parar de fumar</b>, nunca junto com o cigarro.`);
       };
       el.addEventListener("input", upd); el.addEventListener("change", upd); upd();
     });

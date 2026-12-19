@@ -65,7 +65,7 @@ self.CAMPANHAS = [
     ["17/05", "Dia Mundial da Hipertensão Arterial", "#/hipertensao-diabetes"],
     ["19/05", "Dia Nacional de Doação de Leite Humano (Lei nº 13.227/2015)"],
     ["28/05", "Dia Nacional de Redução da Mortalidade Materna", "#/prenatal/rede-alyne"],
-    ["31/05", "Dia Mundial Sem Tabaco"]
+    ["31/05", "Dia Mundial Sem Tabaco", "#/tabagismo"]
   ], aviso: "“Maio Vermelho” para hepatites diverge do calendário oficial: o mês das hepatites virais é julho (Julho Amarelo, Lei nº 13.802/2019)." },
 
   { mes: 6, nome: "Junho", itens: [
@@ -91,13 +91,13 @@ self.CAMPANHAS = [
   { mes: 8, nome: "Agosto", itens: [
     { cor: "Agosto Dourado", hex: "#c9a227", def: "Promoção do aleitamento materno: exclusivo até 6 meses e continuado até 2 anos ou mais.", tipo: "lei", base: "Mês do Aleitamento Materno (Lei nº 13.435/2017) · 01 a 07/08, Semana Mundial da Amamentação" },
     { cor: "Agosto Lilás", hex: "#a36bc8", def: "Enfrentamento da violência contra a mulher: acolher, notificar e acionar a rede de proteção.", tipo: "popular", base: "Não consta no calendário de saúde do MS (campanha da área de políticas para mulheres)" },
-    { cor: "Agosto Branco", hex: "#9aa5b1", def: "Prevenção do câncer de pulmão e combate ao tabagismo.", tipo: "popular", base: "Cor não consta no MS; datas oficiais: 01/08 (câncer de pulmão) e 29/08, Dia Nacional de Combate ao Fumo (Lei nº 7.488/1986)" }
+    { cor: "Agosto Branco", hex: "#9aa5b1", def: "Prevenção do câncer de pulmão e combate ao tabagismo.", tipo: "popular", base: "Cor não consta no MS; datas oficiais: 01/08 (câncer de pulmão) e 29/08, Dia Nacional de Combate ao Fumo (Lei nº 7.488/1986)", link: "#/tabagismo" }
   ], datas: [
     ["01/08", "Dia Mundial de Combate ao Câncer de Pulmão"],
     ["05/08", "Dia Nacional da Saúde"],
     ["08/08", "Dia Nacional de Prevenção e Controle do Colesterol", "#/hipertensao-diabetes"],
     ["Semana do dia 10", "Semana Nacional de Controle e Combate à Leishmaniose (Lei nº 12.604/2012)"],
-    ["29/08", "Dia Nacional de Combate ao Fumo (Lei nº 7.488/1986)"]
+    ["29/08", "Dia Nacional de Combate ao Fumo (Lei nº 7.488/1986)", "#/tabagismo"]
   ] },
 
   { mes: 9, nome: "Setembro", itens: [
