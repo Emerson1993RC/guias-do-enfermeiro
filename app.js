@@ -319,6 +319,9 @@
       case "ccrast": return renderCcRast(s, id);
       case "cchpv": return renderCcHpv(s, id);
       case "ccbirads": return renderCcBirads(s, id);
+      case "dggrupo": return renderDgGrupo(s, id);
+      case "dghidra": return renderDgHidra(s, id);
+      case "dglaco": return renderDgLaco(s, id);
       case "hipo": return renderHipo(s, id);
       case "insulina": return renderInsulina(s, id);
       case "fichas": return renderFichasSecao(s, id);
@@ -1074,6 +1077,31 @@
       <div class="campos">${ccSel(id, "cat", "Categoria BI-RADS®", [["", "Selecione"], ["0", "0 — incompleta"], ["1", "1 — negativo"], ["2", "2 — benigno"], ["3", "3 — provavelmente benigno"], ["4", "4 — suspeito"], ["5", "5 — altamente suspeito"], ["6", "6 — câncer comprovado"]])}
       ${hdCampo(id, "idade", "Idade (anos)", "ex.: 56")}</div>`,
       "Selecione a categoria do laudo.");
+  }
+
+  /* ---------- Dengue: grupo de risco, hidratação, prova do laço ---------- */
+  function renderDgGrupo(s, id) {
+    return hdSecao(s, id, "dggrupo", `
+      <p style="margin:0 0 4px"><b>Sinais de gravidade</b></p>
+      <div class="checks">${hdCheck("choque", "Choque: taquicardia, extremidades frias, pulso fraco, enchimento capilar &gt; 2 s, PA convergente (≤ 20 mmHg), oligúria, hipotensão")}${hdCheck("resp", "Desconforto respiratório")}${hdCheck("sgrave", "Sangramento grave (hematêmese, melena, metrorragia volumosa, SNC)")}${hdCheck("orgao", "Comprometimento grave de órgão (consciência alterada, miocardite, AST/ALT &gt; 1.000)")}</div>
+      <p style="margin:10px 0 4px"><b>Sinais de alarme</b></p>
+      <div class="checks">${hdCheck("abd", "Dor abdominal intensa e contínua")}${hdCheck("vom", "Vômitos persistentes")}${hdCheck("liq", "Acúmulo de líquidos (ascite, derrame pleural ou pericárdico)")}${hdCheck("post", "Hipotensão postural ou lipotimia")}${hdCheck("hep", "Hepatomegalia &gt; 2 cm")}${hdCheck("muc", "Sangramento de mucosa")}${hdCheck("let", "Letargia ou irritabilidade")}${hdCheck("ht", "Hematócrito em aumento progressivo")}</div>
+      <p style="margin:10px 0 4px"><b>Sem alarme: marque se houver</b></p>
+      <div class="checks">${hdCheck("pele", "Petéquias ou outro sangramento de pele, ou prova do laço positiva")}${hdCheck("esp", "Condição especial: &lt; 2 anos, gestante, &gt; 65 anos")}${hdCheck("comorb", "Comorbidade: HAS/DCV grave, DM, DPOC, asma, obesidade, doença hematológica, DRC, doença ácido-péptica, hepatopatia, autoimune")}${hdCheck("social", "Risco social (mora só, longe, sem como voltar ou se hidratar)")}</div>`,
+      "Nenhum item marcado = <b>grupo A</b>.");
+  }
+  function renderDgHidra(s, id) {
+    return hdSecao(s, id, "dghidra", `
+      <div class="campos">${hdCampo(id, "peso", "Peso (kg)", "ex.: 70")}
+      ${ccSel(id, "fx", "Idade", [["ad", "Adulto ou ≥ 13 anos"], ["cr", "Criança (&lt; 13 anos)"]])}
+      ${ccSel(id, "gr", "Grupo", [["ab", "A ou B (via oral)"], ["c", "C (sinal de alarme)"], ["d", "D (grave)"]])}</div>`,
+      "Informe o peso.");
+  }
+  function renderDgLaco(s, id) {
+    return hdSecao(s, id, "dglaco", `
+      <div class="campos">${hdCampo(id, "pas", "PAS (mmHg)", "ex.: 120")}${hdCampo(id, "pad", "PAD (mmHg)", "ex.: 80")}
+      ${ccSel(id, "fx", "Idade", [["ad", "Adulto"], ["cr", "Criança"]])}${hdCampo(id, "pet", "Petéquias contadas (quadrado de 2,5 cm)", "ex.: 12")}</div>`,
+      "Informe PAS e PAD.");
   }
 
   function renderHipo(s, id) {
@@ -1904,6 +1932,53 @@
           "6": ["alto", "<b>Câncer comprovado</b>: seguir o tratamento oncológico; a UBS acompanha e coordena o cuidado."]
         };
         hdOut(out, M[c][0], M[c][1]);
+      };
+      el.addEventListener("input", upd); el.addEventListener("change", upd); upd();
+    });
+
+    /* Dengue */
+    $$('[data-ferramenta="dggrupo"]', raiz).forEach((el) => {
+      const out = $("[data-saida]", el);
+      const upd = () => {
+        const tem = (ks) => ks.filter((k) => hdChk(el, k)).length;
+        if (tem(["choque", "resp", "sgrave", "orgao"])) return hdOut(out, "alto", "<b>GRUPO D — dengue grave.</b> <b>SF 0,9% 20 mL/kg em até 20 min</b> agora, em qualquer serviço, inclusive durante a transferência; reavaliar a cada 15–30 min; repetir até 3 vezes. Acionar regulação/SAMU: <b>UTI</b>. Notificar. <a href=\"#/dengue/calc-hidratacao\">Calcular volume</a>.");
+        if (tem(["abd", "vom", "liq", "post", "hep", "muc", "let", "ht"])) return hdOut(out, "alto", "<b>GRUPO C — sinal de alarme.</b> <b>SF 0,9% 10 mL/kg na 1ª hora</b>, já na UBS e durante a transferência, sem esperar exame. Reavaliar após 1 h. <b>Internação (mínimo 48 h)</b>; exames: hemograma, albumina, transaminases. Notificar. <a href=\"#/dengue/calc-hidratacao\">Calcular volume</a>.");
+        if (tem(["pele", "esp", "comorb", "social"])) return hdOut(out, "medio", "<b>GRUPO B.</b> <b>Hemograma obrigatório</b> (resultado em até 2 h, no máximo 4 h). Hidratação oral como grupo A e <b>observação na unidade</b> até o resultado. Hemoconcentração ou alarme → grupo C. Hematócrito normal → casa, com <b>reavaliação diária até 48 h após a febre</b>. Notificar.");
+        hdOut(out, "baixo", "<b>GRUPO A.</b> Tratamento em casa: <b>hidratação oral</b>, paracetamol ou dipirona (nada de AAS, anti-inflamatório ou corticoide), repouso, cartão da dengue, repelente. <b>Retorno no dia em que a febre baixar</b> ou no 5º dia. Voltar já se surgir alarme. Notificar.");
+      };
+      el.addEventListener("input", upd); el.addEventListener("change", upd); upd();
+    });
+
+    $$('[data-ferramenta="dghidra"]', raiz).forEach((el) => {
+      const out = $("[data-saida]", el);
+      const L = (ml) => { const r = Math.round(ml / 10) * 10; return r >= 1000 ? `${(r / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 2 })} L` : `${r} mL`; };
+      const upd = () => {
+        const p = hdNum(el, "peso"), fx = ccVal(el, "fx"), gr = ccVal(el, "gr");
+        if (!(p > 0)) return hdOut(out, "", "Informe o peso.");
+        if (p > 250) return hdOut(out, "", "Confira o peso.");
+        if (gr === "d") return hdOut(out, "alto", `<b>Grupo D: SF 0,9% ${L(20 * p)} (20 mL/kg) em até 20 minutos.</b> Reavaliar a cada 15–30 min; pode repetir até 3 vezes (${L(60 * p)} no total). Hematócrito a cada 2 h.`);
+        if (gr === "c") return hdOut(out, "alto", `<b>Grupo C: SF 0,9% ${L(10 * p)} (10 mL/kg) na 1ª hora.</b> Reavaliar após 1 h. Manter ${L(10 * p)}/h na 2ª hora até o hematócrito (máximo ${L(20 * p)} por fase de 2 h; até 3 fases). Com melhora, manutenção: ${L(25 * p)} em 6 h, depois ${L(25 * p)} em 8 h.`);
+        let por, txt;
+        if (fx === "cr") { por = p <= 10 ? 130 : p <= 20 ? 100 : 80; txt = `criança ${p <= 10 ? "até 10 kg" : p <= 20 ? "de 10 a 20 kg" : "acima de 20 kg"}: ${por} mL/kg/dia`; }
+        else { por = 60; txt = "adulto: 60 mL/kg/dia"; }
+        const dia = por * p;
+        hdOut(out, "baixo", `<b>Volume oral: ${L(dia)} por dia</b> (${txt}).<br>• <b>SRO: ${L(dia / 3)}</b> (1/3) e o restante, ${L(dia * 2 / 3)}, em água, suco, chá, água de coco.<br>• <b>Nas primeiras 4 a 6 horas: ${L(dia / 3)}</b>.<br>Manter durante a febre e até 24–48 h depois. Escrever o volume no cartão da dengue.${p > 100 && fx !== "cr" ? "<br>⚠️ Peso alto: avaliar o volume caso a caso (obesidade, idoso, cardiopata, DRC)." : ""}`);
+      };
+      el.addEventListener("input", upd); el.addEventListener("change", upd); upd();
+    });
+
+    $$('[data-ferramenta="dglaco"]', raiz).forEach((el) => {
+      const out = $("[data-saida]", el);
+      const upd = () => {
+        const pas = hdNum(el, "pas"), pad = hdNum(el, "pad"), cr = ccVal(el, "fx") === "cr";
+        if (!(pas > 0 && pad > 0)) return hdOut(out, "", "Informe PAS e PAD.");
+        if (pad >= pas) return hdOut(out, "", "A PAD deve ser menor que a PAS.");
+        const pam = Math.round((pas + pad) / 2), corte = cr ? 10 : 20;
+        const base = `Insuflar o manguito até <b>${pam} mmHg</b> ((PAS + PAD) ÷ 2) e manter por <b>${cr ? 3 : 5} minutos</b>. Desenhar um quadrado de <b>2,5 cm de lado</b> no antebraço e contar as petéquias dentro dele (observar também o resto do antebraço, o dorso das mãos e os dedos). Positiva: <b>${corte} ou mais</b> petéquias.`;
+        const pet = $('[data-k="pet"]', el).value === "" ? null : hdNum(el, "pet");
+        if (pet === null) return hdOut(out, "", base);
+        if (pet >= corte) return hdOut(out, "medio", `${base}<br><br><b>Prova do laço POSITIVA (${fmt(pet)} petéquias)</b>: sem sinal de alarme → <b>grupo B</b> (hemograma obrigatório).`);
+        hdOut(out, "baixo", `${base}<br><br><b>Prova do laço negativa (${fmt(pet)} petéquias).</b> ⚠️ Negativa não exclui dengue nem gravidade (falso-negativo em obesos e no choque).`);
       };
       el.addEventListener("input", upd); el.addEventListener("change", upd); upd();
     });

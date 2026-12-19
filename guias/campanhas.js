@@ -132,7 +132,7 @@ self.CAMPANHAS = [
     ["14/11", "Dia Mundial do Diabetes (OMS/IDF; não consta na lista do MS)", "#/hipertensao-diabetes"],
     ["17/11", "Dia Nacional de Combate à Tuberculose · Dia de Ação para a Eliminação do Câncer do Colo do Útero", "#/tuberculose"],
     ["18 a 24/11", "Semana Mundial de Conscientização sobre Resistência aos Antimicrobianos", "#/antimicrobianos"],
-    ["Penúltimo sábado", "Dia Nacional de Combate à Dengue (Lei nº 12.235/2010)"]
+    ["Penúltimo sábado", "Dia Nacional de Combate à Dengue (Lei nº 12.235/2010)", "#/dengue"]
   ], aviso: "Novembro Azul: o MS/INCA (Nota Técnica de 2023) não recomenda campanhas que convoquem homens sem sintomas para PSA; sociedades de urologia recomendam em alguns grupos. Ponto comum: decisão compartilhada." },
 
   { mes: 12, nome: "Dezembro", itens: [

@@ -510,5 +510,43 @@ self.GUIAS = [
       { rotulo: "Sangramento", topico: "colo-sintomas" },
       { rotulo: "Divergências", topico: "divergencias" }
     ]
+  },
+  {
+    id: "dengue",
+    sigla: "DG",
+    titulo: "Dengue",
+    subtitulo: "Caso suspeito, classificação de risco (grupos A, B, C e D), hidratação, prova do laço, sinais de alarme, gestante, vacina e notificação na APS: mapa de conduta rápida e calculadoras",
+    definicao: "dengue é uma doença causada por um vírus transmitido pela picada do mosquito Aedes aegypti. Começa com febre alta, dor no corpo, atrás dos olhos e nas juntas. O momento mais perigoso é quando a febre passa: o líquido do sangue pode vazar dos vasos e causar sangramento e choque. Beber bastante líquido e reconhecer os sinais de alarme salva vidas.",
+    fonte: "Ministério da Saúde · Dengue: diagnóstico e manejo clínico — adulto e criança, 6ª edição (2024) · Fluxograma de classificação de risco e manejo · Notas Técnicas nº 4, 58 e 83/2026 (vacinas) · Portaria GM/MS nº 11.211/2026 (Lista Nacional de Notificação)",
+    pdf: "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/dengue/dengue-diagnostico-e-manejo-clinico-adulto-e-crianca/@@download/file",
+    cor: "#6a4c93",
+    notificacao: "Doença de notificação compulsória (Sinan): casos semanal, óbitos imediata (24 h)",
+    arquivos: ["guias/dengue/topicos-1.js", "guias/dengue/topicos-2.js"],
+    fichas: [
+      { titulo: "Mapa de conduta rápida — Dengue (para imprimir)", desc: "Caso suspeito, grupos A a D, hidratação, retorno, sinais de alarme, choque e medicamentos.", arquivo: "guias/dengue/fichas/mapa-conduta-dengue.pdf", tipo: "PDF", tamanho: "226 KB", origem: "Guia + Enfermagem · Manual de manejo clínico da dengue, 6ª ed. (MS, 2024)" }
+    ],
+    links: [
+      { titulo: "Ficha Sinan Dengue/Chikungunya", desc: "Ficha de notificação/investigação (PDF, portal do Sinan).", url: "https://portalsinan.saude.gov.br/images/documentos/Agravos/Dengue/Ficha_DENGCHIK_FINAL.pdf" },
+      { titulo: "Instrucional de preenchimento da ficha", desc: "Portal do Sinan.", url: "https://portalsinan.saude.gov.br/images/documentos/Agravos/Dengue/Instrucional_DENGUE_CHIK.pdf" },
+      { titulo: "Dengue: diagnóstico e manejo clínico, 6ª ed. (2024)", desc: "Manual do Ministério da Saúde (gov.br).", url: "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/dengue/dengue-diagnostico-e-manejo-clinico-adulto-e-crianca" },
+      { titulo: "Fluxograma de manejo clínico da dengue", desc: "PDF oficial (gov.br).", url: "https://www.gov.br/saude/pt-br/composicao/svsa/coes/arboviroses/publicacoes/fluxograma-do-manejo-clinico-da-dengue.pdf/@@download/file" },
+      { titulo: "Nota Técnica nº 4/2026 — vacina dengue 10 a 14 anos", desc: "Ampliação nacional da Qdenga.", url: "https://www.gov.br/saude/pt-br/vacinacao/notas-tecnicas/nota-tecnica-no-4-2026-cgici-dpni-svsa-ms" },
+      { titulo: "Nota Técnica nº 83/2026 — recolhimento da vacina Butantan", desc: "23/07/2026.", url: "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/notas-tecnicas/2026/nota-tecnica-no-83-2026-dpni-svsa-ms.pdf" }
+    ],
+    grupos: [
+      { id: "mapas", sigla: "MR", eyebrow: "Infográfico e calculadoras", nome: "Mapas de conduta rápida" },
+      { id: "clinica", sigla: "CL", eyebrow: "Suspeita, notificação, fases, diferencial e exames", nome: "Reconhecer" },
+      { id: "manejo", sigla: "MJ", eyebrow: "Grupos A a D, medicamentos e gestante", nome: "Manejo" },
+      { id: "prevencao", sigla: "PV", eyebrow: "Vacina, repelente e criadouros", nome: "Prevenção" },
+      { id: "fontes", sigla: "FT", eyebrow: "Divergências, documentos e links", nome: "Fontes" }
+    ],
+    atalhos: [
+      { rotulo: "Qual grupo?", topico: "calc-grupo" },
+      { rotulo: "Hidratação", topico: "calc-hidratacao" },
+      { rotulo: "Prova do laço", topico: "calc-laco" },
+      { rotulo: "Sinais de alarme", topico: "fases" },
+      { rotulo: "Notificação", topico: "caso-suspeito" },
+      { rotulo: "Divergências", topico: "divergencias" }
+    ]
   }
 ];
