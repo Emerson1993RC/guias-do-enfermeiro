@@ -21,3 +21,12 @@ um prompt pronto para a outra sessão, que mantém o **Notificações Compulsór
    e dizer o que NÃO vai no Sinan (ex.: IL-TB, Site-TB) ou não está publicado.
 4. Pedir de volta as URLs finais, para ligar o campo `preencher` do guia em `guias/registro.js`.
 Nunca incluir dados de pacientes no prompt.
+
+## Fila de guias (definida pelo usuário em 19/12/2026)
+Seguir esta ordem, um guia por vez, marcando aqui o que ficar pronto:
+1. Hipertensão e Diabetes — **pronto** (`guias/hipertensao-diabetes/`, commit 566b8fb)
+2. Pré-natal (Rede Alyne) — juntar e ligar o que já existe para a gestante nos guias de sífilis, HIV e hepatites
+   (links para os tópicos existentes, sem duplicar conteúdo); conferir a portaria vigente da Rede Alyne
+3. Rastreamento de câncer do colo do útero e de mama
+4. Dengue (arboviroses: notificação compulsória → preparar o prompt do Notifica APS)
+5. Tabagismo
