@@ -252,6 +252,11 @@
       case "hepchild": return renderHepChild(s, id);
       case "hepint": return renderHepInt(s, id);
       case "hepnasc": return renderHepNasc(s, id);
+      case "pacalc": return renderPaCalc(s, id);
+      case "mrpa": return renderMrpa(s, id);
+      case "glicdiag": return renderGlicDiag(s, id);
+      case "pedrisco": return renderPeRisco(s, id);
+      case "ecn": return renderEcn(s, id);
       case "hipo": return renderHipo(s, id);
       case "insulina": return renderInsulina(s, id);
       case "fichas": return renderFichasSecao(s, id);
@@ -899,6 +904,61 @@
       </section>`;
   }
 
+  /* ---------- Hipertensão e Diabetes ---------- */
+  function hdCampo(id, k, rot, ph, extra) {
+    return `<div class="campo"><label for="${id}-${k}">${rot}</label><input id="${id}-${k}" data-k="${k}" type="number" min="0" step="any" inputmode="decimal" placeholder="${ph}"${extra || ""}></div>`;
+  }
+  function hdCheck(k, rot) { return `<label class="check"><input type="checkbox" data-k="${k}"><span>${rot}</span></label>`; }
+  function hdSecao(s, id, ferr, corpo, msg) {
+    return `
+      <section class="card bloco" id="${id}">
+        ${s.titulo ? `<h2>${s.titulo}</h2>` : ""}
+        <div class="ferramenta" data-ferramenta="${ferr}">
+          ${corpo}
+          <div class="resultado" data-saida>${msg}</div>
+          ${s.nota ? `<p class="nota">${s.nota}</p>` : ""}
+        </div>
+      </section>`;
+  }
+  function renderPaCalc(s, id) {
+    const r = (v, l, chk) => `<label class="check"><input type="radio" name="${id}-sit" data-g="sit" value="${v}"${chk ? " checked" : ""}><span>${l}</span></label>`;
+    return hdSecao(s, id, "pacalc", `
+      <div class="campos">${hdCampo(id, "pas", "PAS (mmHg)", "ex.: 152")}${hdCampo(id, "pad", "PAD (mmHg)", "ex.: 94")}${hdCampo(id, "idade", "Idade (anos)", "ex.: 58")}</div>
+      <p style="margin:10px 0 4px"><b>Situação</b></p>
+      <div class="checks">${r("rastreio", "Sem diagnóstico (rastreamento)", true)}${r("trat", "Hipertenso em tratamento")}${r("gest", "Gestante")}</div>
+      <p style="margin:10px 0 4px"><b>Marque se houver</b></p>
+      <div class="checks">${hdCheck("lesao", "Sinal de lesão aguda: dor no peito, falta de ar, déficit neurológico, confusão, convulsão, alteração visual, cefaleia intensa, dor torácica/dorsal intensa")}${hdCheck("dcv", "Doença cardiovascular ou lesão de órgão-alvo já conhecida")}${hdCheck("fr", "Fator de risco cardiovascular (DM, tabagismo, dislipidemia, obesidade, DRC, história familiar)")}${hdCheck("fragil", "Idoso frágil")}${hdCheck("ig20", "Gestante com 20 semanas ou mais")}</div>`,
+      "Informe PAS e PAD.");
+  }
+  function renderMrpa(s, id) {
+    return hdSecao(s, id, "mrpa", `
+      <div class="campo"><label for="${id}-l">Uma medida por linha (PAS/PAD ou PAS x PAD)</label>
+      <textarea id="${id}-l" data-k="linhas" rows="7" style="width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)" placeholder="138/86&#10;132 x 84&#10;141/88"></textarea></div>`,
+      "Digite as medidas anotadas pela pessoa.");
+  }
+  function renderGlicDiag(s, id) {
+    return hdSecao(s, id, "glicdiag", `
+      <div class="campos">${hdCampo(id, "jejum", "Glicemia de jejum (mg/dL)", "ex.: 132")}${hdCampo(id, "a1c", "HbA1c (%)", "ex.: 6,8")}${hdCampo(id, "acaso", "Glicemia ao acaso (mg/dL)", "ex.: 230")}${hdCampo(id, "t1", "TTGO 1 hora (mg/dL)", "ex.: 190")}${hdCampo(id, "t2", "TTGO 2 horas (mg/dL)", "ex.: 160")}</div>
+      <div class="checks">${hdCheck("sint", "Sintomas clássicos (poliúria, polidipsia, perda de peso sem intenção)")}${hdCheck("fr3", "3 ou mais fatores de risco para DM2")}</div>`,
+      "Informe pelo menos um exame.");
+  }
+  function renderPeRisco(s, id) {
+    return hdSecao(s, id, "pedrisco", `
+      <div class="checks">${hdCheck("psp", "<b>PSP</b> — perda da sensibilidade protetora")}${hdCheck("dap", "<b>DAP</b> — doença arterial periférica")}${hdCheck("def", "<b>Deformidade</b> do pé")}${hdCheck("ulc", "Úlcera prévia no pé")}${hdCheck("amp", "Amputação de membro inferior (menor ou maior)")}${hdCheck("drt", "Doença renal em estágio terminal")}</div>`,
+      "Marque os achados do exame dos pés (nenhum marcado = categoria 0).");
+  }
+  function renderEcn(s, id) {
+    const linha = (k, t, ops) => `<tr><td>${t}</td>${["d", "e"].map((l) => `<td><select data-k="${k}-${l}" aria-label="${textoPuro(t)} — ${l === "d" ? "direita" : "esquerda"}">${ops.map(([v, o]) => `<option value="${v}">${o}</option>`).join("")}</select></td>`).join("")}</tr>`;
+    const sens = [["0", "Preservada (0)"], ["1", "Alterada (1)"]];
+    return hdSecao(s, id, "ecn", `
+      <div class="tabela-wrap"><table><thead><tr><th>Teste</th><th>Direita</th><th>Esquerda</th></tr></thead><tbody>
+        ${linha("vib", "Vibratória (128 Hz)", sens)}${linha("ter", "Térmica", sens)}${linha("dor", "Dor superficial", sens)}
+        ${linha("aq", "Reflexo aquileu", [["0", "Normal (0)"], ["1", "Presente com reforço (1)"], ["2", "Ausente (2)"]])}
+      </tbody></table></div>
+      <p class="nota">⚠️ No Quadro 13 do PCDT, “dor superficial” aparece como “Ausente: 0 / Presente: 1”, ao contrário dos outros itens e do NDS original. Aqui pontua 1 quando a sensibilidade dolorosa está <b>alterada</b>.</p>`,
+      "Escore 0 de 10 — neuropatia ausente.");
+  }
+
   function renderHipo(s, id) {
     return `
       <section class="card bloco" id="${id}">
@@ -1455,6 +1515,125 @@
       el.addEventListener("input", upd); el.addEventListener("change", upd); upd();
     });
 
+    /* ---------- Hipertensão e Diabetes ---------- */
+    const hdNum = (el, k) => { const i = $(`[data-k="${k}"]`, el); return i ? parseFloat(String(i.value).replace(",", ".")) : NaN; };
+    const hdChk = (el, k) => { const i = $(`[data-k="${k}"]`, el); return !!(i && i.checked); };
+    const hdOut = (o, cls, html) => { o.className = "resultado" + (cls ? " " + cls : ""); o.innerHTML = html; };
+
+    $$('[data-ferramenta="pacalc"]', raiz).forEach((el) => {
+      const out = $("[data-saida]", el);
+      const upd = () => {
+        const pas = hdNum(el, "pas"), pad = hdNum(el, "pad"), idade = hdNum(el, "idade");
+        const sit = ($('input[data-g="sit"]:checked', el) || {}).value || "rastreio";
+        if (!(pas > 0 && pad > 0)) return hdOut(out, "", "Informe PAS e PAD.");
+        if (pad >= pas) return hdOut(out, "medio", "A PAD está igual ou maior que a PAS — confira os valores digitados.");
+        const cats = [["PA ótima", 0], ["Normal", 1], ["Normal alta", 2], ["Hipertensão grau 1", 3], ["Hipertensão grau 2", 4], ["Hipertensão grau 3", 5]];
+        const cs = pas < 120 ? 0 : pas < 130 ? 1 : pas < 140 ? 2 : pas < 160 ? 3 : pas < 180 ? 4 : 5;
+        const cd = pad < 80 ? 0 : pad < 85 ? 1 : pad < 90 ? 2 : pad < 100 ? 3 : pad < 110 ? 4 : 5;
+        const c = Math.max(cs, cd);
+        const rot = `<span class="grande">${pas}/${pad} mmHg</span><br>`;
+        const lesao = hdChk(el, "lesao"), dcv = hdChk(el, "dcv");
+        if (sit === "gest") {
+          if (pas >= 160 || pad >= 110) return hdOut(out, "alto", rot + "<b>Hipertensão grave na gestação.</b> Repetir em <b>15 minutos</b>; se mantiver, tratar prontamente e <b>encaminhar como urgência obstétrica</b> (nifedipino VO ou hidralazina IV no serviço de referência). Avaliar sulfato de magnésio mesmo sem sintomas. Sinais de iminência (cefaleia, escotomas, dor epigástrica): encaminhar já.");
+          if (pas >= 140 || pad >= 90) return hdOut(out, "medio", rot + "<b>PA ≥ 140/90 na gestação.</b> Confirmar com nova medida em 4–6 horas (método auscultatório). " + (hdChk(el, "ig20") ? "Com 20 semanas ou mais: investigar <b>pré-eclâmpsia</b> (proteinúria, plaquetas, TGO/TGP, creatinina, sintomas) e encaminhar ao pré-natal de alto risco." : "Antes de 20 semanas: sugere hipertensão crônica — avaliação médica e pré-natal de alto risco.") + " IECA, BRA, espironolactona e atenolol são proibidos.");
+          return hdOut(out, "baixo", rot + "PA abaixo de 140/90 na gestação. Manter a aferição em toda consulta de pré-natal. Em tratamento, a meta é PAS 120–160 e PAD 80–110 (em torno de 85).");
+        }
+        if (pas >= 180 || pad >= 120) {
+          if (lesao) return hdOut(out, "alto", rot + "<b>Suspeita de EMERGÊNCIA HIPERTENSIVA</b> (PA muito elevada + sinal de lesão aguda de órgão-alvo). Encaminhar <b>no mesmo dia</b> ao serviço de urgência — acionar <b>SAMU/regulação</b>. O tratamento é IV, em ambiente hospitalar; não baixar rápido na UBS.");
+          return hdOut(out, "alto", rot + "<b>Urgência hipertensiva ou pseudocrise</b> (sem sinal de lesão aguda). Repetir com técnica correta em ambiente calmo; tratar dor/ansiedade; <b>avaliação médica no mesmo dia</b>. Redução gradual por via oral em 24–48 h — captopril 25 mg é <b>VO, não sublingual</b>, a critério médico. ⚠️ O PCDT ora orienta observar e liberar (item 10), ora encaminhar à urgência no mesmo dia (item 13): siga a regulação local.");
+        }
+        if (sit === "trat") {
+          let meta = "&lt; 140/90 (inicial); &lt; 130/80 se tolerar, sobretudo &lt; 65 anos e com DM, DRC, coronariopatia ou pós-AVC", alvoS = 140, alvoD = 90;
+          if (hdChk(el, "fragil")) { meta = "140–149 / 70–79 (idoso frágil)"; alvoS = 150; alvoD = 80; }
+          else if (idade >= 75) { meta = "PAS 130–139 se 65–79 anos; mas, pelo PCDT, quem tem ≥ 75 anos já é idoso frágil (meta 140–149 / 70–79) — marque a opção se for o caso"; alvoS = 140; alvoD = 80; }
+          else if (idade >= 65 && idade < 80) { meta = "PAS 130–139 (abaixo de 130 só se tolerar); PAD &lt; 80; nunca &lt; 120/70"; alvoS = 140; alvoD = 80; }
+          if (pas >= alvoS || pad >= alvoD) return hdOut(out, "medio", rot + `<b>${cats[c][0]} — acima da meta.</b> Meta: ${meta}.<br>Antes de aumentar: conferir <b>adesão</b>, técnica e manguito, sal, álcool, anti-inflamatório e outros remédios que elevam a PA. Se mantiver, intensificar (inércia clínica é causa de mau controle) e <b>reavaliar em 1 mês</b>.`);
+          if (pas < 120 || pad < 70) return hdOut(out, "medio", rot + "PA abaixo de 120/70 em tratamento: avaliar sintomas de hipotensão (tontura, queda) e hipotensão postural; considerar reduzir a medicação (avaliação médica).");
+          return hdOut(out, "baixo", rot + `<b>Na meta</b> (${meta}). Manter; consulta semestral; exames anuais.`);
+        }
+        if (c >= 5 || dcv) return hdOut(out, "alto", rot + `<b>${cats[c][0]}</b>${dcv && c < 5 ? " com DCV/lesão de órgão-alvo" : ""}. Se PA ≥ 140/90: <b>diagnóstico definido nesta consulta</b> e <b>consulta médica imediata</b>.` + (c < 3 ? " PA ainda abaixo de 140/90: com lesão de órgão-alvo, considerar hipertensão mascarada (MAPA/MRPA)." : ""));
+        if (c === 4) return hdOut(out, "alto", rot + "<b>Hipertensão grau 2 (suspeita).</b> <b>Consulta médica imediata.</b> Tratamento costuma começar com combinação de 2 fármacos.");
+        if (c === 3) return hdOut(out, "medio", rot + "<b>Suspeita de hipertensão grau 1.</b> Confirmar com <b>2 novas medidas em 7 a 14 dias</b>; suspeita de avental branco → MAPA ou MRPA. " + (idade >= 40 && idade <= 74 ? "Estratificar o risco (HEARTS)." : ""));
+        if (c === 2) return hdOut(out, "medio", rot + "<b>PA normal alta.</b> " + (hdChk(el, "fr") ? "Com fator de risco: medir em mais 2 ocasiões, com 7 a 14 dias de intervalo (suspeitar de hipertensão mascarada)." : "Sem fator de risco: orientar mudança de modo de vida.") + (idade >= 40 && idade <= 74 ? " Estratificar o risco cardiovascular (HEARTS)." : "") + " Reavaliar anualmente.");
+        return hdOut(out, "baixo", rot + `<b>${cats[c][0]}.</b> Orientar prevenção (sal, peso, atividade física, álcool, tabaco). Nova medida em <b>1 ano</b>.`);
+      };
+      el.addEventListener("input", upd); el.addEventListener("change", upd); upd();
+    });
+
+    $$('[data-ferramenta="mrpa"]', raiz).forEach((el) => {
+      const out = $("[data-saida]", el);
+      const upd = () => {
+        const txt = $('[data-k="linhas"]', el).value;
+        const med = [], ruins = [];
+        txt.split(/\n/).map((l) => l.trim()).filter(Boolean).forEach((l) => {
+          const m = l.match(/^(\d{2,3})\s*(?:\/|x|X|×|-)\s*(\d{2,3})$/);
+          if (m && +m[1] > +m[2]) med.push([+m[1], +m[2]]); else ruins.push(l);
+        });
+        if (!med.length) return hdOut(out, "", ruins.length ? "Não reconheci as medidas. Use o formato 138/86 ou 138 x 86, uma por linha." : "Digite as medidas anotadas pela pessoa.");
+        const ms = med.reduce((a, b) => a + b[0], 0) / med.length, md = med.reduce((a, b) => a + b[1], 0) / med.length;
+        const f = (n) => n.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
+        let html = `<span class="grande">Média ${f(ms)}/${f(md)} mmHg</span><br>${med.length} medida(s) válidas.`;
+        if (ruins.length) html += ` ${ruins.length} linha(s) ignorada(s).`;
+        if (med.length < 10) html += "<br>⚠️ Poucas medidas: o PCDT pede 5 dias × 2 ocasiões (item 7) ou 3 a 7 dias com 2 medidas por ocasião (Material Suplementar 2).";
+        if (ms >= 130 || md >= 80) return hdOut(out, "alto", html + "<br><b>MRPA ≥ 130/80: hipertensão confirmada fora do consultório</b> (ou hipertensão mascarada, se o consultório estava normal). Levar ao médico para definir o tratamento.");
+        return hdOut(out, "baixo", html + "<br><b>MRPA &lt; 130/80: normal fora do consultório.</b> Se a PA do consultório está ≥ 140/90, sugere <b>hipertensão do avental branco</b>: orientar modo de vida e acompanhar (pode evoluir para hipertensão).");
+      };
+      el.addEventListener("input", upd); upd();
+    });
+
+    $$('[data-ferramenta="glicdiag"]', raiz).forEach((el) => {
+      const out = $("[data-saida]", el);
+      const upd = () => {
+        const j = hdNum(el, "jejum"), a = hdNum(el, "a1c"), r = hdNum(el, "acaso"), t1 = hdNum(el, "t1"), t2 = hdNum(el, "t2");
+        const sint = hdChk(el, "sint");
+        const tem = [j, a, r, t1, t2].some((x) => x > 0);
+        if (!tem) return hdOut(out, "", "Informe pelo menos um exame.");
+        const dm = [], pre = [], norm = [];
+        if (j > 0) (j >= 126 ? dm : j >= 100 ? pre : norm).push(`jejum ${j}`);
+        if (a > 0) (a >= 6.5 ? dm : a >= 5.7 ? pre : norm).push(`HbA1c ${String(a).replace(".", ",")}%`);
+        if (t1 > 0) (t1 >= 209 ? dm : t1 >= 155 ? pre : norm).push(`TTGO-1h ${t1}`);
+        if (t2 > 0) (t2 >= 200 ? dm : t2 >= 140 ? pre : norm).push(`TTGO-2h ${t2}`);
+        const lst = (x) => x.join(", ");
+        if (sint && r >= 200) return hdOut(out, "alto", "<b>Diabetes tipo 2</b>: sintomas clássicos + glicemia ao acaso ≥ 200 mg/dL. Não precisa repetir. Iniciar o cuidado: metas, metformina, avaliação de pés, rins, olhos e risco CV. Glicemia muito alta com sintomas: avaliar insulina (HbA1c &gt; 9% ou jejum ≥ 300).");
+        if (sint && dm.length) return hdOut(out, "alto", `<b>Diabetes tipo 2</b>: sintomas + exame alterado (${lst(dm)}).`);
+        if (dm.length >= 2) return hdOut(out, "alto", `<b>Diabetes tipo 2</b>: dois exames alterados (${lst(dm)}).`);
+        if (dm.length === 1) return hdOut(out, "medio", `<b>Um exame na faixa de diabetes</b> (${lst(dm)}). Confirmar: repetir o mesmo exame ou fazer outro (HbA1c, jejum ou TTGO). Dois alterados — no mesmo dia ou em dias diferentes — confirmam o DM2.` + (sint ? "" : " Sem sintomas, um único exame não fecha o diagnóstico."));
+        if (r >= 200 && !sint) return hdOut(out, "medio", "Glicemia ao acaso ≥ 200 sem sintomas clássicos: não confirma. Fazer glicemia de jejum e HbA1c.");
+        if (sint && !(j > 0 || a > 0 || t1 > 0 || t2 > 0)) return hdOut(out, "medio", "Sintomas com glicemia ao acaso &lt; 200: fazer jejum + HbA1c ou TTGO.");
+        if (pre.length) return hdOut(out, "medio", `<b>Pré-diabetes</b> (${lst(pre)}). Orientar mudança de modo de vida (alimentação, atividade física, peso) e <b>reavaliar anualmente</b>. ⚠️ O texto do PCDT fala em jejum 101–125; o Quadro 4, em 100–125.`);
+        return hdOut(out, "baixo", `<b>Normal</b> (${lst(norm)}). Repetir o rastreio em <b>${hdChk(el, "fr3") ? "1 ano (3 ou mais fatores de risco)" : "3 anos"}</b>.`);
+      };
+      el.addEventListener("input", upd); el.addEventListener("change", upd); upd();
+    });
+
+    $$('[data-ferramenta="pedrisco"]', raiz).forEach((el) => {
+      const out = $("[data-saida]", el);
+      const upd = () => {
+        const psp = hdChk(el, "psp"), dap = hdChk(el, "dap"), def = hdChk(el, "def");
+        const hist = hdChk(el, "ulc") || hdChk(el, "amp") || hdChk(el, "drt");
+        let cat, risco, freq, cls;
+        if ((psp || dap) && hist) { cat = 3; risco = "Alto"; freq = "a cada 1–3 meses"; cls = "alto"; }
+        else if ((psp && dap) || (psp && def) || (dap && def)) { cat = 2; risco = "Moderado"; freq = "a cada 3–6 meses"; cls = "medio"; }
+        else if (psp || dap) { cat = 1; risco = "Baixo"; freq = "a cada 6–12 meses"; cls = "medio"; }
+        else { cat = 0; risco = "Muito baixo"; freq = "1 vez ao ano"; cls = "baixo"; }
+        let extra = "";
+        if (!psp && !dap && (def || hist)) extra = "<br><small>Deformidade ou história de úlcera/amputação/DRT sem PSP nem DAP não muda a categoria pelo IWGDF — confira o exame neurológico e vascular.</small>";
+        if (dap) extra += "<br><small>DAP: pulsos ausentes, deformidade importante ou suspeita de isquemia → encaminhar a nível mais complexo. Isquemia aguda → urgência.</small>";
+        hdOut(out, cls, `<span class="grande">Categoria ${cat} — risco ${risco.toLowerCase()}</span><br>Reavaliar os pés <b>${freq}</b>. Orientar autocuidado diário (inspeção, secar entre os dedos, unhas retas, nunca andar descalço).${extra}`);
+      };
+      el.addEventListener("change", upd); upd();
+    });
+
+    $$('[data-ferramenta="ecn"]', raiz).forEach((el) => {
+      const out = $("[data-saida]", el);
+      const upd = () => {
+        const t = $$("select[data-k]", el).reduce((a, s) => a + (+s.value || 0), 0);
+        const [g, cls] = t <= 2 ? ["ausente", "baixo"] : t <= 5 ? ["leve", "medio"] : t <= 8 ? ["moderada", "alto"] : ["severa", "alto"];
+        hdOut(out, cls, `<span class="grande">Escore ${t} de 10</span><br>Neuropatia <b>${g}</b> (0–2 ausente · 3–5 leve · 6–8 moderada · 9–10 severa).` + (t >= 3 ? " Excluir outras causas (B12, álcool, tireoide) e reforçar o cuidado com os pés." : ""));
+      };
+      el.addEventListener("change", upd); upd();
+    });
+
     $$('[data-ferramenta="hipo"]', raiz).forEach((el) => {
       const peso = $("input", el), out = $("[data-saida]", el);
       const upd = () => {
@@ -1540,7 +1719,7 @@
     "mais menos muito muita sobre entre ate apos antes depois ja nao sim tambem ainda so apenas cada todo toda todos todas outro outra " +
     "paciente pessoa pessoas usar uso usa usando dia dias caso casos").split(/\s+/));
   // radical simples: os 6 primeiros caracteres de palavras longas ("aplicar" e "aplicação" → "aplica")
-  const SINONIMOS = { hipo: "hipogl", hiper: "hiperg", dm: "diabet", gestante: "gestac", gestantes: "gestac", gravida: "gestac", gravidas: "gestac", gravidez: "gestac",
+  const SINONIMOS = { hipo: "hipogl", hiper: "hiperg", has: "hipert", pa: "pressa", dm: "diabet", gestante: "gestac", gestantes: "gestac", gravida: "gestac", gravidas: "gestac", gravidez: "gestac",
     crianca: "crianc", criancas: "crianc", idosa: "idoso", idosos: "idoso", idosas: "idoso", geladeira: "refrig", atb: "antimi", antibiotico: "antimi", antibioticos: "antimi" };
   const raiz = (w) => {
     if (SINONIMOS[w]) return SINONIMOS[w];

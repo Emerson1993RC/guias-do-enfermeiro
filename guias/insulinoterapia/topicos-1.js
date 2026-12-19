@@ -66,10 +66,10 @@
 {
   id: "metas-glicemicas", num: "04", titulo: "Metas glicêmicas", grupo: "diabetes", pag: 114,
   fonte: "Introdução ao diabetes mellitus (MS/CONASEMS, 2026), conforme PCDT do DM2 (2026) e SBD",
-  resumo: "HbA1c < 7% para a maioria; idoso comprometido < 7,5%; muito comprometido < 8%. Jejum 80–130 mg/dL e 2 h pós-prandial < 180.",
+  resumo: "HbA1c < 7% para a maioria e para crianças; idoso saudável < 7,5%; comprometido < 8%; muito comprometido: evitar sintomas. Jejum 80–130 mg/dL e 2 h pós-prandial < 180.",
   secoes: [
-    { t: "tabela", titulo: "Quadro 5 — Metas no tratamento do DM2 (PCDT)", head: ["Exame", "Pessoa com DM2", "Idoso saudável", "Idoso comprometido", "Idoso muito comprometido", "Criança e adolescente"], rows: [
-      ["HbA1c (%)", "&lt; 7,0", "&lt; 7,0", "&lt; 7,5", "&lt; 8,0", "Evitar sintomas de hiper ou hipoglicemia"],
+    { t: "tabela", titulo: "Metas no tratamento do DM2 (Quadro 6 do PCDT DM2 2026)", head: ["Exame", "Pessoa com DM2", "Idoso saudável", "Idoso comprometido", "Idoso muito comprometido", "Criança e adolescente"], rows: [
+      ["HbA1c (%)", "&lt; 7,0", "&lt; 7,5", "&lt; 8,0", "Evitar sintomas de hiper ou hipoglicemia", "&lt; 7,0"],
       ["Glicemia de jejum (mg/dL)", "80–130", "80–130", "90–150", "100–180", "70–130"],
       ["Glicemia 2 h pós-prandial (mg/dL)", "&lt; 180", "&lt; 180", "&lt; 180", "—", "&lt; 180"],
       ["Glicemia ao deitar (mg/dL)", "90–150", "90–150", "100–180", "110–200", "90–150"]

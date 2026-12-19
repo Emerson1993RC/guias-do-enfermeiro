@@ -383,5 +383,43 @@ self.GUIAS = [
       { rotulo: "Vacina hepatite B", topico: "vacina-hb" },
       { rotulo: "Notificação", topico: "notificacao" }
     ]
+  },
+  {
+    id: "hipertensao-diabetes",
+    sigla: "HD",
+    titulo: "Hipertensão e Diabetes",
+    subtitulo: "Rastreamento, diagnóstico, tratamento, crise hipertensiva, gestante, pé diabético, rins e olhos na APS: mapas de conduta rápida e calculadoras",
+    fonte: "Ministério da Saúde · PCDT da Hipertensão Arterial Sistêmica 2025 (Portaria SECTICS/MS nº 49/2025) · PCDT do Diabete Melito tipo 2 2026 (Portaria SCTIE/MS nº 13/2026)",
+    pdf: "guias/hipertensao-diabetes/pcdt-hipertensao-arterial-2025.pdf",
+    cor: "#3f6e2a",
+    arquivos: ["guias/hipertensao-diabetes/topicos-1.js", "guias/hipertensao-diabetes/topicos-2.js", "guias/hipertensao-diabetes/topicos-3.js"],
+    fichas: [
+      { titulo: "Mapa de conduta rápida — Hipertensão (para imprimir)", desc: "Infográfico A4: rastrear, medir, confirmar, avaliar, tratar, meta, acompanhar e encaminhar.", arquivo: "guias/hipertensao-diabetes/fichas/mapa-conduta-hipertensao.pdf", tipo: "PDF", tamanho: "193 KB", origem: "Guia + Enfermagem · PCDT HAS 2025" },
+      { titulo: "Mapa de conduta rápida — Diabetes tipo 2 (para imprimir)", desc: "Infográfico A4: rastreio, diagnóstico, metas, tratamento, complicações e encaminhamento.", arquivo: "guias/hipertensao-diabetes/fichas/mapa-conduta-diabetes-tipo-2.pdf", tipo: "PDF", tamanho: "182 KB", origem: "Guia + Enfermagem · PCDT DM2 2026" },
+      { titulo: "Calendário de acompanhamento HAS e DM (para imprimir)", desc: "O que fazer em cada consulta e exames anuais.", arquivo: "guias/hipertensao-diabetes/fichas/mapa-conduta-acompanhamento-has-dm.pdf", tipo: "PDF", tamanho: "118 KB", origem: "Guia + Enfermagem · PCDT HAS 2025 e DM2 2026" },
+      { titulo: "PCDT da Hipertensão Arterial Sistêmica (2025)", desc: "Documento-base: rastreio, técnica de medida, diagnóstico, metas, algoritmos, gestação, crianças e acompanhamento.", arquivo: "guias/hipertensao-diabetes/pcdt-hipertensao-arterial-2025.pdf", tipo: "PDF", tamanho: "1,6 MB", origem: "Ministério da Saúde · Portaria SECTICS/MS nº 49/2025" },
+      { titulo: "PCDT do Diabete Melito tipo 2 (2026)", desc: "Rastreio, diagnóstico, metas, Figura 2 de tratamento, insulina, complicações e encaminhamentos.", arquivo: "guias/insulinoterapia/fichas/pcdt-diabete-melito-tipo-2-2026.pdf", tipo: "PDF", tamanho: "1,8 MB", origem: "Ministério da Saúde · Portaria SCTIE/MS nº 13/2026" }
+    ],
+    links: [
+      { titulo: "PCDT Hipertensão Arterial Sistêmica — Conitec", desc: "PDF oficial (2025).", url: "https://www.gov.br/conitec/pt-br/midias/protocolos/pcdt-hipertensao-arterial-sistemica.pdf/@@download/file" },
+      { titulo: "PCDT Diabete Melito tipo 2 — Conitec", desc: "Versão 2026.", url: "https://www.gov.br/conitec/pt-br/midias/protocolos/2026/pcdt-diabete-melito-tipo-2" },
+      { titulo: "Calculadora de risco cardiovascular HEARTS (OPAS)", desc: "40 a 74 anos.", url: "https://www.paho.org/pt/hearts-nas-americas/calculadora-risco-cardiovascular" }
+    ],
+    grupos: [
+      { id: "mapas", sigla: "MR", eyebrow: "Infográficos e calculadoras", nome: "Mapas de conduta rápida" },
+      { id: "has-dx", sigla: "HA", eyebrow: "Rastreio, medida, diagnóstico e risco", nome: "Hipertensão: diagnóstico" },
+      { id: "has-trat", sigla: "HT", eyebrow: "Metas, remédios, crise, gestante e acompanhamento", nome: "Hipertensão: tratamento" },
+      { id: "dm", sigla: "DM", eyebrow: "Rastreio, metas, tratamento e acompanhamento", nome: "Diabetes tipo 2" },
+      { id: "complicacoes", sigla: "CO", eyebrow: "Rins, pés, nervos e olhos", nome: "Complicações do diabetes" },
+      { id: "fontes", sigla: "FT", eyebrow: "Divergências, documentos e links", nome: "Fontes" }
+    ],
+    atalhos: [
+      { rotulo: "Classificar PA", topico: "calc-pa" },
+      { rotulo: "Crise hipertensiva", topico: "has-crise" },
+      { rotulo: "Gestante", topico: "has-gestante" },
+      { rotulo: "Glicemia / HbA1c", topico: "calc-glicemia" },
+      { rotulo: "Pé diabético", topico: "calc-pe" },
+      { rotulo: "Divergências", topico: "divergencias" }
+    ]
   }
 ];
