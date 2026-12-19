@@ -39,3 +39,6 @@ Seguir esta ordem, um guia por vez, marcando aqui o que ficar pronto:
 3. Rastreamento de câncer do colo do útero e de mama
 4. Dengue (arboviroses: notificação compulsória → preparar o prompt do Notifica APS)
 5. Tabagismo
+6. **Ao terminar a fila:** fazer um resumo compacto do projeto (só pontos importantes, sem redundância: arquitetura,
+   regras, guias e fontes, divergências abertas, pendências) e salvar numa pasta em **Documentos** no PC do usuário
+   (pedir a conexão com a pasta via request_computer_folder). Objetivo: aliviar a janela de contexto das próximas sessões.
