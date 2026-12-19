@@ -14,7 +14,7 @@ self.CAMPANHAS = [
   { mes: 1, nome: "Janeiro", itens: [
     { cor: "Janeiro Roxo", hex: "#6b3fa0", def: "Prevenção e combate à hanseníase: busca ativa de manchas com alteração de sensibilidade, exame de contatos e tratamento com PQT-U.", tipo: "lei", base: "MS · último domingo: Dia Mundial e Nacional de Combate à Hanseníase (Lei nº 12.135/2009)", link: "#/hanseniase" },
     { cor: "Janeiro Branco", hex: "#9aa5b1", def: "Conscientização sobre a saúde mental e emocional: acolher sofrimento psíquico, reduzir estigma e organizar o cuidado na APS.", tipo: "ms", base: "Calendário da Saúde do MS" },
-    { cor: "Janeiro Verde", hex: "#2e8b57", def: "Combate ao câncer do colo do útero (citada por sociedades de oncologia).", tipo: "popular", base: "Não consta no calendário do MS, que marca o câncer do colo do útero em 26/03 e 17/11" }
+    { cor: "Janeiro Verde", hex: "#2e8b57", def: "Combate ao câncer do colo do útero (citada por sociedades de oncologia).", tipo: "popular", base: "Não consta no calendário do MS, que marca o câncer do colo do útero em 26/03 e 17/11", link: "#/colo-mama" }
   ], datas: [
     ["Último domingo", "Dia Mundial e Nacional de Combate à Hanseníase", "#/hanseniase"],
     ["29/01", "Dia Nacional da Visibilidade Trans"],
@@ -32,15 +32,15 @@ self.CAMPANHAS = [
   ] },
 
   { mes: 3, nome: "Março", itens: [
-    { cor: "Março Lilás", hex: "#a36bc8", def: "Prevenção e combate ao câncer do colo do útero: rastreamento, vacina HPV e seguimento de exames alterados.", tipo: "popular", base: "Cor não consta no MS; a data oficial é 26/03, Dia Mundial do Câncer de Colo de Útero (MS cita a Lei nº 11.664/2008)" },
+    { cor: "Março Lilás", hex: "#a36bc8", def: "Prevenção e combate ao câncer do colo do útero: rastreamento, vacina HPV e seguimento de exames alterados.", tipo: "popular", base: "Cor não consta no MS; a data oficial é 26/03, Dia Mundial do Câncer de Colo de Útero (MS cita a Lei nº 11.664/2008)", link: "#/colo-mama" },
     { cor: "Março Azul-Marinho", hex: "#1f3a68", def: "Prevenção do câncer colorretal (intestino): sinais de alerta e rastreamento.", tipo: "popular", base: "Cor não consta no MS; a data oficial é 27/03, Dia Nacional de Combate ao Câncer Colorretal" },
     { cor: "Março Amarelo", hex: "#d4a21c", def: "Conscientização sobre a endometriose: dor pélvica e cólica incapacitante não são normais.", tipo: "popular", base: "Cor não consta no MS; a data oficial é 13/03, Dia Nacional de Luta contra a Endometriose (Lei nº 14.324/2022)" }
   ], datas: [
-    ["04/03", "Dia Internacional de Conscientização sobre o HPV"],
+    ["04/03", "Dia Internacional de Conscientização sobre o HPV", "#/colo-mama/hpv-vacina"],
     ["13/03", "Dia Nacional de Luta contra a Endometriose (Lei nº 14.324/2022)"],
     ["20/03", "Dia Mundial da Saúde Bucal"],
     ["24/03", "Dia Mundial de Combate à Tuberculose (24 a 31/03: semana nacional)", "#/tuberculose"],
-    ["26/03", "Dia Mundial do Câncer de Colo de Útero"],
+    ["26/03", "Dia Mundial do Câncer de Colo de Útero", "#/colo-mama/mapa-colo"],
     ["27/03", "Dia Nacional de Combate ao Câncer Colorretal"]
   ] },
 
@@ -112,7 +112,7 @@ self.CAMPANHAS = [
   ] },
 
   { mes: 10, nome: "Outubro", itens: [
-    { cor: "Outubro Rosa", hex: "#d63f8c", def: "Conscientização sobre o câncer de mama: mamografia de rastreamento conforme a faixa etária e investigação de nódulo ou alteração.", tipo: "lei", base: "Lei nº 13.733/2018 · 19/10, Dia Mundial de Combate ao Câncer de Mama" },
+    { cor: "Outubro Rosa", hex: "#d63f8c", def: "Conscientização sobre o câncer de mama: mamografia de rastreamento conforme a faixa etária e investigação de nódulo ou alteração.", tipo: "lei", base: "Lei nº 13.733/2018 · 19/10, Dia Mundial de Combate ao Câncer de Mama", link: "#/colo-mama" },
     { cor: "Outubro Verde", hex: "#2e8b57", def: "Combate à sífilis e à sífilis congênita: testagem rápida, tratamento com penicilina benzatina e parcerias.", tipo: "lei", base: "Data oficial: 3º sábado de outubro, Dia Nacional de Combate à Sífilis e à Sífilis Congênita (Lei nº 13.430/2017); a cor verde é usada pelo movimento", link: "#/sifilis" }
   ], datas: [
     ["3º sábado", "Dia Nacional de Combate à Sífilis e à Sífilis Congênita", "#/sifilis"],

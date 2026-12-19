@@ -476,5 +476,39 @@ self.GUIAS = [
       { rotulo: "Sinais de alerta", topico: "sinais-alerta" },
       { rotulo: "Divergências", topico: "divergencias" }
     ]
+  },
+  {
+    id: "colo-mama",
+    sigla: "CM",
+    titulo: "Rastreamento: colo do útero e mama",
+    subtitulo: "Teste de DNA-HPV, citologia reflexa, mamografia por idade, BI-RADS, sinais de alerta e encaminhamento na APS: mapas de conduta rápida e calculadoras",
+    definicao: "rastreamento é fazer um exame em quem não tem sintoma para achar o câncer ou a lesão que vem antes dele, quando o tratamento é mais simples. No colo do útero, o teste de DNA-HPV procura o vírus que causa quase todos os casos; na mama, a mamografia procura tumores pequenos, antes de virarem nódulo palpável.",
+    fonte: "Ministério da Saúde · Diretrizes Brasileiras para o Rastreamento do Câncer do Colo do Útero, Partes I (2025) e II (Portaria Conjunta SAES/SCTIE nº 105/2026) · Nota Técnica nº 626/2025 (mamografia) · Protocolo de Acesso em Oncologia 2026 · INCA",
+    pdf: "https://www.gov.br/saude/pt-br/assuntos/pcdt/c/cancer-de-colo-do-utero-parte-II/@@download/file",
+    cor: "#a0428c",
+    arquivos: ["guias/colo-mama/topicos-1.js", "guias/colo-mama/topicos-2.js"],
+    fichas: [
+      { titulo: "Mapa de conduta rápida — Colo do útero (DNA-HPV) (para imprimir)", desc: "Quem rastrear, coleta, resultado do DNA-HPV, citologia reflexa, seguimento e quando parar.", arquivo: "guias/colo-mama/fichas/mapa-conduta-colo-utero.pdf", tipo: "PDF", tamanho: "164 KB", origem: "Guia + Enfermagem · Diretrizes do colo 2025/2026" },
+      { titulo: "Mapa de conduta rápida — Mama (para imprimir)", desc: "Sinais de alerta, mamografia por idade, BI-RADS e alto risco.", arquivo: "guias/colo-mama/fichas/mapa-conduta-mama.pdf", tipo: "PDF", tamanho: "148 KB", origem: "Guia + Enfermagem · NT 626/2025 e Protocolo de Acesso 2026" }
+    ],
+    links: [
+      { titulo: "Diretrizes do colo do útero — Parte II (2026)", desc: "PDF oficial (gov.br).", url: "https://www.gov.br/saude/pt-br/assuntos/pcdt/c/cancer-de-colo-do-utero-parte-II/@@download/file" },
+      { titulo: "Protocolo de Acesso em Oncologia (MS, 2026)", desc: "BI-RADS, DNA-HPV e critérios de encaminhamento.", url: "https://www.gov.br/saude/pt-br/composicao/saes/agora-tem-especialistas/publicacoes/protocolo-de-acesso-as-ofertas-de-cuidados-integrados-em-oncologia.pdf" },
+      { titulo: "INCA — Detecção precoce do câncer de mama", desc: "Atualizada em 30/09/2025.", url: "https://www.gov.br/inca/pt-br/assuntos/gestor-e-profissional-de-saude/controle-do-cancer-de-mama/acoes/deteccao-precoce" }
+    ],
+    grupos: [
+      { id: "mapas", sigla: "MR", eyebrow: "Infográficos e calculadoras", nome: "Mapas de conduta rápida" },
+      { id: "colo", sigla: "CO", eyebrow: "DNA-HPV, coleta, resultados e sintomas", nome: "Colo do útero" },
+      { id: "mama", sigla: "MA", eyebrow: "Mamografia, sinais de alerta e alto risco", nome: "Mama" },
+      { id: "fontes", sigla: "FT", eyebrow: "Divergências, documentos e links", nome: "Fontes" }
+    ],
+    atalhos: [
+      { rotulo: "Quem rastrear", topico: "calc-rastreio" },
+      { rotulo: "Resultado DNA-HPV", topico: "calc-hpv" },
+      { rotulo: "BI-RADS", topico: "calc-birads" },
+      { rotulo: "Sinais de alerta mama", topico: "mama-sinais" },
+      { rotulo: "Sangramento", topico: "colo-sintomas" },
+      { rotulo: "Divergências", topico: "divergencias" }
+    ]
   }
 ];

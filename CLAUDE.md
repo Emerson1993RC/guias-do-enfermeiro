@@ -36,7 +36,7 @@ Seguir esta ordem, um guia por vez, marcando aqui o que ficar pronto:
 1. Hipertensão e Diabetes — **pronto** (`guias/hipertensao-diabetes/`, commit 566b8fb)
 2. Pré-natal (Rede Alyne) — **pronto** (`guias/prenatal/`, v1.20.0) — juntar e ligar o que já existe para a gestante nos guias de sífilis, HIV e hepatites
    (links para os tópicos existentes, sem duplicar conteúdo); conferir a portaria vigente da Rede Alyne
-3. Rastreamento de câncer do colo do útero e de mama
+3. Rastreamento de câncer do colo do útero e de mama — **pronto** (`guias/colo-mama/`, v1.21.0)
 4. Dengue (arboviroses: notificação compulsória → preparar o prompt do Notifica APS)
 5. Tabagismo
 6. **Ao terminar a fila:** fazer um resumo compacto do projeto (só pontos importantes, sem redundância: arquitetura,

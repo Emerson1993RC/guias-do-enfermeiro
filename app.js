@@ -316,6 +316,9 @@
       case "pnig": return renderPnIg(s, id);
       case "pnpeso": return renderPnPeso(s, id);
       case "pndmg": return renderPnDmg(s, id);
+      case "ccrast": return renderCcRast(s, id);
+      case "cchpv": return renderCcHpv(s, id);
+      case "ccbirads": return renderCcBirads(s, id);
       case "hipo": return renderHipo(s, id);
       case "insulina": return renderInsulina(s, id);
       case "fichas": return renderFichasSecao(s, id);
@@ -1042,6 +1045,35 @@
       <p style="margin:10px 0 4px"><b>TOTG 75 g</b> (24–28 semanas)</p>
       <div class="campos">${hdCampo(id, "t0", "Jejum (mg/dL)", "ex.: 85")}${hdCampo(id, "t1", "1 hora", "ex.: 170")}${hdCampo(id, "t2", "2 horas", "ex.: 140")}</div>`,
       "Informe a glicemia de jejum ou o TOTG.");
+  }
+
+
+  /* ---------- Rastreamento colo do útero e mama ---------- */
+  function ccSel(id, k, rot, ops) {
+    return `<div class="campo"><label for="${id}-${k}">${rot}</label><select id="${id}-${k}" data-k="${k}">${ops.map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}</select></div>`;
+  }
+  function renderCcRast(s, id) {
+    return hdSecao(s, id, "ccrast", `
+      <div class="campos">${hdCampo(id, "idade", "Idade (anos)", "ex.: 45")}
+      ${ccSel(id, "hpv", "Último DNA-HPV", [["nunca", "Nunca fez / não sabe"], ["neg", "Negativo"], ["pos", "Positivo (em seguimento)"]])}
+      ${hdCampo(id, "anos", "Há quantos anos foi?", "ex.: 3")}</div>
+      <p style="margin:10px 0 4px"><b>Marque se houver</b></p>
+      <div class="checks">${hdCheck("colo", "Tem colo do útero")}${hdCheck("sex", "Já teve atividade sexual")}${hdCheck("hiv", "HIV/aids ou imunossupressão")}${hdCheck("nic", "Já tratou NIC 2, NIC 3 ou AIS")}${hdCheck("mamas", "Tem mamas (não fez mastectomia bilateral)")}${hdCheck("sint", "Tem sinal ou sintoma (nódulo, sangramento, colo alterado…)")}</div>`,
+      "Informe a idade.");
+  }
+  function renderCcHpv(s, id) {
+    return hdSecao(s, id, "cchpv", `
+      <div class="campos">${ccSel(id, "res", "Resultado do DNA-HPV", [["", "Selecione"], ["neg", "Não detectado"], ["1618", "HPV 16 e/ou 18 detectado"], ["outros", "Outros tipos oncogênicos (não 16/18)"], ["inv", "Inválido / inconclusivo"]])}
+      ${ccSel(id, "cit", "Citologia reflexa (se outros tipos)", [["", "Ainda sem resultado"], ["neg", "Negativa (sem atipias)"], ["alt", "Alterada (ASC-US, ASC-H, AGC, AOI, LSIL, HSIL, carcinoma, AIS)"], ["ins", "Insatisfatória"]])}
+      ${ccSel(id, "seg", "Momento", [["1", "1º teste (rotina)"], ["12", "Repetição de 12 meses"], ["24", "Repetição de 24 meses"]])}</div>
+      <div class="checks">${hdCheck("hiv", "HIV/aids ou imunossupressão")}${hdCheck("acesso", "Difícil acesso / risco de perder o seguimento")}${hdCheck("auto", "Amostra por autocoleta")}</div>`,
+      "Selecione o resultado do DNA-HPV.");
+  }
+  function renderCcBirads(s, id) {
+    return hdSecao(s, id, "ccbirads", `
+      <div class="campos">${ccSel(id, "cat", "Categoria BI-RADS®", [["", "Selecione"], ["0", "0 — incompleta"], ["1", "1 — negativo"], ["2", "2 — benigno"], ["3", "3 — provavelmente benigno"], ["4", "4 — suspeito"], ["5", "5 — altamente suspeito"], ["6", "6 — câncer comprovado"]])}
+      ${hdCampo(id, "idade", "Idade (anos)", "ex.: 56")}</div>`,
+      "Selecione a categoria do laudo.");
   }
 
   function renderHipo(s, id) {
@@ -1798,6 +1830,82 @@
         return hdOut(out, "baixo", `Jejum ${gj} &lt; 92: <b>normal</b>. Fazer <b>TOTG 75 g entre 24 e 28 semanas</b>.`);
       };
       el.addEventListener("input", upd); upd();
+    });
+
+
+    /* Rastreamento colo e mama */
+    const ccVal = (el, k) => { const i = $(`[data-k="${k}"]`, el); return i ? i.value : ""; };
+    $$('[data-ferramenta="ccrast"]', raiz).forEach((el) => {
+      const out = $("[data-saida]", el);
+      ["colo", "sex", "mamas"].forEach((k) => { const i = $(`[data-k="${k}"]`, el); if (i) i.checked = true; });
+      const upd = () => {
+        const id = hdNum(el, "idade");
+        if (!(id > 0)) return hdOut(out, "", "Informe a idade.");
+        if (hdChk(el, "sint")) return hdOut(out, "alto", "<b>Com sinal ou sintoma não é rastreamento</b>: investigar. Mama: <a href=\"#/colo-mama/mama-sinais\">critérios de encaminhamento</a>. Colo/sangramento: <a href=\"#/colo-mama/colo-sintomas\">fluxo de investigação</a>.");
+        const hpv = ccVal(el, "hpv"), anos = hdNum(el, "anos");
+        const hiv = hdChk(el, "hiv"), nic = hdChk(el, "nic");
+        const intervalo = hiv ? 3 : 5;
+        let colo;
+        if (!hdChk(el, "colo")) colo = "Sem colo do útero: <b>não rastrear</b> (exceto histerectomia por lesão precursora ou câncer: coleta vaginal por 25 anos ou mais).";
+        else if (!hdChk(el, "sex")) colo = "Sem atividade sexual: <b>não rastrear</b>.";
+        else if (hpv === "pos") colo = "Está em <b>seguimento de HPV positivo</b>: use a <a href=\"#/colo-mama/calc-hpv\">calculadora do resultado</a> e confira se a colposcopia/repetição foi feita.";
+        else if (hiv) colo = `<b>HIV/imunossupressão</b>: rastrear desde o início da vida sexual, <b>a cada 3 anos</b>, sem idade para parar. ${hpv === "neg" && anos >= 0 && anos < 3 ? `Próximo teste em <b>${fmt(3 - anos)} ano(s)</b>.` : "<b>Fazer DNA-HPV agora.</b>"}`;
+        else if (id < 25) colo = "<b>Menos de 25 anos: não rastrear.</b> Começar aos 25.";
+        else if (id > 64 || (id > 60 && hpv === "neg" && !nic)) {
+          if (nic) colo = "Tratou NIC 2/3 ou AIS: manter o rastreamento <b>até 25 anos após o tratamento</b>.";
+          else if (hpv === "nunca") colo = "Acima de 60 anos <b>sem teste prévio</b>: <b>fazer um DNA-HPV</b>; negativo → encerrar.";
+          else colo = "Último teste negativo acima de 60 anos: <b>pode encerrar</b> o rastreamento. ⚠️ O Protocolo de Acesso 2026 fala em 64 anos.";
+        } else if (hpv === "neg" && anos >= 0 && anos < intervalo) colo = `DNA-HPV negativo há ${fmt(anos)} ano(s): <b>próximo em ${fmt(intervalo - anos)} ano(s)</b>.`;
+        else colo = `<b>Fazer DNA-HPV agora</b> (25 a 64 anos, a cada ${intervalo} anos).${id >= 30 && id <= 49 && hpv === "nunca" ? " <b>Prioridade 1</b> na convocação." : ""}`;
+        let mama;
+        if (!hdChk(el, "mamas")) mama = "Sem mamas: não se aplica.";
+        else if (id < 40) mama = "Menos de 40 anos (risco padrão): <b>não rastrear</b>. Alto risco hereditário → especialista.";
+        else if (id < 50) mama = "<b>40 a 49 anos: mamografia sob demanda</b>, com decisão compartilhada (explicar benefícios e danos). Sem periodicidade fixa.";
+        else if (id <= 74) mama = "<b>Mamografia bilateral a cada 2 anos</b> (50 a 74 anos).";
+        else mama = "Acima de 74 anos: <b>decisão individual</b> (comorbidades e expectativa de vida).";
+        hdOut(out, "baixo", `<b>Colo do útero:</b> ${colo}<br><br><b>Mama:</b> ${mama}`);
+      };
+      el.addEventListener("input", upd); el.addEventListener("change", upd); upd();
+    });
+
+    $$('[data-ferramenta="cchpv"]', raiz).forEach((el) => {
+      const out = $("[data-saida]", el);
+      const upd = () => {
+        const res = ccVal(el, "res"), cit = ccVal(el, "cit"), seg = ccVal(el, "seg");
+        const hiv = hdChk(el, "hiv"), acesso = hdChk(el, "acesso"), auto = hdChk(el, "auto");
+        if (!res) return hdOut(out, "", "Selecione o resultado do DNA-HPV.");
+        if (res === "inv") return hdOut(out, "medio", "<b>Resultado inválido</b>: nova coleta pelo profissional de saúde e repetir o teste.");
+        if (res === "neg") return hdOut(out, "baixo", seg === "1" ? `<b>Não detectado</b>: rotina, <b>repetir em ${hiv ? 3 : 5} anos</b>.` : `<b>Não detectado na repetição</b>: <b>volta ao rastreamento de rotina</b> (${hiv ? 3 : 5} anos).`);
+        if (res === "1618") return hdOut(out, "alto", "<b>HPV 16/18: encaminhar para colposcopia.</b> Comunicar a mulher, explicar que não é diagnóstico de câncer e acompanhar até a consulta.");
+        if (hiv) return hdOut(out, "alto", "<b>HIV/imunossupressão com HPV de alto risco: colposcopia</b>, qualquer que seja a citologia reflexa.");
+        if (seg === "24") return hdOut(out, "alto", "<b>HPV oncogênico persistente após 24 meses: colposcopia</b>, independentemente da citologia.");
+        if (acesso && !cit) return hdOut(out, "alto", "Difícil acesso ou risco de perda de seguimento: a equipe <b>pode encaminhar direto à colposcopia</b>. Se for aguardar, a amostra segue para <b>citologia reflexa</b>.");
+        if (!cit) return hdOut(out, "medio", `<b>Outros tipos oncogênicos</b>: aguardar a <b>citologia reflexa</b> (feita na mesma amostra, sem novo pedido).${auto ? " <b>Autocoleta</b>: chamar para nova coleta pelo profissional para a citologia." : ""}`);
+        if (cit === "alt" || cit === "ins") return hdOut(out, "alto", `<b>Citologia reflexa ${cit === "ins" ? "insatisfatória" : "alterada"}: colposcopia.</b>${cit === "ins" ? " Pós-menopausa com atrofia: colposcopia com preparo de estrogênio tópico." : ""}`);
+        if (seg === "1") return hdOut(out, "medio", "<b>Citologia reflexa negativa</b>: repetir o <b>DNA-HPV em 12 meses</b> (a partir da data do resultado).");
+        return hdOut(out, "medio", "<b>12 meses: outros tipos de novo com citologia negativa</b> → repetir o DNA-HPV em <b>mais 12 meses</b>. Se continuar positivo aos 24 meses → colposcopia.");
+      };
+      el.addEventListener("input", upd); el.addEventListener("change", upd); upd();
+    });
+
+    $$('[data-ferramenta="ccbirads"]', raiz).forEach((el) => {
+      const out = $("[data-saida]", el);
+      const upd = () => {
+        const c = ccVal(el, "cat"), id = hdNum(el, "idade");
+        if (c === "") return hdOut(out, "", "Selecione a categoria do laudo.");
+        const rotina = id >= 50 && id <= 74 ? "nova mamografia em <b>2 anos</b>" : id >= 40 && id < 50 ? "rastreamento <b>sob demanda</b> (40–49)" : id > 74 ? "decisão individual acima de 74 anos" : "rotina conforme a idade";
+        const M = {
+          "0": ["medio", "<b>Incompleta</b>: complementar (incidências adicionais, ultrassonografia) e <b>reclassificar</b>."],
+          "1": ["baixo", `<b>Negativo</b>: ${rotina}.`],
+          "2": ["baixo", `<b>Benigno</b>: ${rotina}.`],
+          "3": ["medio", "<b>Provavelmente benigno</b>: controle por 3 anos — <b>mamografia em 6 meses</b> e de novo aos 12 meses (semestral no 1º ano), depois anual no 2º e 3º. Estável → volta à rotina. Eventualmente biópsia."],
+          "4": ["alto", "<b>Suspeito: biópsia.</b> Encaminhar à progressão da avaliação diagnóstica (punção/biópsia), com prioridade."],
+          "5": ["alto", "<b>Altamente suspeito: biópsia.</b> Encaminhar com prioridade à progressão da avaliação diagnóstica."],
+          "6": ["alto", "<b>Câncer comprovado</b>: seguir o tratamento oncológico; a UBS acompanha e coordena o cuidado."]
+        };
+        hdOut(out, M[c][0], M[c][1]);
+      };
+      el.addEventListener("input", upd); el.addEventListener("change", upd); upd();
     });
 
     $$('[data-ferramenta="ecn"]', raiz).forEach((el) => {
