@@ -139,14 +139,14 @@
       "Cobrir feridas; limpar respingos de sangue com solução clorada",
       "Preservativo nas relações se a parceria não for imune (hepatite B) e como prevenção combinada (hepatite C, HIV, IST)",
       "Não doar sangue, esperma ou órgãos fora dos critérios",
-      "Evitar álcool e medicamentos hepatotóxicos (inclusive chás e suplementos sem orientação); controlar peso, diabetes e colesterol",
+      "Evitar álcool e medicamentos hepatotóxicos; controlar peso, diabetes e colesterol",
       "Hepatite C: a cura <b>não dá imunidade</b> — pode se infectar de novo",
       "Hepatite B: tratamento costuma ser longo; não parar o antiviral por conta própria"] },
     { t: "lista", titulo: "Contatos", itens: [
       "Hepatite B: parcerias sexuais, domicílio e parentes de 1º grau → TR HBsAg + caderneta; suscetível → vacinar",
       "Hepatite C: domicílio (objetos com sangue) e parcerias estáveis → TR de HCV, HBV e HIV; atualizar vacinas",
       "Registrar os contatos no campo 41 da ficha do Sinan"] },
-    { t: "box", v: "info", titulo: "Sem discriminação", html: "Hepatite não é motivo para afastar a criança da creche ou da escola, nem o adulto do trabalho comum. Beijo, abraço, talheres e copos não transmitem as hepatites B e C." }
+    { t: "box", v: "info", titulo: "Sem discriminação", html: "A criança com hepatite B não pode ser excluída da creche, da escola ou de esportes, nem isolada. A hepatite B não passa por beijo nem por compartilhar talheres e utensílios de comer." }
   ]
 },
 {

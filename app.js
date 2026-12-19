@@ -319,7 +319,7 @@
   function renderFluxo(s, id) {
     return `
       <section class="card bloco" id="${id}">
-        <h2>${s.titulo}</h2>
+        ${s.titulo ? `<h2>${s.titulo}</h2>` : ""}
         <div class="fluxo">
           ${s.passos.map((p, k) => {
             const ramos = [];
@@ -345,7 +345,7 @@
     const lado = (l) => `<div class="ramo ${l.tipo}"><b>${l.rotulo}</b><ul>${l.passos.map((x) => `<li>${x}</li>`).join("")}</ul></div>`;
     return `
       <section class="card bloco" id="${id}">
-        <h2>${s.titulo}</h2>
+        ${s.titulo ? `<h2>${s.titulo}</h2>` : ""}
         <div class="ramos">${lado(s.a)}${lado(s.b)}</div>
         ${s.nota ? `<p class="nota">${s.nota}</p>` : ""}
       </section>`;
@@ -355,7 +355,7 @@
   function renderDecisao(s, id) {
     return `
       <section class="card bloco" id="${id}">
-        <h2>${s.titulo}</h2>
+        ${s.titulo ? `<h2>${s.titulo}</h2>` : ""}
         <div class="ferramenta" data-ferramenta="decisao">
           <p class="muted" style="margin-top:0">Marque o que o paciente apresenta:</p>
           ${s.criterios.map((c) => `
@@ -377,7 +377,7 @@
   function renderCentor(s, id) {
     return `
       <section class="card bloco" id="${id}">
-        <h2>${s.titulo}</h2>
+        ${s.titulo ? `<h2>${s.titulo}</h2>` : ""}
         <p class="muted">Definir a conduta com base nos Critérios de Centor Modificado.</p>
         <div class="ferramenta" data-ferramenta="centor">
           <div class="checks">
@@ -407,7 +407,7 @@
     const sirs = ["Febre (Tax > 37,5°C) ou hipotermia (temperatura central < 35°C)", "Taquicardia (FC > 90bpm)", "Taquipneia (FR > 20 irpm)", "Leucocitose (> 12.000/mm³) ou leucopenia (< 4.000/mm³)"];
     return `
       <section class="card bloco" id="${id}">
-        <h2>${s.titulo}</h2>
+        ${s.titulo ? `<h2>${s.titulo}</h2>` : ""}
         <div class="ferramenta" data-ferramenta="sepse">
           <div class="colunas-2">
             <div><h3 style="margin:0 0 6px">Paciente apresenta UMA disfunção orgânica?</h3>
@@ -441,7 +441,7 @@
   function renderCalcPed(s, id) {
     return `
       <section class="card bloco" id="${id}">
-        <h2>${s.titulo}</h2>
+        ${s.titulo ? `<h2>${s.titulo}</h2>` : ""}
         <div class="ferramenta" data-ferramenta="ped">
           <div class="campos">
             <div class="campo"><label for="${id}-peso">Peso (kg)</label><input id="${id}-peso" type="number" min="1" max="150" step="0.1" inputmode="decimal" placeholder="ex.: 18"></div>
@@ -458,7 +458,7 @@
   function renderCcr(s, id) {
     return `
       <section class="card bloco" id="${id}">
-        <h2>${s.titulo}</h2>
+        ${s.titulo ? `<h2>${s.titulo}</h2>` : ""}
         <div class="ferramenta" data-ferramenta="ccr">
           <div class="campos">
             <div class="campo"><label for="${id}-idade">Idade (anos)</label><input id="${id}-idade" type="number" min="18" max="120" inputmode="numeric"></div>
@@ -476,7 +476,7 @@
   function renderPqtu(s, id) {
     return `
       <section class="card bloco" id="${id}">
-        <h2>${s.titulo}</h2>
+        ${s.titulo ? `<h2>${s.titulo}</h2>` : ""}
         <div class="ferramenta" data-ferramenta="pqtu">
           <div class="campos">
             <div class="campo"><label for="${id}-peso">Peso (kg)</label><input id="${id}-peso" type="number" min="1" max="250" step="0.1" inputmode="decimal" placeholder="ex.: 22"></div>
@@ -491,7 +491,7 @@
   function renderDesmame(s, id) {
     return `
       <section class="card bloco" id="${id}">
-        <h2>${s.titulo}</h2>
+        ${s.titulo ? `<h2>${s.titulo}</h2>` : ""}
         <div class="ferramenta" data-ferramenta="desmame">
           <div class="campos">
             <div class="campo"><label for="${id}-peso">Peso (kg)</label><input id="${id}-peso" type="number" min="5" max="250" step="0.1" inputmode="decimal" placeholder="ex.: 60"></div>
@@ -509,7 +509,7 @@
     let n = 0;
     return `
       <section class="card bloco" id="${id}">
-        <h2>${s.titulo}</h2>
+        ${s.titulo ? `<h2>${s.titulo}</h2>` : ""}
         <div class="ferramenta" data-ferramenta="gif">
           <div class="campos">
             ${GIF_PARTES.flat().map((parte) => { const k = n++; return `<div class="campo"><label for="${id}-g${k}">${parte}</label><select id="${id}-g${k}"><option value="0">Grau 0</option><option value="1">Grau 1</option><option value="2">Grau 2</option></select></div>`; }).join("")}
@@ -558,7 +558,7 @@
     if (!lista.length) return "";
     return `
       <section class="card bloco" id="${id}">
-        <h2>${s.titulo}</h2>
+        <h2>${s.titulo || (s.so ? "Para baixar e imprimir" : "Fichas e documentos para baixar")}</h2>
         ${s.so ? "" : blocoPreencher(g)}
         <div class="fichas">${lista.map((f) => cartaoFicha(f)).join("")}</div>
         <p class="nota">Ficam salvas no celular para uso offline. No celular: “Baixar” guarda o arquivo; “Abrir” mostra o PDF para imprimir ou compartilhar.</p>
@@ -597,7 +597,7 @@
   function renderChecklist(s, id) {
     return `
       <section class="card bloco" id="${id}">
-        <h2>${s.titulo}</h2>
+        ${s.titulo ? `<h2>${s.titulo}</h2>` : ""}
         <div class="ferramenta" data-ferramenta="checklist">
           <div class="checks">
             ${s.itens.map(([t, q]) => `<label class="check"><input type="checkbox"><span><b>${t}</b><br><small>${q}</small></span></label>`).join("")}
@@ -611,7 +611,7 @@
     let n = 0;
     return `
       <section class="card bloco" id="${id}">
-        <h2>${s.titulo}</h2>
+        ${s.titulo ? `<h2>${s.titulo}</h2>` : ""}
         <div class="ferramenta" data-ferramenta="escore" data-faixas="${esc(JSON.stringify(s.faixas))}">
           ${s.dimensoes.map((d) => `
             <h3 style="margin:12px 0 6px">${d.nome}</h3>
@@ -629,7 +629,7 @@
     const ramoM = (r) => `<div class="ramo ${r.tipo}"><b>${r.rotulo}</b>${r.html}</div>`;
     return `
       <section class="card bloco mapa-sec" id="${id}">
-        <h2>${s.titulo}</h2>
+        ${s.titulo ? `<h2>${s.titulo}</h2>` : ""}
         ${s.intro ? `<p class="muted">${s.intro}</p>` : ""}
         <ol class="mapa">
           ${s.etapas.map((e, k) => `
@@ -650,7 +650,7 @@
   function renderLinha(s, id) {
     return `
       <section class="card bloco" id="${id}">
-        <h2>${s.titulo}</h2>
+        ${s.titulo ? `<h2>${s.titulo}</h2>` : ""}
         ${s.intro ? `<p class="muted">${s.intro}</p>` : ""}
         <ol class="linha">
           ${s.marcos.map((m) => `<li class="${m.destaque ? "destaque" : ""}"><b>${m.quando}</b><span>${m.oque}</span></li>`).join("")}
@@ -664,7 +664,7 @@
     const sel = (k, rot, def) => `<div class="campo"><label for="${id}-${k}">${rot}</label><select id="${id}-${k}" data-k="${k}">${TITULOS.map((t, i) => `<option value="${i - 1}" ${t === def ? "selected" : ""}>${t === "NR" ? "Não reagente" : t === "1:1" ? "1:1 (amostra pura)" : t}</option>`).join("")}</select></div>`;
     return `
       <section class="card bloco" id="${id}">
-        <h2>${s.titulo}</h2>
+        ${s.titulo ? `<h2>${s.titulo}</h2>` : ""}
         <div class="ferramenta" data-ferramenta="titulos">
           <div class="radios" role="radiogroup" aria-label="Situação">
             <label><input type="radio" name="${id}-modo" value="mon" checked>Monitoramento pós-tratamento</label>
@@ -695,7 +695,7 @@
     const sel = (k, rot, ops) => `<div class="campo"><label for="${id}-${k}">${rot}</label><select id="${id}-${k}" data-k="${k}">${ops.map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}</select></div>`;
     return `
       <section class="card bloco" id="${id}">
-        <h2>${s.titulo}</h2>
+        ${s.titulo ? `<h2>${s.titulo}</h2>` : ""}
         <div class="ferramenta" data-ferramenta="raivaconduta">
           <div class="campos" style="grid-template-columns:1fr">
             ${sel("an", "Animal agressor", [["caoobs", "Cão ou gato observável, sem sinais de raiva"], ["caonao", "Cão ou gato NÃO observável, com sinais, morto ou desaparecido"], ["prod", "Mamífero de produção (bovino, equino, caprino, ovino, suíno, búfalo)"], ["silv", "Mamífero silvestre (macaco, sagui, raposa, quati, capivara…), mesmo domiciliado"], ["morc", "Morcego"], ["roed", "Rato, camundongo, hamster, porquinho-da-índia ou coelho"]])}
@@ -712,7 +712,7 @@
   function renderRaivaSoro(s, id) {
     return `
       <section class="card bloco" id="${id}">
-        <h2>${s.titulo}</h2>
+        ${s.titulo ? `<h2>${s.titulo}</h2>` : ""}
         <div class="ferramenta" data-ferramenta="raivasoro">
           <div class="campos">
             <div class="campo"><label for="${id}-peso">Peso (kg)</label><input id="${id}-peso" data-k="peso" type="number" min="1" max="250" step="0.1" inputmode="decimal" placeholder="ex.: 70"></div>
@@ -741,7 +741,7 @@
     ];
     return `
       <section class="card bloco" id="${id}">
-        <h2>${s.titulo}</h2>
+        ${s.titulo ? `<h2>${s.titulo}</h2>` : ""}
         <div class="ferramenta" data-ferramenta="hivrn">
           <p style="margin:0 0 6px"><b>1. Marque tudo o que se aplica à mãe</b> (nenhum item = baixo risco)</p>
           <div class="checks">
@@ -761,7 +761,7 @@
   function renderHivAzt(s, id) {
     return `
       <section class="card bloco" id="${id}">
-        <h2>${s.titulo}</h2>
+        ${s.titulo ? `<h2>${s.titulo}</h2>` : ""}
         <div class="ferramenta" data-ferramenta="hivazt">
           <div class="campos">
             <div class="campo"><label for="${id}-peso">Peso da parturiente (kg)</label><input id="${id}-peso" data-k="peso" type="number" min="30" max="200" step="0.1" inputmode="decimal" placeholder="ex.: 70"></div>
@@ -775,7 +775,7 @@
   function renderTbDose(s, id) {
     return `
       <section class="card bloco" id="${id}">
-        <h2>${s.titulo}</h2>
+        ${s.titulo ? `<h2>${s.titulo}</h2>` : ""}
         <div class="ferramenta" data-ferramenta="tbdose">
           <div class="campos">
             <div class="campo"><label for="${id}-idade">Idade</label><select id="${id}-idade" data-k="idade"><option value="adulto">10 anos ou mais</option><option value="crianca">Menos de 10 anos</option></select></div>
@@ -798,7 +798,7 @@
     ];
     return `
       <section class="card bloco" id="${id}">
-        <h2>${s.titulo}</h2>
+        ${s.titulo ? `<h2>${s.titulo}</h2>` : ""}
         <div class="ferramenta" data-ferramenta="tbescore">
           ${g.map(([k, t, ops]) => `<p style="margin:10px 0 4px"><b>${t}</b></p><div class="checks">${ops.map(([v, l]) => `<label class="check"><input type="radio" name="${id}-${k}" data-g="${k}" value="${v}"><span>${l}</span></label>`).join("")}</div>`).join("")}
           <div class="resultado" data-saida>Marque uma opção em cada critério.</div>
@@ -810,7 +810,7 @@
   function renderTb3hp(s, id) {
     return `
       <section class="card bloco" id="${id}">
-        <h2>${s.titulo}</h2>
+        ${s.titulo ? `<h2>${s.titulo}</h2>` : ""}
         <div class="ferramenta" data-ferramenta="tb3hp">
           <div class="campos">
             <div class="campo"><label for="${id}-idade">Idade (anos)</label><input id="${id}-idade" data-k="idade" type="number" min="0" max="120" step="1" inputmode="numeric" placeholder="ex.: 34"></div>
@@ -828,7 +828,7 @@
     const campo = (k, rot, ph) => `<div class="campo"><label for="${id}-${k}">${rot}</label><input id="${id}-${k}" data-k="${k}" type="number" min="0" step="any" inputmode="decimal" placeholder="${ph}"></div>`;
     return `
       <section class="card bloco" id="${id}">
-        <h2>${s.titulo}</h2>
+        ${s.titulo ? `<h2>${s.titulo}</h2>` : ""}
         <div class="ferramenta" data-ferramenta="hepapri">
           <div class="campos">
             ${campo("ast", "AST/TGO (U/L)", "ex.: 48")}
@@ -854,7 +854,7 @@
     ];
     return `
       <section class="card bloco" id="${id}">
-        <h2>${s.titulo}</h2>
+        ${s.titulo ? `<h2>${s.titulo}</h2>` : ""}
         <div class="ferramenta" data-ferramenta="hepchild">
           ${g.map(([k, t, ops]) => `<p style="margin:10px 0 4px"><b>${t}</b></p><div class="checks">${ops.map(([v, l]) => `<label class="check"><input type="radio" name="${id}-${k}" data-g="${k}" value="${v}"><span>${l}</span></label>`).join("")}</div>`).join("")}
           <div class="resultado" data-saida>Marque uma opção em cada critério.</div>
@@ -867,7 +867,7 @@
     const r = (k, v, l) => `<label class="check"><input type="radio" name="${id}-${k}" data-g="${k}" value="${v}"><span>${l}</span></label>`;
     return `
       <section class="card bloco" id="${id}">
-        <h2>${s.titulo}</h2>
+        ${s.titulo ? `<h2>${s.titulo}</h2>` : ""}
         <div class="ferramenta" data-ferramenta="hepint">
           <div class="campos">
             <div class="campo"><label for="${id}-dias">Dias seguidos sem tomar</label><input id="${id}-dias" data-k="dias" type="number" min="1" max="400" step="1" inputmode="numeric" placeholder="ex.: 10"></div>
@@ -884,7 +884,7 @@
     const r = (v, l) => `<label class="check"><input type="radio" name="${id}-mae" data-g="mae" value="${v}"><span>${l}</span></label>`;
     return `
       <section class="card bloco" id="${id}">
-        <h2>${s.titulo}</h2>
+        ${s.titulo ? `<h2>${s.titulo}</h2>` : ""}
         <div class="ferramenta" data-ferramenta="hepnasc">
           <div class="campos">
             <div class="campo"><label for="${id}-data">Data do nascimento</label><input id="${id}-data" data-k="data" type="date"></div>
@@ -902,7 +902,7 @@
   function renderHipo(s, id) {
     return `
       <section class="card bloco" id="${id}">
-        <h2>${s.titulo}</h2>
+        ${s.titulo ? `<h2>${s.titulo}</h2>` : ""}
         <div class="ferramenta" data-ferramenta="hipo">
           <div class="campos">
             <div class="campo"><label for="${id}-peso">Peso da criança (kg)</label><input id="${id}-peso" type="number" min="1" max="80" step="0.1" inputmode="decimal" placeholder="ex.: 20"></div>
@@ -917,7 +917,7 @@
     const campo = (k, rot, ph, extra = "") => `<div class="campo"><label for="${id}-${k}">${rot}</label><input id="${id}-${k}" data-k="${k}" type="number" min="0" step="0.1" inputmode="decimal" placeholder="${ph}" ${extra}></div>`;
     return `
       <section class="card bloco" id="${id}">
-        <h2>${s.titulo}</h2>
+        ${s.titulo ? `<h2>${s.titulo}</h2>` : ""}
         <div class="ferramenta" data-ferramenta="insulina">
           <h3 style="margin:0 0 6px">1. Início de NPH no DM2 (antes de dormir)</h3>
           <div class="campos">${campo("peso", "Peso (kg)", "ex.: 80")}</div>
@@ -1422,7 +1422,7 @@
         if (d <= 7) { cls = "baixo"; html = `<span class="grande">Até 7 dias: retomar e completar</span><br>Retomar já e completar o tempo previsto (12 ou 24 semanas). Não precisa de carga viral.`; }
         else if (m.value === "nao") { cls = "medio"; html = `<span class="grande">Mais de 7 dias, antes de 1 mês</span><br>Retomar o medicamento e colher <b>HCV-RNA imediatamente</b>.<br>• <b>Não detectável</b> → completar o tempo previsto (12 ou 24 semanas).<br>• <b>Detectável ou sem exame</b> → completar o tempo restante <b>+ 4 semanas</b>.`; }
         else if (d <= 20) { cls = "medio"; html = `<span class="grande">8 a 20 dias, depois de 1 mês</span><br>Retomar e colher <b>HCV-RNA no reinício</b>.<br>• <b>Não detectável</b> → completar o tempo previsto.<br>• <b>Detectável ou sem exame</b> → <b>interromper</b>: tratar como falha e encaminhar para <b>retratamento</b>.`; }
-        else { cls = "alto"; html = `<span class="grande">21 dias ou mais, depois de 1 mês</span><br><b>Não reiniciar por conta própria</b>: colher <b>HCV-RNA a partir de 12 semanas após a suspensão</b> (avaliação de RVS).<br>• <b>Não detectável</b> → RVS confirmada, não precisa retomar.<br>• <b>Detectável ou sem exame</b> → falha terapêutica → <b>retratamento</b>.`; }
+        else { cls = "alto"; html = `<span class="grande">21 dias ou mais, depois de 1 mês</span><br><b>Não retomar o tratamento</b>; colher <b>HCV-RNA a partir de 12 semanas após a suspensão</b> (avaliação de RVS).<br>• <b>Não detectável</b> → RVS confirmada, não precisa retomar.<br>• <b>Detectável ou sem exame</b> → falha terapêutica → <b>retratamento</b>.`; }
         out.className = "resultado " + cls; out.innerHTML = html;
       };
       el.addEventListener("input", upd); el.addEventListener("change", upd); upd();

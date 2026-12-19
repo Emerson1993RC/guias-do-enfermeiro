@@ -98,9 +98,9 @@
   resumo: "Confirmar RNA, estadiar com APRI, testar coinfecções, revisar interações, planejar contracepção. O enfermeiro testa, solicita exames, calcula APRI/FIB-4 e acompanha; a prescrição dos DAA é do médico.",
   secoes: [
     { t: "tabela", titulo: "Quem faz o quê (Quadro 6)", head: ["Atividade", "Médico", "Enfermeiro", "Farmacêutico"], rows: [
-      ["Educação em saúde, busca ativa, teste rápido (paciente e contatos)", "✓", "✓", "✓"],
-      ["Solicitar exames (HCV-RNA, bioquímica, sorologias, hemograma, imagem)", "✓", "✓", "Bioquímica e hemograma (acompanhamento)"],
-      ["Coleta venosa", "—", "✓", "✓ se habilitado em análises clínicas"],
+      ["Educação em saúde, busca ativa, teste rápido (paciente e contatos)", "✓", "✓", "✓ (coleta para TR quando capacitado)"],
+      ["Solicitar exames (HCV-RNA, bioquímica, sorologias, hemograma, imagem)", "✓", "✓ exames previstos em notas técnicas complementares", "Bioquímica e hemograma (acompanhamento farmacoterapêutico)"],
+      ["Coleta venosa", "✓ quando ato diagnóstico", "✓", "✓ se habilitado em análises clínicas"],
       ["Calcular e registrar APRI/FIB-4", "✓ (interpretação clínica)", "✓ conforme notas técnicas complementares", "✓ (acompanhamento)"],
       ["Classificar a fibrose e decidir o tratamento", "✓ privativo", "Apoio (registro, encaminhamento)", "Apoio (elegibilidade para dispensação)"],
       ["Prescrever o antiviral", "✓ privativo", "—", "—"],
@@ -191,7 +191,7 @@
     { t: "tabela", titulo: "Medicamentos", head: ["Fármaco", "Dose", "Observações"], rows: [
       ["Tenofovir desoproxila (TDF)", "300 mg 1×/dia, com ou sem alimento", "<b>Preferencial</b>, inclusive na gestação. Ajustar se ClCr &lt; 50"],
       ["Entecavir (ETV)", "0,5 mg 1×/dia em jejum (1 mg na cirrose descompensada)", "1ª escolha na cirrose. <b>Contraindicado na gestação e amamentação</b>; não usar após lamivudina ou PrEP com TDF/FTC"],
-      ["Tenofovir alafenamida (TAF)", "25 mg 1×/dia com alimento", "Alternativa quando TDF e ETV não forem possíveis; não recomendado na gestação/amamentação"],
+      ["Tenofovir alafenamida (TAF)", "25 mg 1×/dia com alimento", "Alternativa quando TDF e ETV não forem possíveis. Não recomendado na gestação, na amamentação, na cirrose descompensada (Child B/C), com ClCr &lt; 15 fora de hemodiálise e em menores de 18 anos"],
       ["Alfapeginterferona 2a", "180 mcg injetável", "Situações selecionadas, na referência"]
     ] },
     { t: "box", v: "info", titulo: "Crianças e adolescentes (&lt; 18 anos)", html: "Tratar sem biópsia se HBV-DNA ≥ 2.000 UI/mL e ALT ≥ 1,3× o limite do laboratório por ≥ 6 meses (2 dosagens de cada, com 6 meses entre a primeira e a última). ALT entre 1 e 1,3× → biópsia. Acompanhamento em serviço de referência." },
