@@ -2,7 +2,9 @@
 
 - Responder em português. Nunca usar a palavra "curso": o conteúdo é apresentado como guia de protocolos.
 - Basear tudo em documentos oficiais e atuais do Ministério da Saúde; sinalizar divergências entre fontes nos tópicos, nunca resolvê-las em silêncio.
-- A cada mudança de conteúdo, subir `VERSAO` em `sw.js`.
+- A cada mudança de conteúdo, subir `VERSAO` em `sw.js`. Antes de publicar, testar com o service worker LIGADO (Playwright sem
+  `serviceWorkers: "block"`) que ele chega a "activated": um arquivo inexistente ou repetido no pré-cache impede a atualização
+  em todos os aparelhos.
 - Todo guia tem uma **definição breve do tema** no campo `definicao` de `guias/registro.js` (aparece em “O que é” no topo
   do guia). Vale para todo guia novo; manter de 2 a 3 frases, em linguagem simples e conforme o documento oficial.
 - **Lembrete mensal de campanhas:** `guias/campanhas.js` lista, mês a mês, as cores/campanhas com definição breve,

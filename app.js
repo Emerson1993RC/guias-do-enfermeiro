@@ -2076,13 +2076,22 @@
       reg.addEventListener("updatefound", () => {
         const nw = reg.installing;
         nw && nw.addEventListener("statechange", () => {
-          if (nw.state === "installed" && navigator.serviceWorker.controller) {
-            $("#rodape-versao").innerHTML = 'Nova versão disponível — <a href="#" id="recarregar">atualizar agora</a>.';
-            $("#recarregar").addEventListener("click", (e) => { e.preventDefault(); location.reload(); });
-          }
+          if (nw.state === "installed" && navigator.serviceWorker.controller) avisarAtualizacao();
         });
       });
+      // app instalado que fica aberto em segundo plano: procurar versão nova ao voltar para ele
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
     }).catch(() => {});
+    function avisarAtualizacao() {
+      $("#rodape-versao").innerHTML = 'Nova versão disponível — <a href="#" data-recarregar>atualizar agora</a>.';
+      if (!$("#aviso-atualizacao")) {
+        const d = document.createElement("div");
+        d.id = "aviso-atualizacao"; d.setAttribute("role", "status");
+        d.innerHTML = '<span>🔄 Nova versão do Guia + Enfermagem disponível.</span><button class="btn primario" data-recarregar>Atualizar agora</button>';
+        document.body.appendChild(d);
+      }
+      $$("[data-recarregar]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); location.reload(); }));
+    }
     navigator.serviceWorker.addEventListener("message", (e) => {
       if (e.data && e.data.versao) $("#rodape-versao").textContent = "Versão " + e.data.versao + " · disponível offline";
     });
