@@ -313,6 +313,9 @@
       case "glicdiag": return renderGlicDiag(s, id);
       case "pedrisco": return renderPeRisco(s, id);
       case "ecn": return renderEcn(s, id);
+      case "pnig": return renderPnIg(s, id);
+      case "pnpeso": return renderPnPeso(s, id);
+      case "pndmg": return renderPnDmg(s, id);
       case "hipo": return renderHipo(s, id);
       case "insulina": return renderInsulina(s, id);
       case "fichas": return renderFichasSecao(s, id);
@@ -1015,6 +1018,32 @@
       "Escore 0 de 10 — neuropatia ausente.");
   }
 
+
+  /* ---------- Pré-natal: IG/DPP, ganho de peso, diabetes gestacional ---------- */
+  function pnData(id, k, rot) {
+    return `<div class="campo"><label for="${id}-${k}">${rot}</label><input id="${id}-${k}" data-k="${k}" type="date"></div>`;
+  }
+  function renderPnIg(s, id) {
+    return hdSecao(s, id, "pnig", `
+      <div class="campos">${pnData(id, "hoje", "Data da consulta")}${pnData(id, "dum", "DUM (1º dia da última menstruação)")}</div>
+      <p style="margin:10px 0 4px"><b>Ou pela ultrassonografia</b> (de preferência a mais precoce)</p>
+      <div class="campos">${pnData(id, "usg", "Data do exame")}${hdCampo(id, "usem", "IG no exame — semanas", "ex.: 9")}${hdCampo(id, "udia", "e dias", "ex.: 3")}</div>`,
+      "Informe a DUM ou a data e a IG da ultrassonografia.");
+  }
+  function renderPnPeso(s, id) {
+    return hdSecao(s, id, "pnpeso", `
+      <div class="campos">${hdCampo(id, "alt", "Altura (cm)", "ex.: 160")}${hdCampo(id, "pre", "Peso antes da gestação (kg)", "ex.: 62")}${hdCampo(id, "atual", "Peso hoje (kg)", "ex.: 68")}${hdCampo(id, "ig", "IG hoje (semanas)", "ex.: 24")}</div>`,
+      "Informe altura e peso pré-gestacional.");
+  }
+  function renderPnDmg(s, id) {
+    return hdSecao(s, id, "pndmg", `
+      <p style="margin:0 0 4px"><b>Glicemia de jejum</b> (1ª consulta, antes de 20 semanas)</p>
+      <div class="campos">${hdCampo(id, "gj", "Jejum (mg/dL)", "ex.: 88")}</div>
+      <p style="margin:10px 0 4px"><b>TOTG 75 g</b> (24–28 semanas)</p>
+      <div class="campos">${hdCampo(id, "t0", "Jejum (mg/dL)", "ex.: 85")}${hdCampo(id, "t1", "1 hora", "ex.: 170")}${hdCampo(id, "t2", "2 horas", "ex.: 140")}</div>`,
+      "Informe a glicemia de jejum ou o TOTG.");
+  }
+
   function renderHipo(s, id) {
     return `
       <section class="card bloco" id="${id}">
@@ -1678,6 +1707,97 @@
         hdOut(out, cls, `<span class="grande">Categoria ${cat} — risco ${risco.toLowerCase()}</span><br>Reavaliar os pés <b>${freq}</b>. Orientar autocuidado diário (inspeção, secar entre os dedos, unhas retas, nunca andar descalço).${extra}`);
       };
       el.addEventListener("change", upd); upd();
+    });
+
+
+    /* Pré-natal */
+    const pnDia = (el, k) => { const i = $(`[data-k="${k}"]`, el); if (!i || !i.value) return null; const [a, m, d] = i.value.split("-").map(Number); return Date.UTC(a, m - 1, d); };
+    const pnFmtData = (t) => { const d = new Date(t); return `${String(d.getUTCDate()).padStart(2, "0")}/${String(d.getUTCMonth() + 1).padStart(2, "0")}/${d.getUTCFullYear()}`; };
+    const pnIg = (dias) => `${Math.floor(dias / 7)} semanas e ${dias % 7} dia${dias % 7 === 1 ? "" : "s"}`;
+    const DIA = 86400000;
+    $$('[data-ferramenta="pnig"]', raiz).forEach((el) => {
+      const out = $("[data-saida]", el);
+      const hj = $('[data-k="hoje"]', el);
+      if (hj && !hj.value) { const d = new Date(); hj.value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+      const upd = () => {
+        const hoje = pnDia(el, "hoje"), dum = pnDia(el, "dum"), usg = pnDia(el, "usg");
+        const us = hdNum(el, "usem"), ud = hdNum(el, "udia") || 0;
+        if (!hoje) return hdOut(out, "", "Informe a data da consulta.");
+        const est = [];
+        if (dum) est.push({ fonte: "DUM", inicio: dum });
+        if (usg && us >= 0 && !isNaN(us)) est.push({ fonte: "USG", inicio: usg - (Math.round(us) * 7 + Math.round(ud)) * DIA });
+        if (!est.length) return hdOut(out, "", "Informe a DUM ou a data e a IG da ultrassonografia.");
+        const base = est.find((e) => e.fonte === "USG") || est[0];
+        const dias = Math.round((hoje - base.inicio) / DIA);
+        if (dias < 0) return hdOut(out, "medio", "A data informada fica depois da consulta. Confira as datas.");
+        if (dias > 45 * 7) return hdOut(out, "medio", "IG acima de 45 semanas: confira as datas.");
+        const sem = Math.floor(dias / 7);
+        const dpp = base.inicio + 280 * DIA;
+        const tri = sem < 14 ? "1º trimestre" : sem < 28 ? "2º trimestre" : "3º trimestre";
+        const freq = sem < 28 ? "mensal" : sem < 36 ? "quinzenal (a cada 15 dias)" : "semanal";
+        const fazer = [];
+        if (sem < 12) fazer.push("Captação dentro do prazo (até 12 semanas): exames e testes rápidos da 1ª consulta, USG idealmente entre 7 e 12 semanas.");
+        else if (sem < 14) fazer.push("1º trimestre: garantir todos os exames e testes rápidos da 1ª consulta; USG se ainda não fez.");
+        if (sem >= 12 && sem < 20) fazer.push("Se tiver risco de pré-eclâmpsia: <b>AAS de preferência antes de 16 semanas</b> (prescrição médica).");
+        if (sem >= 20) fazer.push("<b>dTpa</b> (a partir de 20 semanas, em toda gestação).");
+        if (sem >= 24 && sem < 29) fazer.push("<b>TOTG 75 g</b> (24–28 semanas), se o jejum inicial foi &lt; 92.");
+        if (sem >= 28) fazer.push("<b>VSR</b> (dose única a partir de 28 semanas) e <b>exames do 3º trimestre</b> (hemograma, jejum, sífilis, HIV, toxo se suscetível, urina e urocultura).");
+        if (sem >= 41) fazer.push("<b>41 semanas ou mais: encaminhar à maternidade de referência</b> para avaliação.");
+        let difer = "";
+        if (est.length === 2) {
+          const dd = Math.round(Math.abs(est[0].inicio - est[1].inicio) / DIA);
+          difer = `<br><small>DUM × USG: diferença de ${dd} dia${dd === 1 ? "" : "s"}. O cálculo usa a USG.${dd > 7 ? " ⚠️ Diferença grande — confira a DUM e discuta com a equipe qual data adotar." : ""}</small>`;
+        }
+        hdOut(out, sem >= 41 ? "alto" : sem >= 36 ? "medio" : "baixo",
+          `<span class="grande">IG ${pnIg(dias)}</span> (${tri}, por ${base.fonte})<br>DPP: <b>${pnFmtData(dpp)}</b> (Naegele: início + 280 dias)<br>Consultas agora: <b>${freq}</b>.${difer}` +
+          (fazer.length ? `<ul style="margin:8px 0 0 18px">${fazer.map((f) => `<li>${f}</li>`).join("")}</ul>` : ""));
+      };
+      el.addEventListener("input", upd); el.addEventListener("change", upd); upd();
+    });
+
+    $$('[data-ferramenta="pnpeso"]', raiz).forEach((el) => {
+      const out = $("[data-saida]", el);
+      const upd = () => {
+        const alt = hdNum(el, "alt"), pre = hdNum(el, "pre"), atual = hdNum(el, "atual"), ig = hdNum(el, "ig");
+        if (!(alt > 0 && pre > 0)) return hdOut(out, "", "Informe altura e peso pré-gestacional.");
+        const m = alt > 3 ? alt / 100 : alt;
+        const imc = pre / (m * m);
+        const faixas = [[18.5, "Baixo peso", 9.7, 12.2, 242], [25, "Eutrofia", 8, 12, 200], [30, "Sobrepeso", 7, 9, 175], [Infinity, "Obesidade", 5, 7.2, 125]];
+        const [, cl, mn, mx, sem] = faixas.find((f) => imc < f[0]);
+        let txt = `<span class="grande">IMC pré-gestacional ${fmt(imc)}</span> — <b>${cl}</b><br>Ganho total recomendado até 40 semanas: <b>${fmt(mn)} a ${fmt(mx)} kg</b>.`;
+        let cls = "baixo";
+        if (atual > 0) {
+          const g = atual - pre;
+          txt += `<br>Ganho até hoje: <b>${g >= 0 ? "+" : ""}${fmt(g)} kg</b>${ig > 0 ? ` com ${fmt(ig)} semanas` : ""}.`;
+          if (g > mx) { cls = "alto"; txt += ` Já passou do máximo da faixa. <b>Não orientar perda de peso</b>: manter ganho mínimo de cerca de <b>${sem} g por semana</b> até o parto, com apoio de nutrição.`; }
+          else if (g < 0 && ig >= 14) { cls = "medio"; txt += " Perda de peso no 2º/3º trimestre: investigar (alimentação, vômitos, doença, insegurança alimentar)."; }
+          txt += "<br><small>Marque o ganho no gráfico da Caderneta da Gestante para a faixa de IMC, conferindo semana a semana.</small>";
+        }
+        hdOut(out, cls, txt);
+      };
+      el.addEventListener("input", upd); upd();
+    });
+
+    $$('[data-ferramenta="pndmg"]', raiz).forEach((el) => {
+      const out = $("[data-saida]", el);
+      const upd = () => {
+        const gj = hdNum(el, "gj"), t0 = hdNum(el, "t0"), t1 = hdNum(el, "t1"), t2 = hdNum(el, "t2");
+        if (t0 > 0 || t1 > 0 || t2 > 0) {
+          if (t0 >= 126 || t2 >= 200) return hdOut(out, "alto", "<b>Diabetes diagnosticado na gestação</b> (diabetes prévio): TOTG com jejum ≥ 126 ou 2 h ≥ 200. Encaminhar ao <b>pré-natal de alto risco</b> e manter o vínculo com a UBS.");
+          const alt = [];
+          if (t0 >= 92) alt.push(`jejum ${t0}`);
+          if (t1 >= 180) alt.push(`1 h ${t1}`);
+          if (t2 >= 153) alt.push(`2 h ${t2}`);
+          if (alt.length) return hdOut(out, "alto", `<b>Diabetes mellitus gestacional</b> (${alt.join(", ")}). Um valor alterado já basta. Orientar alimentação e atividade física, monitorar a glicemia e seguir o fluxo local (compartilhar com o médico / alto risco).`);
+          if (t0 > 0 && t1 > 0 && t2 > 0) return hdOut(out, "baixo", "<b>TOTG normal</b> (jejum &lt; 92, 1 h &lt; 180, 2 h &lt; 153). Seguir o pré-natal de rotina; glicemia de jejum no 3º trimestre.");
+          return hdOut(out, "medio", "TOTG incompleto e sem valor alterado até aqui: informe os três tempos (jejum, 1 h e 2 h).");
+        }
+        if (!(gj > 0)) return hdOut(out, "", "Informe a glicemia de jejum ou o TOTG.");
+        if (gj >= 126) return hdOut(out, "alto", `<b>Diabetes diagnosticado na gestação</b> (jejum ${gj} ≥ 126). Confirmar com nova glicemia conforme o fluxo local e encaminhar ao <b>pré-natal de alto risco</b>.`);
+        if (gj >= 92) return hdOut(out, "alto", `<b>Diabetes mellitus gestacional</b> (jejum ${gj}, faixa 92–125). Não precisa de TOTG. Orientar alimentação e atividade física e seguir o fluxo local.`);
+        return hdOut(out, "baixo", `Jejum ${gj} &lt; 92: <b>normal</b>. Fazer <b>TOTG 75 g entre 24 e 28 semanas</b>.`);
+      };
+      el.addEventListener("input", upd); upd();
     });
 
     $$('[data-ferramenta="ecn"]', raiz).forEach((el) => {

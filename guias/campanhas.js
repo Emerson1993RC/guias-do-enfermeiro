@@ -64,7 +64,7 @@ self.CAMPANHAS = [
     ["12/05", "Dia da Conscientização da Fibromialgia e Fadiga Crônica"],
     ["17/05", "Dia Mundial da Hipertensão Arterial", "#/hipertensao-diabetes"],
     ["19/05", "Dia Nacional de Doação de Leite Humano (Lei nº 13.227/2015)"],
-    ["28/05", "Dia Nacional de Redução da Mortalidade Materna"],
+    ["28/05", "Dia Nacional de Redução da Mortalidade Materna", "#/prenatal/rede-alyne"],
     ["31/05", "Dia Mundial Sem Tabaco"]
   ], aviso: "“Maio Vermelho” para hepatites diverge do calendário oficial: o mês das hepatites virais é julho (Julho Amarelo, Lei nº 13.802/2019)." },
 
@@ -125,7 +125,7 @@ self.CAMPANHAS = [
 
   { mes: 11, nome: "Novembro", itens: [
     { cor: "Novembro Azul", hex: "#1d6fd8", def: "Saúde do homem e câncer de próstata. Atenção: o MS/INCA não recomenda rastrear homens sem sintomas com PSA ou toque retal; quem tem sintoma deve ser investigado.", tipo: "ms", base: "Calendário da Saúde do MS · 17/11, Dia Nacional de Combate ao Câncer de Próstata" },
-    { cor: "Novembro Roxo", hex: "#7b3fa0", def: "Prevenção da prematuridade: pré-natal de qualidade e cuidado ao recém-nascido prematuro.", tipo: "popular", base: "Cor usada por entidades; o MS registra 17/11, Dia Mundial da Prematuridade" },
+    { cor: "Novembro Roxo", hex: "#7b3fa0", def: "Prevenção da prematuridade: pré-natal de qualidade e cuidado ao recém-nascido prematuro.", tipo: "popular", base: "Cor usada por entidades; o MS registra 17/11, Dia Mundial da Prematuridade", link: "#/prenatal" },
     { cor: "Novembro Dourado", hex: "#c9a227", def: "Diagnóstico precoce do câncer infantojuvenil.", tipo: "popular", base: "Cor usada por entidades; o MS registra 23/11, Dia Nacional de Combate ao Câncer Infantil (Lei nº 11.650/2008)" }
   ], datas: [
     ["01 a 07/11", "Semana Nacional de Prevenção do Câncer Bucal (Lei nº 13.230/2015)"],

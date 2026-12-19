@@ -441,5 +441,40 @@ self.GUIAS = [
       { rotulo: "Pé diabético", topico: "calc-pe" },
       { rotulo: "Divergências", topico: "divergencias" }
     ]
+  },
+  {
+    id: "prenatal",
+    sigla: "PN",
+    titulo: "Pré-natal (Rede Alyne)",
+    subtitulo: "Captação, consultas, exames por trimestre, vacinas, suplementos, sinais de alerta e puerpério na APS — com ponte para os guias de sífilis, HIV, hepatites, hipertensão e diabetes na gestante",
+    definicao: "pré-natal é o acompanhamento da gestante desde a descoberta da gravidez até o parto, para prevenir, descobrir cedo e tratar problemas da mãe e do bebê. A Rede Alyne (2024), que substituiu a Rede Cegonha, organiza esse cuidado no SUS para reduzir a mortalidade materna, sobretudo entre mulheres pretas e indígenas.",
+    fonte: "Ministério da Saúde · Caderneta Brasileira da Gestante 2026 (1ª ed.) · Rede Alyne (Portaria GM/MS nº 5.350/2024) · Conitec, Relatório nº 728/2026 (AAS)",
+    pdf: "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-mulher/publicacoes/caderneta-brasileira-da-gestante.pdf",
+    cor: "#c2416b",
+    arquivos: ["guias/prenatal/topicos-1.js", "guias/prenatal/topicos-2.js"],
+    fichas: [
+      { titulo: "Mapa de conduta rápida — Pré-natal na UBS (para imprimir)", desc: "Infográfico A4: captação, 1ª consulta, testes rápidos, retornos, sinais de alerta, parto e puerpério.", arquivo: "guias/prenatal/fichas/mapa-conduta-prenatal.pdf", tipo: "PDF", tamanho: "177 KB", origem: "Guia + Enfermagem · Caderneta da Gestante 2026" },
+      { titulo: "Calendário do pré-natal (para imprimir)", desc: "Consultas, exames por trimestre e vacinas.", arquivo: "guias/prenatal/fichas/calendario-prenatal.pdf", tipo: "PDF", tamanho: "364 KB", origem: "Guia + Enfermagem · Caderneta da Gestante 2026" }
+    ],
+    links: [
+      { titulo: "Caderneta Brasileira da Gestante (2026)", desc: "PDF oficial do Ministério da Saúde (9 MB).", url: "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-mulher/publicacoes/caderneta-brasileira-da-gestante.pdf" },
+      { titulo: "Rede Alyne — apresentação do MS ao CNS", desc: "Metas e mudanças no pré-natal.", url: "https://www.gov.br/conselho-nacional-de-saude/pt-br/reunioes-do-conselho/copy_of_resumos-executivos/2025/366a-reuniao-ordinaria/item-07/rede-alyne-mortalidade-materna_cns.pdf" },
+      { titulo: "Conitec — AAS na pré-eclâmpsia", desc: "Relatório para a sociedade nº 728/2026.", url: "https://www.gov.br/conitec/pt-br/midias/relatorios/2026/sociedade/relatorio-para-sociedade-no-728-aas_prevencao_pre-eclampsia-gestantes-alto-risco-1.pdf/@@display-file/file" }
+    ],
+    grupos: [
+      { id: "mapas", sigla: "MR", eyebrow: "Infográficos e calculadoras", nome: "Mapas de conduta rápida" },
+      { id: "rede", sigla: "RA", eyebrow: "O que mudou em 2024", nome: "Rede Alyne" },
+      { id: "consultas", sigla: "CO", eyebrow: "Roteiro, calendário, exames, vacinas e suplementos", nome: "Consultas" },
+      { id: "risco", sigla: "RI", eyebrow: "Risco, sinais de alerta e puerpério", nome: "Risco e puerpério" },
+      { id: "fontes", sigla: "FT", eyebrow: "Divergências, documentos e links", nome: "Fontes" }
+    ],
+    atalhos: [
+      { rotulo: "IG e DPP", topico: "calc-ig" },
+      { rotulo: "Exames", topico: "exames" },
+      { rotulo: "Vacinas", topico: "vacinas" },
+      { rotulo: "Teste rápido reagente", topico: "mapa-infeccoes" },
+      { rotulo: "Sinais de alerta", topico: "sinais-alerta" },
+      { rotulo: "Divergências", topico: "divergencias" }
+    ]
   }
 ];
