@@ -31,6 +31,8 @@ um prompt pronto para a outra sessão, que mantém o **Notificações Compulsór
 4. Pedir de volta as URLs finais, para ligar o campo `preencher` do guia em `guias/registro.js`.
 Nunca incluir dados de pacientes no prompt.
 
+Resumo compacto do projeto: `RESUMO-PROJETO.md` (ler primeiro para retomar o trabalho).
+
 ## Fila de guias (definida pelo usuário em 19/12/2026)
 Seguir esta ordem, um guia por vez, marcando aqui o que ficar pronto:
 1. Hipertensão e Diabetes — **pronto** (`guias/hipertensao-diabetes/`, commit 566b8fb)
