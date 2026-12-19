@@ -167,7 +167,8 @@ self.GUIAS = [
     notificacao: "Notificação compulsória (Sinan): sífilis adquirida, em gestante e congênita",
     preencher: [
       { titulo: "Preencher a ficha SINAN de Sífilis em gestante", desc: "Notificações Compulsórias — APS: preenche a ficha oficial no navegador e gera o PDF pronto. Os dados da paciente ficam só no seu aparelho.", url: "https://notifica-aps-vjt.vercel.app/sifilis-gestante/" },
-      { titulo: "Preencher a ficha SINAN de Sífilis adquirida", desc: "Notificações Compulsórias — APS: mesma ficha oficial do Sinan, preenchida no navegador e baixada em PDF.", url: "https://notifica-aps-vjt.vercel.app/sifilis-adquirida/" }
+      { titulo: "Preencher a ficha SINAN de Sífilis adquirida", desc: "Notificações Compulsórias — APS: mesma ficha oficial do Sinan, preenchida no navegador e baixada em PDF.", url: "https://notifica-aps-vjt.vercel.app/sifilis-adquirida/" },
+      { titulo: "Preencher a ficha SINAN de Sífilis congênita", desc: "Notificações Compulsórias — APS: ficha oficial da criança, preenchida no navegador e baixada em PDF.", url: "https://notifica-aps-vjt.vercel.app/sifilis-congenita/" }
     ],
     arquivos: ["guias/sifilis/topicos-1.js", "guias/sifilis/topicos-2.js", "guias/sifilis/topicos-3.js"],
     fichas: [
@@ -250,6 +251,11 @@ self.GUIAS = [
     pdf: "guias/hiv/pcdt-hiv-adultos-modulo1-tratamento-2024.pdf",
     cor: "#0f7a5a",
     notificacao: "Notificação compulsória (Sinan): HIV/aids, gestante/parturiente/puérpera com HIV e criança exposta",
+    preencher: [
+      { titulo: "Preencher a ficha SINAN de Aids — 13 anos ou mais", desc: "Notificações Compulsórias — APS: ficha oficial preenchida no navegador, com critérios Rio de Janeiro/Caracas e CDC. Modo sigilo: nada sai do aparelho.", url: "https://notifica-aps-vjt.vercel.app/hiv-aids-adulto/" },
+      { titulo: "Preencher a ficha SINAN de Aids — menores de 13 anos", desc: "Dados da mãe, laboratório antes/após 18 meses e critério CDC. Modo sigilo: nada sai do aparelho.", url: "https://notifica-aps-vjt.vercel.app/hiv-aids-crianca/" },
+      { titulo: "Preencher a ficha SINAN de Gestante HIV", desc: "Gestante, parturiente ou puérpera com HIV: pré-natal, profilaxia e parto. Modo sigilo: nada sai do aparelho.", url: "https://notifica-aps-vjt.vercel.app/gestante-hiv/" }
+    ],
     arquivos: ["guias/hiv/topicos-1.js", "guias/hiv/topicos-2.js", "guias/hiv/topicos-3.js"],
     fichas: [
       { titulo: "Mapa de conduta rápida — Diagnóstico e início do cuidado (para imprimir)", desc: "Infográfico A4: TR1 + TR2, CV e CD4, TARV em até 7 dias, notificação e retorno.", arquivo: "guias/hiv/fichas/mapa-conduta-hiv-diagnostico.pdf", tipo: "PDF", tamanho: "198 KB", origem: "Guia + Enfermagem · Manual de Diagnóstico 2018 · PCDT 2024" },
@@ -301,6 +307,10 @@ self.GUIAS = [
     pdf: "guias/tuberculose/manual-recomendacoes-controle-tb-2019.pdf",
     cor: "#3d5a80",
     notificacao: "Notificação compulsória (Sinan-TB) do caso confirmado; ILTB no IL-TB; esquemas especiais e TB DR no Site-TB",
+    preencher: [
+      { titulo: "Preencher a ficha SINAN de Tuberculose", desc: "Notificações Compulsórias — APS: ficha oficial do caso confirmado, preenchida no navegador e baixada em PDF. Os dados do paciente ficam só no seu aparelho.", url: "https://notifica-aps-vjt.vercel.app/tuberculose/" },
+      { titulo: "Preencher o Boletim de acompanhamento da TB", desc: "Baciloscopias mês a mês, TDO, contatos examinados e encerramento.", url: "https://notifica-aps-vjt.vercel.app/tuberculose-acompanhamento/" }
+    ],
     arquivos: ["guias/tuberculose/topicos-1.js", "guias/tuberculose/topicos-2.js", "guias/tuberculose/topicos-3.js"],
     fichas: [
       { titulo: "Mapa de conduta rápida — Sintomático respiratório e diagnóstico (para imprimir)", desc: "Infográfico A4: tempo de tosse, classificação de risco, escarro e leitura do TRM-TB.", arquivo: "guias/tuberculose/fichas/mapa-conduta-tb-diagnostico.pdf", tipo: "PDF", tamanho: "175 KB", origem: "Guia + Enfermagem · Protocolo de Enfermagem 2022 · Manual 2019" },
