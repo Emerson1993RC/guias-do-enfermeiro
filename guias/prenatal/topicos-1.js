@@ -96,11 +96,12 @@
       ["<b>HIV</b>", "1ª consulta, 3º trimestre e parto", "<a href=\"#/hiv/mapa-gestante\">Mapa gestante</a> · <a href=\"#/hiv/gestante-tarv\">TARV</a> · <a href=\"#/hiv/via-parto\">via de parto</a> · <a href=\"#/hiv/puerperio\">puerpério</a>", "Sim — gestante HIV e criança exposta"],
       ["<b>Hepatite B</b>", "1ª consulta (TR ou HBsAg); repetir no parto se não feito", "<a href=\"#/hepatites/mapa-gestante\">Mapa gestante</a> · <a href=\"#/hepatites/gestante-hbv\">HBV na gestação</a> · <a href=\"#/hepatites/crianca-exposta\">criança exposta</a>", "Sim — hepatites virais"],
       ["<b>Hepatite C</b>", "1ª consulta (TR ou anti-HCV)", "<a href=\"#/hepatites/gestante-hcv\">HCV na gestação</a> · <a href=\"#/hepatites/crianca-exposta\">criança exposta</a>", "Sim — hepatites virais"],
-      ["<b>HTLV</b>", "1ª consulta (incluído pela Rede Alyne)", "Reagente: confirmar, orientar a <b>não amamentar</b> e compartilhar com o serviço de referência", "Sim — HTLV em gestante (Portaria GM/MS nº 3.148/2024)"],
+      ["<b>HTLV</b>", "1ª consulta (incluído pela Rede Alyne)", "Reagente: confirmar, orientar a <b>não amamentar</b> e compartilhar com o serviço de referência", "Sim — HTLV em gestante (Portaria GM/MS nº 3.148/2024) (<a href=\"https://notifica-aps-vjt.vercel.app/htlv/\" target=\"_blank\" rel=\"noopener\">preencher a ficha</a>)"],
       ["<b>Toxoplasmose</b>", "1ª consulta (IgG/IgM); repetir se IgG não reagente (suscetível)", "IgM reagente: discutir com o médico / referência no mesmo dia; suscetível: orientar prevenção", "Sim — toxoplasmose gestacional e congênita (<a href=\"https://notifica-aps-vjt.vercel.app/toxoplasmose/\" target=\"_blank\" rel=\"noopener\">preencher a ficha</a>)"]
     ], nota: "Fichas de notificação: veja <a href=\"#/fichas\">Fichas</a>. ⚠️ A notificação de HTLV em gestante e a de toxoplasmose estão na Lista Nacional (Portaria de Consolidação nº 4/2017, atualizada) — confira a ficha vigente no município."},
     { t: "links", titulo: "Preencher a notificação on-line", itens: [
-      { titulo: "Preencher a ficha de Toxoplasmose gestacional e congênita", desc: "Notificações Compulsórias — APS: não há ficha própria no Sinan; usa a Ficha de Notificação/Conclusão do Sinan NET, como manda o protocolo do MS (2018). Os dados ficam só no seu aparelho.", url: "https://notifica-aps-vjt.vercel.app/toxoplasmose/" }
+      { titulo: "Preencher a ficha de Toxoplasmose gestacional e congênita", desc: "Notificações Compulsórias — APS: não há ficha própria no Sinan; usa a Ficha de Notificação/Conclusão do Sinan NET, como manda o protocolo do MS (2018). Os dados ficam só no seu aparelho.", url: "https://notifica-aps-vjt.vercel.app/toxoplasmose/" },
+      { titulo: "Preencher a notificação de HTLV", desc: "Notificações Compulsórias — APS: gestante/parturiente/puérpera (Z22.6), criança exposta (Z20.8) e infecção pelo HTLV. Os dados ficam só no seu aparelho.", url: "https://notifica-aps-vjt.vercel.app/htlv/" }
     ]}
   ]
 }

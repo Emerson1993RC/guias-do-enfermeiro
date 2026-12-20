@@ -177,7 +177,10 @@
       ["51 Fonte/mecanismo", "Sexual, transfusional, drogas, vertical, acidente de trabalho, hemodiálise, domiciliar, tratamento, dentário, pessoa/pessoa e alimento/água (só A). Não preencher se descartado/inconclusivo"],
       ["52 Data do encerramento", "Campo essencial"]
     ] },
-    { t: "fichas", guia: "hepatites", so: ["ficha-sinan-hepatites-virais.pdf", "instrucional-sinan-hepatites-virais.pdf", "ni-55-2019-definicao-caso-hepatites.pdf"] }
+    { t: "fichas", guia: "hepatites", so: ["ficha-sinan-hepatites-virais.pdf", "instrucional-sinan-hepatites-virais.pdf", "ni-55-2019-definicao-caso-hepatites.pdf"] },
+    { t: "links", titulo: "Preencher a notificação on-line", itens: [
+      { titulo: "Preencher a ficha SINAN de Hepatites virais", desc: "Notificações Compulsórias — APS: ficha única de hepatites A a E (exposições, comunicantes, sorologia e encerramento), preenchida no navegador. Os dados ficam só no seu aparelho.", url: "https://notifica-aps-vjt.vercel.app/hepatites-virais/" }
+    ]}
   ]
 },
 {

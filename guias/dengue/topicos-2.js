@@ -15,7 +15,10 @@
       ["Dengue — casos", "<b>Semanal</b> (até 7 dias)", "Vigilância do município (Sinan)"],
       ["Dengue — óbitos", "<b>Imediata (até 24 h)</b>", "Município, Estado e Ministério da Saúde"]
     ]},
-    { t: "texto", html: "Ficha: <b>Sinan Dengue/Chikungunya — notificação/investigação</b> (a mesma ficha serve para as duas doenças). Na UBS, preencher a parte de notificação e registrar no <b>cartão de acompanhamento</b>. ⚠️ Prazos conforme a Portaria GM/MS nº 11.211/2026, conferidos em cópias de secretarias. Confira com a vigilância do seu município." }
+    { t: "texto", html: "Ficha: <b>Sinan Dengue/Chikungunya — notificação/investigação</b> (a mesma ficha serve para as duas doenças). Na UBS, preencher a parte de notificação e registrar no <b>cartão de acompanhamento</b>. ⚠️ Prazos conforme a Portaria GM/MS nº 11.211/2026, conferidos em cópias de secretarias. Confira com a vigilância do seu município." },
+    { t: "links", titulo: "Preencher a notificação on-line", itens: [
+      { titulo: "Preencher a ficha SINAN de Dengue e Chikungunya", desc: "Notificações Compulsórias — APS: notificação e dados clínicos (sinais de alarme e gravidade); a investigação fica com a vigilância. Os dados ficam só no seu aparelho.", url: "https://notifica-aps-vjt.vercel.app/dengue-chikungunya/" }
+    ]}
   ]
 },
 {

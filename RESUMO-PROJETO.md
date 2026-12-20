@@ -4,7 +4,7 @@
 PWA offline de protocolos de enfermagem para a APS ("protocolos para seguir à risca").
 - Repositório: `Emerson1993RC/guias-do-enfermeiro`, branch `main` (publica sozinho no GitHub Pages).
 - Site: https://emerson1993rc.github.io/guias-do-enfermeiro/
-- Versão atual: **1.23.2** (ficha Sinan de dengue/chikungunya no guia; botão de toxoplasmose no pré-natal).
+- Versão atual: **1.24.0** (botões "Preencher a ficha" ligados para todas as fichas do Notifica APS).
 
 ## Regras do projeto
 (Também estão no `CLAUDE.md` do repositório.)
@@ -34,27 +34,24 @@ Sem build:
 | Antimicrobianos | 20 | — | — |
 | Hanseníase | 23 | Sinan | ✅ |
 | Insulinoterapia | 52 | — | — |
-| Mpox | 12 | imediata 24 h (e-SUS Sinan) | ❌ falta |
+| Mpox | 12 | imediata 24 h (e-SUS Sinan) | ✅ /mpox/ |
 | Sífilis | 21 | Sinan (adquirida, gestante, congênita) | ✅ as 3 |
 | Raiva | 16 | Sinan (atendimento antirrábico) | ✅ |
-| HIV/Aids | 25 | Sinan | ✅ adulto, criança, gestante · ❌ criança exposta |
+| HIV/Aids | 25 | Sinan | ✅ adulto, criança, gestante · ❌ criança exposta ao HIV (sem ficha oficial) |
 | Tuberculose | 27 | Sinan-TB | ✅ + acompanhamento |
-| Hepatites | 26 | Sinan | ❌ falta (URL "preencher" pendente) |
+| Hepatites | 26 | Sinan | ✅ /hepatites-virais/ |
 | Hipertensão e Diabetes | 35 | — | — |
-| Pré-natal (Rede Alyne) | 16 | (liga sífilis, HIV, hepatites) | ✅ toxoplasmose (/toxoplasmose/) · ❌ HTLV |
+| Pré-natal (Rede Alyne) | 16 | (liga sífilis, HIV, hepatites) | ✅ toxoplasmose (/toxoplasmose/) · ✅ HTLV (/htlv/) |
 | Colo do útero e mama | 16 | — | — |
-| Dengue | 17 | casos semanal, óbito 24 h | ❌ falta |
+| Dengue | 17 | casos semanal, óbito 24 h | ✅ /dengue-chikungunya/ |
 | Tabagismo | 13 | — | — |
 
 A fila definida em 19/12 (HAS/DM → pré-natal → colo/mama → dengue → tabagismo) está **concluída**.
 
 ## Pendências
-1. **Notifica APS** (site conferido de novo em 19/12/2026):
-   - Já existem: raiva, hanseníase + ANS, sífilis (3 fichas), tuberculose + acompanhamento, aids adulto/criança, gestante HIV, toxoplasmose (ligada em #/prenatal/mapa-infeccoes e na página de fichas do pré-natal).
-   - Faltam: hepatites, dengue/chikungunya, mpox, HTLV, criança exposta ao HIV.
-   - Prompt único com tudo: `/home/user/prompt-notifica-aps-pendentes.md` (substitui os prompts anteriores).
-   - HTLV e criança exposta não têm ficha própria no Portal Sinan: o prompt pede para conferir a Ficha Individual / e-SUS Sinan e avisar em vez de inventar.
-   - Quando voltarem as URLs, preencher o campo `preencher` em `guias/registro.js` (hepatites, dengue, mpox, pré-natal, HIV).
+1. **Notifica APS** (conferido em 20/12/2026): todas as fichas dos guias já existem e estão ligadas ao botão "Preencher a ficha" de cada guia (campo `preencher` em `guias/registro.js` e blocos nos tópicos de notificação).
+   - Única falta: **criança exposta ao HIV**, que não tem ficha publicada no Portal Sinan (confirmar com a vigilância local antes de pedir).
+   - Tema novo com notificação: abrir o site, pedir só a ficha que faltar e ligar o botão quando a URL voltar.
 2. **Pontos a conferir quando sair versão nova:**
    - PCDT do Tabagismo (o vigente é de 2020);
    - notas técnicas de cigarro eletrônico (2025; não abriram);

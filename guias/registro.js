@@ -131,6 +131,11 @@ self.GUIAS = [
     cor: "#c0392b",
     notificacao: "Notificação compulsória imediata (e-SUS Sinan em até 24 h)",
     arquivos: ["guias/mpox/topicos-1.js"],
+    preencher: {
+      titulo: "Preencher a notificação de Mpox",
+      desc: "Notificações Compulsórias — APS: ficha individual do e-SUS Sinan + investigação de mpox, como apoio e registro local. A notificação oficial é no e-SUS Sinan em até 24 h. Os dados ficam só no seu aparelho.",
+      url: "https://notifica-aps-vjt.vercel.app/mpox/"
+    },
     fichas: [
       { titulo: "Ficha Individual de Notificação — e-SUS Sinan", desc: "Primeira ficha a preencher: dados da notificação, identificação, agravo (CID), sinais e sintomas e início dos sintomas. Versão 01/03/2023.", arquivo: "guias/mpox/fichas/ficha-notificacao-esus-sinan.pdf", tipo: "PDF", tamanho: "2,1 MB", origem: "Ministério da Saúde" },
       { titulo: "Ficha de Investigação de Mpox — e-SUS Sinan (V003)", desc: "Hospitalização, laboratório, diagnósticos diferenciais, exposição de 21 dias e classificação final. Versão 25/06/2025.", arquivo: "guias/mpox/fichas/ficha-investigacao-mpox-v003-2025.pdf", tipo: "PDF", tamanho: "1,5 MB", origem: "Ministério da Saúde" },
@@ -368,6 +373,11 @@ self.GUIAS = [
     cor: "#1f7f8c",
     notificacao: "Notificação compulsória (Sinan) do caso confirmado de hepatite A, B, C, D ou E — HBsAg e anti-HCV reagentes no teste rápido já contam; gestante e criança exposta ao HBV também",
     arquivos: ["guias/hepatites/topicos-1.js", "guias/hepatites/topicos-2.js", "guias/hepatites/topicos-3.js"],
+    preencher: {
+      titulo: "Preencher a ficha SINAN de Hepatites virais",
+      desc: "Notificações Compulsórias — APS: ficha única de hepatites A a E (exposições, comunicantes, sorologia e encerramento), preenchida no navegador. Os dados ficam só no seu aparelho.",
+      url: "https://notifica-aps-vjt.vercel.app/hepatites-virais/"
+    },
     fichas: [
       { titulo: "Mapa de conduta rápida — Hepatite C (para imprimir)", desc: "Infográfico A4: quem testar, anti-HCV, HCV-RNA, APRI, esquemas, encaminhamento e cura.", arquivo: "guias/hepatites/fichas/mapa-conduta-hepatite-c.pdf", tipo: "PDF", tamanho: "188 KB", origem: "Guia + Enfermagem · PCDT Hepatite C 2026" },
       { titulo: "Mapa de conduta rápida — Hepatite B (para imprimir)", desc: "Infográfico A4: TR HBsAg, confirmação, exames, contatos e critérios de tratamento.", arquivo: "guias/hepatites/fichas/mapa-conduta-hepatite-b.pdf", tipo: "PDF", tamanho: "179 KB", origem: "Guia + Enfermagem · PCDT Hepatite B 2023" },
@@ -452,11 +462,10 @@ self.GUIAS = [
     pdf: "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-mulher/publicacoes/caderneta-brasileira-da-gestante.pdf",
     cor: "#c2416b",
     arquivos: ["guias/prenatal/topicos-1.js", "guias/prenatal/topicos-2.js"],
-    preencher: {
-      titulo: "Preencher a ficha de Toxoplasmose gestacional e congênita",
-      desc: "Notificações Compulsórias — APS: Ficha de Notificação/Conclusão do Sinan NET (não há ficha própria de toxoplasmose), preenchida no navegador. Os dados ficam só no seu aparelho.",
-      url: "https://notifica-aps-vjt.vercel.app/toxoplasmose/"
-    },
+    preencher: [
+      { titulo: "Preencher a ficha de Toxoplasmose gestacional e congênita", desc: "Notificações Compulsórias — APS: Ficha de Notificação/Conclusão do Sinan NET (não há ficha própria de toxoplasmose), preenchida no navegador. Os dados ficam só no seu aparelho.", url: "https://notifica-aps-vjt.vercel.app/toxoplasmose/" },
+      { titulo: "Preencher a notificação de HTLV", desc: "Notificações Compulsórias — APS: gestante/parturiente/puérpera (Z22.6), criança exposta (Z20.8) e infecção pelo HTLV. Os dados ficam só no seu aparelho.", url: "https://notifica-aps-vjt.vercel.app/htlv/" }
+    ],
     fichas: [
       { titulo: "Mapa de conduta rápida — Pré-natal na UBS (para imprimir)", desc: "Infográfico A4: captação, 1ª consulta, testes rápidos, retornos, sinais de alerta, parto e puerpério.", arquivo: "guias/prenatal/fichas/mapa-conduta-prenatal.pdf", tipo: "PDF", tamanho: "177 KB", origem: "Guia + Enfermagem · Caderneta da Gestante 2026" },
       { titulo: "Calendário do pré-natal (para imprimir)", desc: "Consultas, exames por trimestre e vacinas.", arquivo: "guias/prenatal/fichas/calendario-prenatal.pdf", tipo: "PDF", tamanho: "364 KB", origem: "Guia + Enfermagem · Caderneta da Gestante 2026" }
@@ -527,6 +536,11 @@ self.GUIAS = [
     cor: "#6a4c93",
     notificacao: "Doença de notificação compulsória (Sinan): casos semanal, óbitos imediata (24 h)",
     arquivos: ["guias/dengue/topicos-1.js", "guias/dengue/topicos-2.js"],
+    preencher: {
+      titulo: "Preencher a ficha SINAN de Dengue e Chikungunya",
+      desc: "Notificações Compulsórias — APS: notificação e dados clínicos (sinais de alarme e gravidade); a investigação fica com a vigilância. Os dados ficam só no seu aparelho.",
+      url: "https://notifica-aps-vjt.vercel.app/dengue-chikungunya/"
+    },
     fichas: [
       { titulo: "Mapa de conduta rápida — Dengue (para imprimir)", desc: "Caso suspeito, grupos A a D, hidratação, retorno, sinais de alarme, choque e medicamentos.", arquivo: "guias/dengue/fichas/mapa-conduta-dengue.pdf", tipo: "PDF", tamanho: "226 KB", origem: "Guia + Enfermagem · Manual de manejo clínico da dengue, 6ª ed. (MS, 2024)" },
       { titulo: "Ficha de investigação — Dengue e Chikungunya (Sinan)", desc: "Ficha oficial em branco (versão do portal Sinan, 2016), para notificar e investigar.", arquivo: "guias/dengue/fichas/ficha-sinan-dengue-chikungunya.pdf", tipo: "PDF", tamanho: "256 KB", origem: "Portal Sinan · Ministério da Saúde" },
