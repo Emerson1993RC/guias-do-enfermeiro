@@ -59,6 +59,23 @@ A fila definida em 19/12 (HAS/DM → pré-natal → colo/mama → dengue → tab
    - prazos da Portaria 11.211/2026 (conferidos só em cópias);
    - situação da vacina Butantan (suspensa pelas NT 58 e 83/2026).
 
+## Plano futuro (definido pelo usuário em 20/12/2026) — fazer com calma, aos poucos, um pouco por dia
+- **Objetivo:** levar ao Notifica APS as fichas dos agravos da Lista Nacional, **só as que se encaixam como “Ficha de Notificação/Conclusão”** do Sinan NET, para o usuário repassar à secretaria de saúde.
+  - Para cada agravo, conferir no Portal Sinan / e-SUS Sinan se a ficha é de fato notificação/conclusão, ou se é investigação específica ou formulário do e-SUS. Não inventar campos.
+- **Base da lista** (pesquisa do usuário, a conferir no DOU antes de usar):
+  - Portaria GM/MS nº 11.211/2026: 66 itens em vigor.
+  - Portaria GM/MS nº 12.508/2026: inclui a brucelose humana a partir de 01/01/2027 (67 itens).
+- **Referências citadas pelo usuário:**
+  - Portal Sinan (http://portalsinan.saude.gov.br/notificacoes)
+  - SES-DF (https://www.saude.df.gov.br/sistema-de-informacao-de-agravos-de-notificacao)
+  - SES-GO (https://goias.gov.br/saude/fichas-de-notificacao-sinan/)
+  - SES-MG, notificação/conclusão (https://vigilancia.saude.mg.gov.br/index.php/download/notificacaoconclusao/)
+- **Como a maioria dos agravos se divide:**
+  - **Ficha própria de notificação/investigação:** dengue, chikungunya, zika, febre amarela, febre maculosa, sarampo, rubéola, tuberculose, hanseníase, leishmaniose, malária, leptospirose, meningite, raiva, tétano, coqueluche, difteria, febre tifoide, HIV/aids, hepatites, sífilis, acidente de trabalho (grave e com material biológico), intoxicação exógena, animais peçonhentos e violência interpessoal/autoprovocada.
+  - **Formulários do e-SUS Sinan:** Oropouche, mpox, HTLV, doença falciforme, esporotricose humana.
+  - **Ficha de Notificação/Conclusão:** já é a usada na toxoplasmose (/toxoplasmose/).
+- **Visão de produto:** no futuro, Guia + Enfermagem e Notifica APS serão **um sistema só**. Cada ficha liga ao guia (botão “Preencher a ficha” ↔ “Guia clínico”). Ao criar fichas ou guias novos, manter essa ligação nos dois sentidos.
+
 ## Divergências mais importantes (detalhes no tópico "Divergências" de cada guia)
 - **Colo do útero:** idade para encerrar o rastreio, 60 × 64 anos.
 - **Mamografia 40–49 anos:** regra federal × municipal.

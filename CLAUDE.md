@@ -13,6 +13,9 @@
   (no topo nos 7 primeiros dias) e `#/campanhas` mostra o ano todo. Ao criar um guia novo, ligar as campanhas e datas
   do tema a ele (`link`), e sinalizar cores que divergem do calendário oficial em vez de escolher uma.
 
+## Plano futuro: fichas de Notificação/Conclusão (usuário, 20/12/2026)
+Fazer aos poucos, um pouco por dia, sem pressa: levar ao Notifica APS as fichas da Lista Nacional (Portaria GM/MS nº 11.211/2026; brucelose humana entra em 01/01/2027 pela Portaria nº 12.508/2026, a conferir) **apenas as que são “Ficha de Notificação/Conclusão”**, para o usuário repassar à secretaria. Conferir cada uma no Portal Sinan / e-SUS Sinan antes; não inventar campos. Guia + Enfermagem e Notifica APS vão virar **um sistema só**: manter cada ficha ligada ao guia nos dois sentidos. Detalhes em `RESUMO-PROJETO.md`.
+
 ## Tema novo = prompt para o app de notificações
 Sempre que um tema/guia novo entrar aqui e tiver notificação compulsória, entregar também ao usuário
 um prompt pronto para a outra sessão, que mantém o **Notificações Compulsórias — APS**
